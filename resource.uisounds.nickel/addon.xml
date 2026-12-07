@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="resource.uisounds.nickel" version="1.0.2" name="Sons Nickel" provider-name="Acknar, d'après Team Kodi">
+  <requires>
+    <import addon="kodi.resource" version="1.0.0"/>
+  </requires>
+  <extension point="kodi.resource.uisounds"/>
+  <extension point="kodi.addon.metadata">
+    <summary lang="fr_FR">Sons de l'interface de Kodi, sans le son des notifications ni celui des captures</summary>
+    <summary lang="en_GB">Kodi GUI sounds without the notification sound</summary>
+    <description lang="fr_FR">Copie des sons de Kodi (resource.uisounds.kodi, Team Kodi) pour le skin Nickel : les notifications s'affichent sans « ping ».</description>
+    <license>GPL-2.0-or-later</license>
+    <platform>all</platform>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>

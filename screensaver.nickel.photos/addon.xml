@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="screensaver.nickel.photos" name="Photos du monde (Nickel)" version="1.0.0" provider-name="Nickel, d’après enen92 et guss77">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+		<import addon="script.module.requests" version="2.22.0"/>
+	</requires>
+	<extension point="xbmc.ui.screensaver" library="entrypoint.py" />
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<license>GPL-2.0-or-later</license>
+		<summary lang="en_GB">A chromecast-like screensaver for Kodi</summary>
+		<summary lang="pt_PT">Um screensaver idêntico ao screensaver original chromecast</summary>
+		<summary lang="es_ES">Un protector de pantalla tipo Chromecast para Kodi</summary>
+		<summary lang="nl_NL">Een Chromecast-achtige screensaver voor Kodi</summary>
+		<summary lang="fr_FR">Un économiseur d'écran comme Chromecast pour Kodi</summary>
+		<description lang="en_GB">Display beautiful pictures originally from the chromecast screensaver. You can also display your own photos along with its respective information.</description>
+		<description lang="pt_PT">Apresenta imagens lindíssimas originalmente pertencentes ao screensaver do chromecast. Pode também apresentar as suas próprias imagens conjuntamente com a respectiva informação.</description>
+		<description lang="es_ES">Muestra bellas imágenes como las del protector de pantalla de chromecast. También puede mostrar sus propias fotos junto con su respectiva información.</description>
+		<description lang="nl_NL">Toon prachtige afbeeldingen afkomstig van de Chromecast screensaver. Je kunt ook je eigen foto's tonen met al hun informatie.</description>
+		<description lang="fr_FR">Affichez de jolies images provenant de l’écran de veille de Chromecast. Vous pouvez aussi afficher vos propres images avec leurs informations respectives.</description>
+		<news>Version Nickel dérivée de Kaster 1.4.0. Sortie de veille à la télécommande pendant le chargement des photos.</news>
+		<assets>
+			<icon>resources/images/icon.png</icon>
+		</assets>
+	</extension>
+</addon>

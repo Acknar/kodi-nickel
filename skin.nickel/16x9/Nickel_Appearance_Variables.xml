@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Généré par tools/gen_settings_dialogs.py : variables de l'écran Apparence (Custom_1198) -->
+<includes>
+	<variable name="Nickel_Accent_Current_Nickel">
+		<value condition="String.IsEmpty(Skin.String(User_Defined_Accent_Color))">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Laiton">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ffc2a36b)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Cuivre">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ffc98a5e)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Bronze">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ffa97142)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Or">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ffe8a13a)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Corail">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ffe57a5a)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Rouge">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ffd9534f)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Framboise">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ffc94f7c)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Violet">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ff9a7fd1)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Lavande">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ffb7a6e0)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Acier_bleu">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ff86a8d6)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Bleu">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ff4f8fd9)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Turquoise">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ff4fb3a6)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Vert">
+		<value condition="String.IsEqual(Skin.String(User_Defined_Accent_Color),ff7fb069)">true</value>
+	</variable>
+	<variable name="Nickel_Accent_Current_Custom">
+		<value condition="!String.IsEmpty(Skin.String(User_Defined_Accent_Color)) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ffc2a36b) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ffc98a5e) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ffa97142) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ffe8a13a) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ffe57a5a) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ffd9534f) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ffc94f7c) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ff9a7fd1) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ffb7a6e0) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ff86a8d6) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ff4f8fd9) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ff4fb3a6) + !String.IsEqual(Skin.String(User_Defined_Accent_Color),ff7fb069)">true</value>
+	</variable>
+	<variable name="Nickel_Appearance_Preview_Color">
+		<value condition="Control.HasFocus(9510)">$INFO[Container(9510).ListItem.Property(swatch)]</value>
+		<value>$VAR[Accent_Color]</value>
+	</variable>
+	<variable name="Nickel_Accent_Sublabel">
+		<value condition="String.IsEqual(ListItem.Property(kind),Nickel_Sep_Shape) + [String.IsEmpty(Skin.String(Nickel_Sep_Shape)) | String.IsEqual(Skin.String(Nickel_Sep_Shape),slash)]">barre oblique /</value>
+		<value condition="String.IsEqual(ListItem.Property(kind),Nickel_Sep_Shape) + String.IsEqual(Skin.String(Nickel_Sep_Shape),dash)">tiret –</value>
+		<value condition="String.IsEqual(ListItem.Property(kind),Nickel_Sep_Shape) + String.IsEqual(Skin.String(Nickel_Sep_Shape),star)">astérisque *</value>
+		<value condition="String.IsEqual(ListItem.Property(kind),Nickel_Sep_Shape) + String.IsEqual(Skin.String(Nickel_Sep_Shape),dot)">point •</value>
+		<value condition="String.IsEqual(ListItem.Property(kind),Nickel_Sep_Shape) + String.IsEqual(Skin.String(Nickel_Sep_Shape),square)">carré ■</value>
+		<value condition="String.IsEqual(ListItem.Property(kind),Nickel_Sep_Weight) + [String.IsEmpty(Skin.String(Nickel_Sep_Weight)) | String.IsEqual(Skin.String(Nickel_Sep_Weight),normal)]">normale</value>
+		<value condition="String.IsEqual(ListItem.Property(kind),Nickel_Sep_Weight) + String.IsEqual(Skin.String(Nickel_Sep_Weight),bold)">épaisse</value>
+		<value condition="String.IsEqual(ListItem.Property(kind),Nickel_Sep_Weight) + String.IsEqual(Skin.String(Nickel_Sep_Weight),fine)">fine (contour pour • et ■)</value>
+		<value condition="String.IsEqual(ListItem.Property(kind),Nickel_Sep_Size) + [String.IsEmpty(Skin.String(Nickel_Sep_Size)) | String.IsEqual(Skin.String(Nickel_Sep_Size),l)]">grande</value>
+		<value condition="String.IsEqual(ListItem.Property(kind),Nickel_Sep_Size) + String.IsEqual(Skin.String(Nickel_Sep_Size),m)">moyenne</value>
+		<value condition="String.IsEqual(ListItem.Property(kind),Nickel_Sep_Size) + String.IsEqual(Skin.String(Nickel_Sep_Size),s)">petite</value>
+		<value condition="String.IsEqual(ListItem.Property(custom),true)">sélecteur de couleurs</value>
+		<value condition="String.IsEqual(ListItem.Property(current),true)">couleur actuelle</value>
+	</variable>
+</includes>

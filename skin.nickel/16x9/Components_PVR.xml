@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+	<include name="PVR_Date_Label">
+		<control type="group">
+			<left>$PARAM[left]</left>
+			<width>$PARAM[width]</width>
+			<top>$PARAM[top]</top>
+			<height>90</height>
+			<control type="image">
+				<height>30</height>
+				<centertop>50%</centertop>
+				<texture colordiffuse="$VAR[Accent_Color]" border="4">pvr/tvguide_focusedlayout_border_left.png</texture>
+			</control>
+			<control type="label">
+				<height>30</height>
+				<centertop>50%</centertop>
+				<left>10</left>
+				<right>10</right>
+				<label>$PARAM[label]</label>
+				<font>PVR_Time</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+			</control>
+		</control>
+	</include>
+
+
+
+
+
+
+	<include name="PVR_logo">
+		<param name="texture" default="$INFO[ListItem.Icon]" />
+		<param name="right" default="120" />
+		<param name="top" default="0" />
+		<param name="height" default="60" />
+		<param name="width" default="90" />
+		<param name="align" default="center" />
+		<param name="aligny" default="top" />
+		<param name="color" defalut="ffffffff" />
+		<param name="fadetime" default="0" />
+		<definition>
+			<control type="image">
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<height>$PARAM[height]</height>
+				<width>$PARAM[width]</width>
+				<texture fallback="flags/blank.png" colordiffuse="$PARAM[color]">$PARAM[texture]</texture>
+				<aspectratio align="$PARAM[align]" aligny="$PARAM[aligny]">keep</aspectratio>
+				<fadetime>$PARAM[fadetime]</fadetime>
+				<nested />
+			</control>
+		</definition>
+	</include>
+
+
+
+</includes>

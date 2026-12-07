@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : chapitres et signets pendant la lecture (ouverts par l'icône chapitres du lecteur).
+	Fichier généré par tools/gen_dialogs.py : modifier le générateur, pas ce fichier.
+-->
+<window>
+	<onload>RunScript(script.nickel.helper,action=nickel_streams)</onload>
+	<defaultcontrol always="true">11</defaultcontrol>
+	<animation effect="fade" start="0" end="100" time="180">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="8C0C0C0B">nickel/white.png</texture>
+		</control>
+		<control type="image">
+			<top>380</top>
+			<width>1920</width>
+			<height>700</height>
+			<texture colordiffuse="F80C0C0B">nickel/gradient_bottom.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>560</top>
+			<width>1200</width>
+			<height>60</height>
+			<aligny>center</aligny>
+			<font>Nickel_OSD_Title</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>Chapitres</label>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>700</top>
+			<width>1200</width>
+			<height>60</height>
+			<aligny>center</aligny>
+			<font>Nickel_List</font>
+			<textcolor>nickel_dim</textcolor>
+			<label>Ce fichier n'a ni chapitre ni signet.</label>
+			<visible>Integer.IsEqual(Container(11).NumItems,0)</visible>
+		</control>
+		<control type="fixedlist" id="11">
+			<left>80</left>
+			<top>640</top>
+			<width>1840</width>
+			<height>360</height>
+			<orientation>horizontal</orientation>
+			<focusposition>0</focusposition>
+			<movement>2</movement>
+			<scrolltime tween="cubic" easing="out">300</scrolltime>
+			<ondown>9001</ondown>
+				<itemlayout width="440" height="360">
+					<control type="image">
+						<top>22</top>
+						<width>400</width>
+						<height>225</height>
+						<texture colordiffuse="nickel_key">nickel/white.png</texture>
+					</control>
+					<control type="image">
+						<top>22</top>
+						<width>400</width>
+						<height>225</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Chapter_Thumb]</texture>
+					</control>
+					<control type="label">
+						<top>261</top>
+						<width>400</width>
+						<height>40</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$VAR[Nickel_Chapter_Label]</label>
+					</control>
+					<control type="label">
+						<top>301</top>
+						<width>400</width>
+						<height>34</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_faint</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="520" height="360">
+					<control type="image">
+						<top>0</top>
+						<width>480</width>
+						<height>270</height>
+						<texture colordiffuse="nickel_key">nickel/white.png</texture>
+					</control>
+					<control type="image">
+						<top>0</top>
+						<width>480</width>
+						<height>270</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Chapter_Thumb]</texture>
+					</control>
+					<control type="label">
+						<top>284</top>
+						<width>480</width>
+						<height>40</height>
+						<font>Nickel_Heading</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$VAR[Nickel_Chapter_Label]</label>
+						<visible>Control.HasFocus(11)</visible>
+					</control>
+					<control type="label">
+						<top>284</top>
+						<width>480</width>
+						<height>40</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$VAR[Nickel_Chapter_Label]</label>
+						<visible>!Control.HasFocus(11)</visible>
+					</control>
+					<control type="label">
+						<top>324</top>
+						<width>480</width>
+						<height>34</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_faint</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</focusedlayout>
+		</control>
+		<control type="grouplist" id="9001">
+			<left>80</left>
+			<top>990</top>
+			<width>1760</width>
+			<height>70</height>
+			<orientation>horizontal</orientation>
+			<itemgap>0</itemgap>
+			<usecontrolcoords>true</usecontrolcoords>
+			<onup>11</onup>
+			<control type="button" id="2">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<label>Ajouter un signet</label>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<disabledcolor>nickel_track</disabledcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+			</control>
+			<control type="image" id="9091">
+				<width>110</width>
+				<height>44</height>
+				<top>13</top>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$VAR[Accent_Color]">$VAR[Nickel_Slash_Texture]</texture>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="3">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<label>Effacer les signets</label>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<disabledcolor>nickel_track</disabledcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+			</control>
+			<control type="button" id="4">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<disabledcolor>nickel_track</disabledcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+				<visible>false</visible>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : page Apps (extensions vidéo, ajouter, régler, supprimer).
+	Fichier généré par tools/gen_settings_dialogs.py : modifier le générateur, pas ce fichier.
+-->
+<window type="window" id="1192">
+	<defaultcontrol always="true">4530</defaultcontrol>
+	<zorder>1</zorder>
+	<onload>ClearProperty(nickel_apps_manage,home)</onload>
+	<onload>ClearProperty(nickel_app_btn,home)</onload>
+	<onload>RunScript(script.nickel.helper,action=nickel_apps_refresh)</onload>
+	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+		</control>
+		<!-- fond tournant des films (image tirée par le service du helper, comme sur l'accueil), voilé pour la lecture -->
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>800</fadetime>
+			<texture background="true">$INFO[Window(home).Property(background_global_fanart)]</texture>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="D20C0C0B">nickel/white.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>48</top>
+			<width>1300</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>Nickel_Bar_Title</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$VAR[Nickel_Menu_Label_apps]</label>
+		</control>
+		<control type="label">
+			<right>80</right>
+			<top>48</top>
+			<width>240</width>
+			<height>64</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>Nickel_Clock</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$INFO[System.Time]</label>
+			<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+		</control>
+		<control type="list" id="4530">
+			<left>80</left>
+			<top>164</top>
+			<width>1100</width>
+			<height>792</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<onup>4531</onup>
+			<!-- conditions évaluées avant d'exécuter : pas d'enchaînement -->
+			<onright condition="!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + String.IsEmpty(Window(home).Property(nickel_app_btn))">SetProperty(nickel_app_btn,settings,home)</onright>
+			<onright condition="!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + String.IsEqual(Window(home).Property(nickel_app_btn),settings)">SetProperty(nickel_app_btn,remove,home)</onright>
+			<onleft condition="String.IsEqual(Window(home).Property(nickel_app_btn),remove)">SetProperty(nickel_app_btn,settings,home)</onleft>
+			<onleft condition="String.IsEqual(Window(home).Property(nickel_app_btn),settings)">ClearProperty(nickel_app_btn,home)</onleft>
+			<onclick condition="String.IsEqual(ListItem.Property(kind),add)">RunScript(script.nickel.helper,action=nickel_add_addon)</onclick>
+			<onclick condition="!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + String.IsEqual(Window(home).Property(nickel_app_btn),settings)">Addon.OpenSettings($INFO[ListItem.Property(addonid)])</onclick>
+			<onclick condition="!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + String.IsEqual(Window(home).Property(nickel_app_btn),remove)">RunScript(script.nickel.helper,action=nickel_app_remove,id=$INFO[ListItem.Property(addonid)])</onclick>
+			<onclick condition="[!!String.IsEmpty(Window(home).Property(nickel_apps_manage)) | String.IsEmpty(Window(home).Property(nickel_app_btn))] + String.IsEqual(ListItem.Property(kind),plugin)">ActivateWindow(Videos,plugin://$INFO[ListItem.Property(addonid)]/,return)</onclick>
+			<onclick condition="[!!String.IsEmpty(Window(home).Property(nickel_apps_manage)) | String.IsEmpty(Window(home).Property(nickel_app_btn))] + String.IsEqual(ListItem.Property(kind),script)">RunAddon($INFO[ListItem.Property(addonid)])</onclick>
+				<itemlayout width="1100" height="72">
+					<control type="label">
+						<width>860</width>
+						<height>72</height>
+						<aligny>center</aligny>
+						<font>Nickel_Filter</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>true</visible>
+					</control>
+					<control type="image">
+						<left>900</left>
+						<top>10</top>
+						<width>52</width>
+						<height>52</height>
+						<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_settings_bold.png</texture>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + false</visible>
+					</control>
+					<control type="image">
+						<left>904</left>
+						<top>14</top>
+						<width>44</width>
+						<height>44</height>
+						<texture colordiffuse="nickel_dim">nickel/icons/osd_settings.png</texture>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + true</visible>
+					</control>
+					<control type="image">
+						<left>996</left>
+						<top>10</top>
+						<width>52</width>
+						<height>52</height>
+						<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_delete_bold.png</texture>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + false</visible>
+					</control>
+					<control type="image">
+						<left>1000</left>
+						<top>14</top>
+						<width>44</width>
+						<height>44</height>
+						<texture colordiffuse="nickel_dim">nickel/icons/osd_delete.png</texture>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + true</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="1100" height="72">
+					<control type="label">
+						<width>860</width>
+						<height>72</height>
+						<aligny>center</aligny>
+						<font>Nickel_Section</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>Control.HasFocus(4530)</visible>
+					</control>
+					<control type="label">
+						<width>860</width>
+						<height>72</height>
+						<aligny>center</aligny>
+						<font>Nickel_Filter</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(4530)</visible>
+					</control>
+					<control type="image">
+						<left>900</left>
+						<top>10</top>
+						<width>52</width>
+						<height>52</height>
+						<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_settings_bold.png</texture>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + Control.HasFocus(4530) + String.IsEqual(Window(home).Property(nickel_app_btn),settings)</visible>
+					</control>
+					<control type="image">
+						<left>904</left>
+						<top>14</top>
+						<width>44</width>
+						<height>44</height>
+						<texture colordiffuse="nickel_dim">nickel/icons/osd_settings.png</texture>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + ![Control.HasFocus(4530) + String.IsEqual(Window(home).Property(nickel_app_btn),settings)]</visible>
+					</control>
+					<control type="image">
+						<left>996</left>
+						<top>10</top>
+						<width>52</width>
+						<height>52</height>
+						<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_delete_bold.png</texture>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + Control.HasFocus(4530) + String.IsEqual(Window(home).Property(nickel_app_btn),remove)</visible>
+					</control>
+					<control type="image">
+						<left>1000</left>
+						<top>14</top>
+						<width>44</width>
+						<height>44</height>
+						<texture colordiffuse="nickel_dim">nickel/icons/osd_delete.png</texture>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_apps_manage)) + !String.IsEqual(ListItem.Property(kind),add) + ![Control.HasFocus(4530) + String.IsEqual(Window(home).Property(nickel_app_btn),remove)]</visible>
+					</control>
+				</focusedlayout>
+			<content target="videos">plugin://script.nickel.helper/?nickel=apps&amp;r=$INFO[Window(home).Property(nickel_apps_rev)]</content>
+		</control>
+		<control type="image">
+			<left>606</left>
+			<top>112</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>Container(4530).HasPrevious</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image">
+			<left>606</left>
+			<top>960</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>Container(4530).HasNext</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<!-- mode gestion : interrupteur à côté de l'horloge (piste couleur d'accent, bouton à droite quand il est actif) -->
+		<control type="button" id="4531">
+			<left>1548</left>
+			<top>58</top>
+			<width>80</width>
+			<height>44</height>
+			<texturenofocus />
+			<texturefocus />
+			<onclick condition="!String.IsEmpty(Window(home).Property(nickel_apps_manage))">ClearProperty(nickel_apps_manage,home)</onclick>
+			<onclick condition="!String.IsEmpty(Window(home).Property(nickel_apps_manage))">ClearProperty(nickel_app_btn,home)</onclick>
+			<onclick condition="!!String.IsEmpty(Window(home).Property(nickel_apps_manage))">SetProperty(nickel_apps_manage,1,home)</onclick>
+			<ondown>4530</ondown>
+		</control>
+		<control type="group">
+			<left>1552</left>
+			<top>62</top>
+			<animation effect="zoom" start="100" end="125" center="1588,80" time="150" condition="Control.HasFocus(4531)">Conditional</animation>
+			<control type="image">
+				<width>72</width>
+				<height>36</height>
+				<texture colordiffuse="$VAR[Accent_Color]">nickel/toggle_track.png</texture>
+				<visible>!String.IsEmpty(Window(home).Property(nickel_apps_manage))</visible>
+			</control>
+			<control type="image">
+				<width>72</width>
+				<height>36</height>
+				<texture colordiffuse="nickel_track">nickel/toggle_track.png</texture>
+				<visible>!!String.IsEmpty(Window(home).Property(nickel_apps_manage))</visible>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>4</top>
+				<width>28</width>
+				<height>28</height>
+				<texture colordiffuse="nickel_bg">nickel/toggle_knob.png</texture>
+				<visible>!String.IsEmpty(Window(home).Property(nickel_apps_manage))</visible>
+			</control>
+			<control type="image">
+				<left>4</left>
+				<top>4</top>
+				<width>28</width>
+				<height>28</height>
+				<texture colordiffuse="$VAR[Light_Color]">nickel/toggle_knob.png</texture>
+				<visible>!!String.IsEmpty(Window(home).Property(nickel_apps_manage))</visible>
+			</control>
+		</control>
+		<control type="group">
+			<animation effect="fade" start="100" end="0" time="120" condition="Container(4530).Scrolling">Conditional</animation>
+			<control type="image">
+				<left>1260</left>
+				<top>180</top>
+				<width>580</width>
+				<height>420</height>
+				<aspectratio aligny="top">keep</aspectratio>
+				<texture background="true">$INFO[Container(4530).ListItem.Art(thumb)]</texture>
+			</control>
+			<control type="textbox">
+				<left>1260</left>
+				<top>640</top>
+				<width>580</width>
+				<height>320</height>
+				<font>Nickel_Row</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>$INFO[Container(4530).ListItem.Plot]</label>
+				<autoscroll delay="24300" time="2700" repeat="10000">true</autoscroll>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,20 @@
+<colors>
+  <color name="copacetic_dark_color">ff000000</color>
+  <color name="copacetic_light_color">ffebedee</color>
+  <color name="copacetic_accent_color">ffdad4c6</color>
+  <color name="copacetic_dark_grey_color">ff0f1415</color>
+  <color name="copacetic_light_grey_color">ff2988</color>
+  <color name="copacetic_unfocused_color">ff68746d</color>
+  <color name="copacetic_rating_color">ffffed78</color>
+  <!-- Nickel : palette des textes et fonds (générateurs et XML n'écrivent plus de couleur littérale pour ces rôles) -->
+  <color name="nickel_bg">ff0c0c0b</color>            <!-- fond des fenêtres -->
+  <color name="nickel_key">ff1e1e1d</color>           <!-- touche du clavier -->
+  <color name="nickel_dim">8cebedee</color>           <!-- bouton ou entrée au repos -->
+  <color name="nickel_text2">c8ebedee</color>         <!-- texte secondaire (méta, détail) -->
+  <color name="nickel_text3">b4ebedee</color>         <!-- texte tertiaire (libellé d'affiche au repos) -->
+  <color name="nickel_faint">80ebedee</color>         <!-- indication discrète -->
+  <color name="nickel_disabled">50ebedee</color>      <!-- bouton désactivé -->
+  <color name="nickel_track">40ebedee</color>         <!-- piste d'une barre de progression -->
+  <color name="nickel_line">20ebedee</color>          <!-- trait de séparation -->
+  <color name="nickel_live">ffe13c37</color>          <!-- direct (TV) -->
+</colors>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Catalogue du sélecteur de widgets (RunScript(script.skinshortcuts,type=skinstring,...)) :
+	rangées de l'accueil et chemin du diaporama de fond personnalisé.
+-->
+<widgets>
+	<group name="movies" label="$LOCALIZE[20342]" icon="DefaultMovies.png" visible="Library.HasContent(movies)">
+		<widget name="inprogress-movies" label="$LOCALIZE[627]" type="movies" target="videos" icon="DefaultInProgressShows.png">
+			<path>special://skin/extras/playlists/inprogress_movies.xsp</path>
+		</widget>
+		<widget name="recent-movies" label="$LOCALIZE[20386]" type="movies" target="videos" icon="DefaultRecentlyAddedMovies.png">
+			<path>videodb://recentlyaddedmovies/</path>
+			<limit>25</limit>
+		</widget>
+		<widget name="all-movies" label="$LOCALIZE[342]" type="movies" target="videos" icon="DefaultMovies.png">
+			<path>videodb://movies/titles/</path>
+			<sortby>random</sortby>
+			<limit>25</limit>
+		</widget>
+		<widget name="movie-sets" label="$LOCALIZE[20434]" type="sets" target="videos" icon="DefaultSets.png">
+			<path>videodb://movies/sets/</path>
+		</widget>
+		<group name="movie-genres" label="$LOCALIZE[135]" icon="DefaultGenre.png">
+			<content source="library" target="moviegenres" />
+		</group>
+	</group>
+
+	<group name="tvshows" label="$LOCALIZE[20343]" icon="DefaultTVShows.png" visible="Library.HasContent(tvshows)">
+		<widget name="inprogress-episodes" label="$LOCALIZE[626]" type="episodes" target="videos" icon="DefaultInProgressShows.png">
+			<path>special://skin/extras/playlists/inprogress_episodes.xsp</path>
+		</widget>
+		<widget name="recent-episodes" label="$LOCALIZE[20387]" type="episodes" target="videos" icon="DefaultRecentlyAddedEpisodes.png">
+			<path>videodb://recentlyaddedepisodes/</path>
+			<limit>25</limit>
+		</widget>
+		<widget name="inprogress-tvshows" label="$LOCALIZE[626]" type="tvshows" target="videos" icon="DefaultTVShows.png">
+			<path>videodb://inprogresstvshows/</path>
+			<limit>25</limit>
+		</widget>
+		<group name="tvshow-genres" label="$LOCALIZE[135]" icon="DefaultGenre.png">
+			<content source="library" target="tvgenres" />
+		</group>
+	</group>
+
+	<widget name="favourites" label="$LOCALIZE[1036]" type="videos" target="videos" icon="DefaultFavourites.png">
+		<path>favourites://</path>
+	</widget>
+
+	<content source="playlists" target="video" folder="$LOCALIZE[136]" />
+	<content source="addons" target="video" folder="$LOCALIZE[1037]" />
+</widgets>

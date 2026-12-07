@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+	<!-- Hexes - RGB -->
+	<variable name="Dark_Hex">
+		<value>000000</value>
+	</variable>
+	<variable name="Light_Hex">
+		<value>ebedee</value>
+	</variable>
+	<!-- Nickel : accent par défaut = nickel (Copacetic : ff5174, rose) ; personnalisable dans les réglages -->
+	<variable name="Accent_Hex">
+		<value>dad4c6</value>
+	</variable>
+	<variable name="Light_Grey_Hex">
+		<value>299498</value>
+	</variable>
+	<variable name="Unfocused_Grey_Hex">
+		<value>68746D</value>
+	</variable>
+
+	<!-- Nickel : textures d'accent, couleur unie (l'aspect « métal patiné » a été retiré) -->
+	<variable name="Nickel_Chevron_Texture">
+		<value>nickel/flat_chevron.png</value>
+	</variable>
+	<!-- séparateur : barre oblique d'origine, ou forme / épaisseur / taille choisies dans Apparence (nickel/sep/) -->
+	<variable name="Nickel_Slash_Texture">
+		<value condition="String.IsEmpty(Skin.String(Nickel_Sep_Shape))">nickel/flat_slash.png</value>
+		<value>nickel/sep/flat_$INFO[Skin.String(Nickel_Sep_Shape)]_$INFO[Skin.String(Nickel_Sep_Weight)]_$INFO[Skin.String(Nickel_Sep_Size)].png</value>
+	</variable>
+	<variable name="Nickel_Disc_Texture">
+		<value>nickel/flat_disc.png</value>
+	</variable>
+	<variable name="Nickel_Bar_Texture">
+		<value>nickel/flat_bar.png</value>
+	</variable>
+
+	<!-- Hexes - Alpha -->
+	<variable name="Alpha_100">
+		<value>ff</value>
+	</variable>
+	<variable name="Alpha_75">
+		<value>bf</value>
+	</variable>
+	<variable name="Alpha_50">
+		<value>80</value>
+	</variable>
+	<variable name="Alpha_40">
+		<value>66</value>
+	</variable>
+	<variable name="Alpha_15">
+		<value>26</value>
+	</variable>
+	<variable name="Alpha_0">
+		<value>01</value>
+	</variable>
+
+	<!-- Color diffuse brightness -->
+	<variable name="Brightness_33">
+		<value>$VAR[Alpha_100]555555</value>
+	</variable>
+
+	<!-- Opacity -->
+
+	<!-- Color palette -->
+	<variable name="Blank_Color">
+		<value>$VAR[Alpha_0]$VAR[Dark_Hex]</value>
+	</variable>
+	<variable name="Dark_Color">
+		<value>$VAR[Alpha_100]$VAR[Dark_Hex]</value>
+	</variable>
+	<variable name="Light_Color">
+		<value>$VAR[Alpha_100]$VAR[Light_Hex]</value>
+	</variable>
+	<variable name="Accent_Color">
+		<value condition="Skin.String(User_Defined_Accent_Color)">$INFO[Skin.String(User_Defined_Accent_Color)]</value>
+		<value>$VAR[Alpha_100]$VAR[Accent_Hex]</value>
+	</variable>
+	<variable name="Light_Grey_Color">
+		<value>$VAR[Alpha_100]$VAR[Light_Grey_Hex]</value>
+	</variable>
+	<variable name="Unfocused_Grey_Color">
+		<value>$VAR[Alpha_100]$VAR[Unfocused_Grey_Hex]</value>
+	</variable>
+	<variable name="Unfocused_Grey_Color">
+		<value>$VAR[Alpha_100]$VAR[Unfocused_Grey_Hex]</value>
+	</variable>
+
+	<!-- Theme -->
+	<variable name="Primary_Color">
+		<value>$VAR[Light_Color]</value>
+	</variable>
+	<variable name="Unfocused_Color">
+		<value>$VAR[Unfocused_Grey_Color]</value>
+	</variable>
+	<variable name="Invalid_Color">
+		<value>$VAR[Alpha_50]$VAR[Unfocused_Grey_Hex]</value>
+	</variable>
+	<variable name="Disabled_Color">
+		<value>$VAR[Alpha_40]$VAR[Unfocused_Grey_Hex]</value>
+	</variable>
+
+	<!-- Diffuses  -->
+	<!-- Use solid alpha for dimmed artwork to improve performance -->
+	<variable name="Home_Artwork_Diffuse">
+		<value>$VAR[Brightness_33]</value>
+	</variable>
+
+	<!-- Alpha overlay masks -->
+	<variable name="OSD_Background_Mask">
+		<value>$VAR[Alpha_75]$VAR[Dark_Hex]</value>
+	</variable>
+
+	<!-- Labels -->
+	<variable name="Breadcrumb_Label_Color">
+		<value condition="$EXP[Background_IsVisible]">$VAR[Light_Color]</value>
+		<value condition="VideoPlayer.IsFullscreen">$VAR[Light_Color]</value>
+		<value condition="Window.IsMedia + $EXP[TransparentDialog_IsVisible]">$VAR[Light_Color]</value>
+		<value condition="Window.Is(pvrguideinfo) | Window.Is(pvrrecordinginfo)">$VAR[Light_Color]</value>
+		<value>$VAR[Primary_Color]</value>
+	</variable>
+	<variable name="Notification_Widget_Label_Color">
+		<value>$VAR[Breadcrumb_Label_Color]</value>
+	</variable>
+	<variable name="Volume_Focused_Color">
+		<value condition="$EXP[Music_Player_HasArt]">$VAR[Light_Color]</value>
+		<value condition="!$EXP[Infoscreen_IsVisible] + !Window.IsVisible(home) + [$EXP[ListView_Display_IsThumbnails] | $EXP[StripView_IsVisible] | $EXP[GridView_IsVisible]]">$VAR[Light_Color]</value>
+		<value>$VAR[Notification_Widget_Label_Color]</value>
+	</variable>
+
+	<variable name="Background_Ellipsis_Color">
+		<value>$VAR[Accent_Color]</value>
+	</variable>
+	<variable name="mediasource_Focus_Color">
+		<value condition="Control.HasFocus(10)">$VAR[Light_Color]</value>
+		<value>$VAR[Unfocused_Color]</value>
+	</variable>
+	<variable name="pictureinfo_Focused_Label_Color">
+		<value condition="Control.HasFocus(5)">$VAR[Light_Color]</value>
+		<value>$VAR[Unfocused_Color]</value>
+	</variable>
+	<variable name="Privacy_Policy_Color">
+		<value condition="Control.HasFocus(62)">$VAR[Light_Color]</value>
+		<value>$VAR[Unfocused_Color]</value>
+	</variable>
+	<variable name="pvrgroupmanager_11_Focus_Color">
+		<value condition="Window.Is(pvrgroupmanager) + Control.HasFocus(11)">$VAR[Light_Color]</value>
+		<value>$VAR[Unfocused_Color]</value>
+	</variable>
+	<variable name="pvrgroupmanager_12_Focus_Color">
+		<value condition="Window.Is(pvrgroupmanager) + Control.HasFocus(12)">$VAR[Light_Color]</value>
+		<value>$VAR[Unfocused_Color]</value>
+	</variable>
+	<variable name="Settings_Grouplist_Label_Color">
+		<value condition="Window.Is(smartplaylisteditor) + Control.HasFocus(10)">$VAR[Light_Color]</value>
+		<value condition="Window.Is(addonsettings) + String.IsEqual(Container(5).CurrentItem,-1) + !ControlGroup(4000).HasFocus">$VAR[Light_Color]</value>
+		<value condition="Window.Is(pictureinfo) + Control.HasFocus(5)">$VAR[Light_Color]</value>
+		<value condition="Window.Is(profiles) + Control.HasFocus(2)">$VAR[Light_Color]</value>
+		<value condition="Window.Is(systeminfo) + ControlGroup(50).HasFocus">$VAR[Light_Color]</value>
+		<value condition="!Window.Is(addonsettings) + String.IsEqual(Container(5).CurrentItem,-1) + !ControlGroup(3000).HasFocus + !Control.HasFocus(20)">$VAR[Light_Color]</value>
+		<value condition="Control.HasFocus(211) | Control.HasFocus(301) | Control.HasFocus(303) | Control.HasFocus(304) | Control.HasFocus(302)">$VAR[Light_Color]</value>
+		<value>$VAR[Unfocused_Color]</value>
+	</variable>
+	<variable name="Settings_Left_List_Focus_Color">
+		<value condition="Window.Is(pvrgroupmanager) + [Control.HasFocus(13) | Control.HasFocus(25) | Control.HasFocus(27) | Control.HasFocus(28)]">$VAR[Light_Color]</value>
+		<value condition="Window.Is(pvrchannelmanager) + Control.HasFocus(20)">$VAR[Light_Color]</value>
+		<value condition="Window.Is(filemanager) + Control.HasFocus(20)">$VAR[Light_Color]</value>
+		<value condition="Window.Is(musicplaylisteditor) + Control.HasFocus(50)">$VAR[Light_Color]</value>
+		<value>$VAR[Unfocused_Color]</value>
+	</variable>
+	<variable name="Settings_Right_List_Focus_Color">
+		<value condition="Window.Is(filemanager) + Control.HasFocus(21)">$VAR[Light_Color]</value>
+		<value condition="Window.Is(musicplaylisteditor) + Control.HasFocus(100)">$VAR[Light_Color]</value>
+		<value>$VAR[Unfocused_Color]</value>
+	</variable>
+
+	<variable name="subtitlesearch_Left_List_Focused_Color">
+		<value condition="Control.HasFocus(150)">$VAR[Light_Color]</value>
+		<value>$VAR[Unfocused_Color]</value>
+	</variable>
+	<variable name="subtitlesearch_Right_List_Focused_Color">
+		<value condition="Control.HasFocus(120)">$VAR[Light_Color]</value>
+		<value>$VAR[Unfocused_Color]</value>
+	</variable>
+	<variable name="sliderdialog_Bar_Color">
+		<value>$VAR[Alpha_15]$VAR[Light_Hex]</value>
+	</variable>
+
+	<variable name="Progress_Light_Background_Color">
+		<value>$VAR[Alpha_15]$VAR[Light_Hex]</value>
+	</variable>
+
+	<variable name="Scroll_Background_Color">
+		<value condition="$EXP[Background_IsVisible] | $EXP[PVR_IsVisible]">$VAR[Alpha_15]$VAR[Light_Hex]</value>
+		<value>$VAR[Alpha_15]$VAR[Light_Hex]</value>
+	</variable>
+	<variable name="Scroll_Focused_Color">
+		<value condition="$EXP[Background_IsVisible] | $EXP[PVR_IsVisible]">$VAR[Light_Color]</value>
+		<value>$VAR[Primary_Color]</value>
+	</variable>
+
+	<variable name="Seekbar_Background_Color">
+		<value>$VAR[Alpha_15]$VAR[Light_Hex]</value>
+	</variable>
+	<variable name="Cachebar_Background_Color">
+		<value>$VAR[Alpha_15]$VAR[Light_Hex]</value>
+	</variable>
+	<variable name="Seekbar_Focused_Color">
+		<value condition="Control.HasFocus(60) + !VideoPlayer.Content(livetv)">$VAR[Accent_Color]</value>
+		<value condition="Player.Seeking">$VAR[Accent_Color]</value>
+		<value>$VAR[Light_Color]</value>
+	</variable>
+	<variable name="visualisation_Label_Color">
+		<value>$VAR[Light_Color]</value>
+	</variable>
+
+	<!-- PVR -->
+</includes>

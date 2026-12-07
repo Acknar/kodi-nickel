@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : lecture musicale en plein écran (visualisation). Version minimale : fond (diaporama d'Artist Slideshow
+	ou fanart de l'artiste), visualisation si elle est activée, et infos du morceau quand elles sont demandées (Info)
+	ou que l'OSD musique est ouvert. La version Copacetic d'origine reste dans l'historique git (amont).
+-->
+<window>
+	<onload>Skin.TimerStart(music_visualisation)</onload>
+	<onload condition="System.AddonIsEnabled(script.artistslideshow)">RunScript(script.artistslideshow)</onload>
+	<onunload>Skin.TimerStop(music_visualisation)</onunload>
+	<backgroundcolor>nickel_bg</backgroundcolor>
+	<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	<controls>
+		<!-- fond quand aucune visualisation n'est affichée -->
+		<control type="group">
+			<visible>!Visualisation.Enabled</visible>
+			<animation effect="fade" start="0" end="100" time="360">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="360">Hidden</animation>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>360</fadetime>
+				<texture background="true" colordiffuse="FF808080">$INFO[Player.Art(fanart)]</texture>
+				<visible>String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow.Image))</visible>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>360</fadetime>
+				<texture background="true" colordiffuse="FF808080">$INFO[Window(Visualisation).Property(ArtistSlideshow.Image)]</texture>
+			</control>
+		</control>
+		<include content="Visualisation" condition="Visualisation.Enabled" />
+
+		<!-- infos du morceau (Info, ou OSD musique ouvert) -->
+		<control type="group">
+			<visible>[Player.ShowInfo | Window.IsActive(musicosd)] + !Window.IsVisible(1103)</visible>
+			<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+			<control type="image">
+				<top>560</top>
+				<width>1920</width>
+				<height>520</height>
+				<texture colordiffuse="E60C0C0B">nickel/gradient_bottom.png</texture>
+			</control>
+			<control type="image">
+				<left>80</left>
+				<top>640</top>
+				<width>360</width>
+				<height>360</height>
+				<aspectratio aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[MusicPlayer.Cover]</texture>
+			</control>
+			<control type="label">
+				<left>480</left>
+				<top>780</top>
+				<width>1360</width>
+				<height>110</height>
+				<aligny>bottom</aligny>
+				<font>Nickel_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[MusicPlayer.Title]</label>
+			</control>
+			<control type="label">
+				<left>480</left>
+				<top>900</top>
+				<width>1360</width>
+				<height>50</height>
+				<aligny>center</aligny>
+				<font>Nickel_Heading</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>[UPPERCASE]$INFO[MusicPlayer.Artist]$INFO[MusicPlayer.Album, / ]$INFO[MusicPlayer.Year, / ][/UPPERCASE]</label>
+			</control>
+			<control type="label">
+				<left>480</left>
+				<top>950</top>
+				<width>1360</width>
+				<height>50</height>
+				<aligny>center</aligny>
+				<font>Nickel_Row</font>
+				<textcolor>nickel_faint</textcolor>
+				<label>$INFO[MusicPlayer.offset(1).Title,Ensuite : ]$INFO[MusicPlayer.offset(1).Artist, / ]</label>
+				<visible>MusicPlayer.HasNext + !Window.IsVisible(volumebar)</visible>
+			</control>
+		</control>
+	</controls>
+</window>

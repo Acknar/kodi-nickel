@@ -1,0 +1,721 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : chaînes TV (maquette v3 14). Liste des chaînes à gauche ; à droite, aperçu en direct de la chaîne au focus
+	(démarré au bout d'une seconde sans bouger, minuteur nickel_tv_preview de Timers.xml) et programme en cours /
+	suivant (guide XMLTV de xmltvfr.fr dans PVR IPTV Simple). OK sur la chaîne déjà en aperçu : plein écran (Kodi).
+	Fond : image floutée de la chaîne au focus (Kodi ne sait ni flouter une vidéo ni l'afficher deux fois sans surcharge).
+-->
+<includes>
+
+	<variable name="Nickel_TV_Channel_Badge">
+		<!-- logo réel : Kodi l'emballe en image://pvrchannel_tv@https…/ (sans logo : image://pvrchannel_tv@Nom/) -->
+		<value condition="String.Contains(ListItem.Icon,@http)">$INFO[ListItem.Icon]</value>
+	</variable>
+
+	<!-- copie blanche d'un logo à texte noir (helper : nickel_tv_logos) ; absente = rien ne se charge -->
+	<variable name="Nickel_TV_Logo_White">
+		<value condition="String.Contains(ListItem.Icon,@http)">special://profile/addon_data/script.nickel.helper/logos/$INFO[ListItem.ChannelName].png</value>
+	</variable>
+	<include name="Nickel_TV_Row">
+		<param name="height" default="92" />
+		<param name="badge_top" default="16" />
+		<param name="logo_top" default="22" />
+		<definition>
+			<control type="label">
+				<width>62</width>
+				<height>$PARAM[height]</height>
+				<aligny>center</aligny>
+				<font>Nickel_Filter</font>
+				<textcolor>nickel_dim</textcolor>
+				<label>$INFO[ListItem.ChannelNumberLabel]</label>
+			</control>
+			<control type="image">
+				<left>72</left>
+				<top>$PARAM[logo_top]</top>
+				<width>84</width>
+				<height>48</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">$VAR[Nickel_TV_Channel_Badge]</texture>
+			</control>
+			<control type="image">
+				<left>72</left>
+				<top>$PARAM[logo_top]</top>
+				<width>84</width>
+				<height>48</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">$VAR[Nickel_TV_Logo_White]</texture>
+			</control>
+			<control type="label">
+				<left>70</left>
+				<top>$PARAM[badge_top]</top>
+				<width>88</width>
+				<height>60</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>Nickel_Badge</font>
+				<textcolor>nickel_text3</textcolor>
+				<focusedcolor>nickel_text3</focusedcolor>
+				<selectedcolor>nickel_text3</selectedcolor>
+				<disabledcolor>nickel_text3</disabledcolor>
+				<label>$INFO[ListItem.ChannelName]</label>
+				<visible>!String.Contains(ListItem.Icon,@http)</visible>
+			</control>
+			<nested />
+		</definition>
+	</include>
+
+	<include name="Nickel_TV_View">
+		<!-- fond : vidéo en direct plein écran, très assombrie -->
+		<control type="group">
+			<visible>Control.IsVisible(524)</visible>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+			</control>
+			<!-- fond : la chaîne en direct, plein écran et très assombrie (une seconde vidéo avait été retirée le
+			     3 décembre 2026 pendant les plantages du GPU ; leur cause était le décodage VA-API, désactivé depuis) -->
+			<control type="videowindow">
+				<width>1920</width>
+				<height>1080</height>
+				<visible>Player.HasVideo</visible>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="E80C0C0B">nickel/white.png</texture>
+				<visible>Player.HasVideo</visible>
+			</control>
+			<control type="image">
+				<width>1100</width>
+				<height>1080</height>
+				<texture colordiffuse="C00C0C0B">nickel/gradient_left.png</texture>
+			</control>
+		</control>
+		<include content="Nickel_TV_Header">
+			<param name="visible" value="Control.IsVisible(524)" />
+			<param name="target" value="524" />
+		</include>
+		<!-- liste des chaînes -->
+		<control type="list" id="524">
+			<viewtype label="Chaînes Nickel">list</viewtype>
+			<left>80</left>
+			<top>150</top>
+			<width>720</width>
+			<height>880</height>
+			<orientation>vertical</orientation>
+			<focusposition>3</focusposition>
+			<movement>3</movement>
+			<scrolltime tween="cubic" easing="out">220</scrolltime>
+			<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_524</include>
+			<onup>4530</onup>
+			<!-- OK sur la chaîne déjà en aperçu : plein écran (sinon Kodi lance la chaîne dans l'aperçu) -->
+			<onclick condition="Player.HasVideo + String.IsEqual(Container(524).ListItem.ChannelName,VideoPlayer.ChannelName)">ActivateWindow(fullscreenvideo)</onclick>
+			<visible>Window.IsActive(tvchannels)</visible>
+			<itemlayout width="720" height="96">
+				<include content="Nickel_TV_Row">
+					<param name="badge_top" value="18" />
+					<param name="logo_top" value="24" />
+					<param name="height" value="96" />
+					<control type="label">
+						<left>174</left>
+						<top>14</top>
+						<width>540</width>
+						<height>40</height>
+						<font>Nickel_Heading</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.ChannelName]</label>
+					</control>
+					<control type="image">
+						<left>174</left>
+						<top>56</top>
+						<width>6</width>
+						<height>26</height>
+						<texture colordiffuse="$VAR[Nickel_Genre_Color]">nickel/white.png</texture>
+					</control>
+					<control type="label">
+						<left>192</left>
+						<top>52</top>
+						<width>522</width>
+						<height>34</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_faint</textcolor>
+						<label>$INFO[ListItem.Title]</label>
+					</control>
+				</include>
+			</itemlayout>
+			<focusedlayout width="720" height="124">
+				<include content="Nickel_TV_Row">
+					<param name="badge_top" value="28" />
+					<param name="logo_top" value="34" />
+					<param name="height" value="116" />
+					<control type="label">
+						<left>174</left>
+						<top>10</top>
+						<width>540</width>
+						<height>56</height>
+						<font>Nickel_List_Focused</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.ChannelName]</label>
+						<visible>Control.HasFocus(524)</visible>
+					</control>
+					<control type="label">
+						<left>174</left>
+						<top>14</top>
+						<width>540</width>
+						<height>40</height>
+						<font>Nickel_Heading</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.ChannelName]</label>
+						<visible>!Control.HasFocus(524)</visible>
+					</control>
+					<control type="image">
+						<left>174</left>
+						<top>66</top>
+						<width>6</width>
+						<height>28</height>
+						<texture colordiffuse="$VAR[Nickel_Genre_Color]">nickel/white.png</texture>
+					</control>
+					<control type="label">
+						<left>192</left>
+						<top>62</top>
+						<width>522</width>
+						<height>36</height>
+						<font>Nickel_Filter</font>
+						<textcolor>nickel_text3</textcolor>
+						<label>$INFO[ListItem.Title]</label>
+					</control>
+					<control type="progress">
+						<left>174</left>
+						<top>104</top>
+						<width>420</width>
+						<height>8</height>
+						<info>ListItem.Progress</info>
+						<texturebg border="4" colordiffuse="nickel_track">nickel/flat_bar.png</texturebg>
+						<midtexture border="4" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+						<visible>!String.IsEmpty(ListItem.Title)</visible>
+					</control>
+				</include>
+			</focusedlayout>
+		</control>
+		<include content="Nickel_Chevrons"><param name="id" value="524" /><param name="left" value="416" /><param name="up" value="102" /><param name="down" value="1032" /></include>
+		<!-- aperçu en direct et programme de la chaîne au focus -->
+		<control type="group">
+			<visible>Control.IsVisible(524)</visible>
+			<control type="image">
+				<left>840</left>
+				<top>150</top>
+				<width>1000</width>
+				<height>562</height>
+				<texture colordiffuse="FF161615">nickel/white.png</texture>
+			</control>
+			<control type="image">
+				<left>1240</left>
+				<top>371</top>
+				<width>200</width>
+				<height>120</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">$VAR[Nickel_TV_Channel_Badge]</texture>
+				<visible>!String.IsEqual(Container(524).ListItem.ChannelName,VideoPlayer.ChannelName)</visible>
+			</control>
+			<control type="videowindow">
+				<left>840</left>
+				<top>150</top>
+				<width>1000</width>
+				<height>562</height>
+				<visible>Player.HasVideo + String.IsEqual(Container(524).ListItem.ChannelName,VideoPlayer.ChannelName)</visible>
+			</control>
+			<control type="label">
+				<left>840</left>
+				<top>736</top>
+				<width>1000</width>
+				<height>64</height>
+				<font>Nickel_OSD_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$VAR[Nickel_TV_Title]</label>
+			</control>
+			<control type="image">
+				<left>840</left>
+				<top>806</top>
+				<width>6</width>
+				<height>28</height>
+				<texture colordiffuse="$VAR[Nickel_Genre_Color]">nickel/white.png</texture>
+			</control>
+			<control type="label">
+				<left>860</left>
+				<top>800</top>
+				<width>980</width>
+				<height>40</height>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>[UPPERCASE]$INFO[ListItem.StartTime]$INFO[ListItem.EndTime, – ]$INFO[ListItem.Genre, / ][/UPPERCASE]</label>
+			</control>
+			<control type="progress">
+				<left>840</left>
+				<top>854</top>
+				<width>640</width>
+				<height>10</height>
+				<info>ListItem.Progress</info>
+				<texturebg border="5" colordiffuse="nickel_disabled">nickel/flat_bar.png</texturebg>
+				<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+				<visible>!String.IsEmpty(ListItem.Title)</visible>
+			</control>
+			<control type="label">
+				<left>1500</left>
+				<top>840</top>
+				<width>340</width>
+				<height>40</height>
+				<align>right</align>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>$INFO[ListItem.EndTime,FIN À ]</label>
+			</control>
+			<control type="textbox">
+				<left>840</left>
+				<top>884</top>
+				<width>1000</width>
+				<height>110</height>
+				<font>Nickel_Body</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>$INFO[ListItem.Plot]</label>
+				<autoscroll delay="12000" time="4000" repeat="10000">true</autoscroll>
+			</control>
+			<control type="label">
+				<left>840</left>
+				<top>1000</top>
+				<width>1000</width>
+				<height>40</height>
+				<font>Nickel_Filter</font>
+				<textcolor>nickel_dim</textcolor>
+				<label>$INFO[ListItem.NextStartTime,Ensuite  ,  ]$INFO[ListItem.NextTitle]</label>
+			</control>
+		</control>
+	</include>
+
+	<!-- en-tête commun TV / guide : « TV  Chaînes / Guide / Replay », rubrique active en blanc -->
+	<include name="Nickel_TV_Header">
+		<param name="visible" />
+		<param name="target" />
+		<param name="chaines_color" default="$VAR[Light_Color]" />
+		<param name="guide_color" default="nickel_dim" />
+		<param name="replay_color" default="nickel_dim" />
+		<definition>
+		<control type="group">
+			<visible>$PARAM[visible]</visible>
+			<control type="grouplist" id="4530">
+				<left>80</left>
+				<top>48</top>
+				<width>1300</width>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<itemgap>0</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="label">
+					<width>auto</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<font>Nickel_Bar_Title</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>TV</label>
+				</control>
+				<include content="Nickel_Header_Slash"><param name="id" value="4539" /><param name="visible" value="true" /></include>
+				<include content="Nickel_Header_Button">
+					<param name="id" value="4531" />
+					<param name="label" value="Chaînes" />
+					<param name="color" value="$PARAM[chaines_color]" />
+					<param name="left" value="4531" />
+					<param name="right" value="4532" />
+					<param name="visible" value="true" />
+					<onclick condition="Window.IsActive(tvchannels)">SetFocus(524)</onclick>
+					<onclick condition="!Window.IsActive(tvchannels)">ActivateWindow(TVChannels)</onclick>
+					<ondown>$PARAM[target]</ondown>
+				</include>
+				<include content="Nickel_Header_Slash"><param name="id" value="4593" /><param name="visible" value="true" /></include>
+				<include content="Nickel_Header_Button">
+					<param name="id" value="4532" />
+					<param name="label" value="Guide" />
+					<param name="color" value="$PARAM[guide_color]" />
+					<param name="left" value="4531" />
+					<param name="right" value="4533" />
+					<param name="visible" value="true" />
+					<onclick condition="Window.IsActive(tvguide)">SetFocus(10)</onclick>
+					<onclick condition="!Window.IsActive(tvguide)">ActivateWindow(TVGuide)</onclick>
+					<ondown>$PARAM[target]</ondown>
+				</include>
+				<include content="Nickel_Header_Slash"><param name="id" value="4594" /><param name="visible" value="[System.AddonIsEnabled(plugin.video.catchuptvandmore) | !String.IsEmpty(Skin.String(Nickel_TV_Replay))] + !String.IsEqual(Skin.String(Nickel_TV_Replay),none)" /></include>
+				<!-- Replay : Catch-up TV &amp; More (replay des chaînes françaises) -->
+				<include content="Nickel_Header_Button">
+					<param name="id" value="4533" />
+					<param name="label" value="Replay" />
+					<param name="color" value="$PARAM[replay_color]" />
+					<param name="left" value="4532" />
+					<param name="right" value="4534" />
+					<param name="visible" value="[System.AddonIsEnabled(plugin.video.catchuptvandmore) | !String.IsEmpty(Skin.String(Nickel_TV_Replay))] + !String.IsEqual(Skin.String(Nickel_TV_Replay),none)" />
+					<!-- service de replay choisi (Paramètres → Menu principal → TV) ; Catch-up TV &amp; More : directement les
+					     chaînes françaises (menu « Télévision de rattrapage / France » de l'extension) -->
+					<onclick condition="Pvr.IsPlayingTv">PlayerControl(Stop)</onclick>
+					<onclick condition="![String.IsEmpty(Skin.String(Nickel_TV_Replay)) | String.IsEqual(Skin.String(Nickel_TV_Replay),plugin.video.catchuptvandmore)]">RunScript(script.nickel.helper,action=nickel_replay)</onclick>
+					<onclick condition="[String.IsEmpty(Skin.String(Nickel_TV_Replay)) | String.IsEqual(Skin.String(Nickel_TV_Replay),plugin.video.catchuptvandmore)] + !$EXP[Nickel_Replay]">ActivateWindow(Videos,plugin://plugin.video.catchuptvandmore/resources/lib/main/generic_menu/?_pickle_=8004953a000000000000007d94288c075f7469746c655f948c064672616e6365948c08786d6c74765f6964944e8c076974656d5f6964948c0966725f7265706c617994752e,return)</onclick>
+					<!-- déjà dans le Replay mais dans une sous-rubrique : retour au début du choix (chaînes françaises) -->
+					<onclick condition="[String.IsEmpty(Skin.String(Nickel_TV_Replay)) | String.IsEqual(Skin.String(Nickel_TV_Replay),plugin.video.catchuptvandmore)] + $EXP[Nickel_Replay] + !String.IsEqual(Container.FolderPath,plugin://plugin.video.catchuptvandmore/resources/lib/main/generic_menu/?_pickle_=8004953a000000000000007d94288c075f7469746c655f948c064672616e6365948c08786d6c74765f6964944e8c076974656d5f6964948c0966725f7265706c617994752e)">Container.Update(plugin://plugin.video.catchuptvandmore/resources/lib/main/generic_menu/?_pickle_=8004953a000000000000007d94288c075f7469746c655f948c064672616e6365948c08786d6c74765f6964944e8c076974656d5f6964948c0966725f7265706c617994752e,replace)</onclick>
+					<onclick condition="[String.IsEmpty(Skin.String(Nickel_TV_Replay)) | String.IsEqual(Skin.String(Nickel_TV_Replay),plugin.video.catchuptvandmore)] + $EXP[Nickel_Replay]">SetFocus(525)</onclick>
+					<ondown>$PARAM[target]</ondown>
+				</include>
+				<include content="Nickel_Header_Slash"><param name="id" value="4595" /><param name="visible" value="true" /></include>
+				<!-- TF1+ : le site dans le navigateur (le replay TF1+ de Catch-up est refusé par TF1) -->
+				<include content="Nickel_Header_Button">
+					<param name="id" value="4534" />
+					<param name="label" value="TF1+" />
+					<param name="color" value="nickel_dim" />
+					<param name="left" value="4533" />
+					<param name="right" value="4534" />
+					<param name="visible" value="true" />
+					<onclick condition="Pvr.IsPlayingTv">PlayerControl(Stop)</onclick>
+					<onclick>RunScript(script.nickel.helper,action=nickel_launch_app,app=tf1plus)</onclick>
+					<ondown>$PARAM[target]</ondown>
+				</include>
+			</control>
+			<control type="label">
+				<right>80</right>
+				<top>48</top>
+				<width>240</width>
+				<height>64</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>Nickel_Clock</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[System.Time]</label>
+				<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+			</control>
+		</control>
+		</definition>
+	</include>
+
+	<variable name="Nickel_TV_Title">
+		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+		<value>$INFO[ListItem.ChannelName]</value>
+	</variable>
+
+
+	<!-- couleur de la famille du programme (catégories françaises du guide xmltvfr.fr) : jeunesse, sport, info,
+	     documentaire, film, série, musique, magazine et divertissement ; transparent sinon -->
+	<variable name="Nickel_Genre_Color">
+		<value condition="String.Contains(ListItem.Genre,animation) | String.Contains(ListItem.Genre,Dessin anim) | String.Contains(ListItem.Genre,Jeunesse) | String.Contains(ListItem.Genre,Enfants)">FFE0B84A</value>
+		<value condition="String.Contains(ListItem.Genre,sport) | String.Contains(ListItem.Genre,Automobilisme) | String.Contains(ListItem.Genre,Football) | String.Contains(ListItem.Genre,Rugby) | String.Contains(ListItem.Genre,Tennis) | String.Contains(ListItem.Genre,Cyclisme) | String.Contains(ListItem.Genre,Equitation) | String.Contains(ListItem.Genre,Basket) | String.Contains(ListItem.Genre,Handball) | String.Contains(ListItem.Genre,Golf) | String.Contains(ListItem.Genre,Athlétisme) | String.Contains(ListItem.Genre,Ski) | String.Contains(ListItem.Genre,Boxe)">FF5FAE6B</value>
+		<value condition="String.Contains(ListItem.Genre,information) | String.Contains(ListItem.Genre,Journal) | String.Contains(ListItem.Genre,News) | String.Contains(ListItem.Genre,Infos) | String.Contains(ListItem.Genre,Météo) | String.Contains(ListItem.Genre,Débat) | String.Contains(ListItem.Genre,Politique)">FF5A8FD6</value>
+		<value condition="String.Contains(ListItem.Genre,Documentaire) | String.Contains(ListItem.Genre,Doc ) | String.Contains(ListItem.Genre,Découverte) | String.Contains(ListItem.Genre,Histoire) | String.Contains(ListItem.Genre,Nature) | String.Contains(ListItem.Genre,Animalier) | String.Contains(ListItem.Genre,Science)">FF4FA6A0</value>
+		<value condition="String.Contains(ListItem.Genre,Film) | String.Contains(ListItem.Genre,Cinéma) | String.Contains(ListItem.Genre,Téléfilm) | String.Contains(ListItem.Genre,Drame) | String.Contains(ListItem.Genre,Comédie) | String.Contains(ListItem.Genre,Thriller) | String.Contains(ListItem.Genre,Policier) | String.Contains(ListItem.Genre,Western) | String.Contains(ListItem.Genre,Horreur) | String.Contains(ListItem.Genre,Action) | String.Contains(ListItem.Genre,Aventure)">FFC75A5A</value>
+		<value condition="String.Contains(ListItem.Genre,Série) | String.Contains(ListItem.Genre,Feuilleton) | String.Contains(ListItem.Genre,Sitcom)">FF9A7FD1</value>
+		<value condition="String.Contains(ListItem.Genre,Musique) | String.Contains(ListItem.Genre,Clips) | String.Contains(ListItem.Genre,Concert) | String.Contains(ListItem.Genre,Musical) | String.Contains(ListItem.Genre,Opéra) | String.Contains(ListItem.Genre,Spectacle)">FFD06FA0</value>
+		<value condition="String.Contains(ListItem.Genre,Magazine) | String.Contains(ListItem.Genre,Divertissement) | String.Contains(ListItem.Genre,Jeu) | String.Contains(ListItem.Genre,Téléréalité) | String.Contains(ListItem.Genre,Talk) | String.Contains(ListItem.Genre,Humour) | String.Contains(ListItem.Genre,Variétés) | String.Contains(ListItem.Genre,Emission) | String.Contains(ListItem.Genre,Culture)">FFD9874A</value>
+		<value>00000000</value>
+	</variable>
+	<!-- cases du guide : couleur de la famille en entier, sombre au repos, vive au focus -->
+	<variable name="Nickel_Genre_Cell">
+		<value condition="String.Contains(ListItem.Genre,animation) | String.Contains(ListItem.Genre,Dessin anim) | String.Contains(ListItem.Genre,Jeunesse) | String.Contains(ListItem.Genre,Enfants)">60E0B84A</value>
+		<value condition="String.Contains(ListItem.Genre,sport) | String.Contains(ListItem.Genre,Automobilisme) | String.Contains(ListItem.Genre,Football) | String.Contains(ListItem.Genre,Rugby) | String.Contains(ListItem.Genre,Tennis) | String.Contains(ListItem.Genre,Cyclisme) | String.Contains(ListItem.Genre,Equitation) | String.Contains(ListItem.Genre,Basket) | String.Contains(ListItem.Genre,Handball) | String.Contains(ListItem.Genre,Golf) | String.Contains(ListItem.Genre,Athlétisme) | String.Contains(ListItem.Genre,Ski) | String.Contains(ListItem.Genre,Boxe)">605FAE6B</value>
+		<value condition="String.Contains(ListItem.Genre,information) | String.Contains(ListItem.Genre,Journal) | String.Contains(ListItem.Genre,News) | String.Contains(ListItem.Genre,Infos) | String.Contains(ListItem.Genre,Météo) | String.Contains(ListItem.Genre,Débat) | String.Contains(ListItem.Genre,Politique)">605A8FD6</value>
+		<value condition="String.Contains(ListItem.Genre,Documentaire) | String.Contains(ListItem.Genre,Doc ) | String.Contains(ListItem.Genre,Découverte) | String.Contains(ListItem.Genre,Histoire) | String.Contains(ListItem.Genre,Nature) | String.Contains(ListItem.Genre,Animalier) | String.Contains(ListItem.Genre,Science)">604FA6A0</value>
+		<value condition="String.Contains(ListItem.Genre,Film) | String.Contains(ListItem.Genre,Cinéma) | String.Contains(ListItem.Genre,Téléfilm) | String.Contains(ListItem.Genre,Drame) | String.Contains(ListItem.Genre,Comédie) | String.Contains(ListItem.Genre,Thriller) | String.Contains(ListItem.Genre,Policier) | String.Contains(ListItem.Genre,Western) | String.Contains(ListItem.Genre,Horreur) | String.Contains(ListItem.Genre,Action) | String.Contains(ListItem.Genre,Aventure)">60C75A5A</value>
+		<value condition="String.Contains(ListItem.Genre,Série) | String.Contains(ListItem.Genre,Feuilleton) | String.Contains(ListItem.Genre,Sitcom)">609A7FD1</value>
+		<value condition="String.Contains(ListItem.Genre,Musique) | String.Contains(ListItem.Genre,Clips) | String.Contains(ListItem.Genre,Concert) | String.Contains(ListItem.Genre,Musical) | String.Contains(ListItem.Genre,Opéra) | String.Contains(ListItem.Genre,Spectacle)">60D06FA0</value>
+		<value condition="String.Contains(ListItem.Genre,Magazine) | String.Contains(ListItem.Genre,Divertissement) | String.Contains(ListItem.Genre,Jeu) | String.Contains(ListItem.Genre,Téléréalité) | String.Contains(ListItem.Genre,Talk) | String.Contains(ListItem.Genre,Humour) | String.Contains(ListItem.Genre,Variétés) | String.Contains(ListItem.Genre,Emission) | String.Contains(ListItem.Genre,Culture)">60D9874A</value>
+		<value>FF1C1C1B</value>
+	</variable>
+	<variable name="Nickel_Genre_Cell_Focus">
+		<value condition="String.Contains(ListItem.Genre,animation) | String.Contains(ListItem.Genre,Dessin anim) | String.Contains(ListItem.Genre,Jeunesse) | String.Contains(ListItem.Genre,Enfants)">D0E0B84A</value>
+		<value condition="String.Contains(ListItem.Genre,sport) | String.Contains(ListItem.Genre,Automobilisme) | String.Contains(ListItem.Genre,Football) | String.Contains(ListItem.Genre,Rugby) | String.Contains(ListItem.Genre,Tennis) | String.Contains(ListItem.Genre,Cyclisme) | String.Contains(ListItem.Genre,Equitation) | String.Contains(ListItem.Genre,Basket) | String.Contains(ListItem.Genre,Handball) | String.Contains(ListItem.Genre,Golf) | String.Contains(ListItem.Genre,Athlétisme) | String.Contains(ListItem.Genre,Ski) | String.Contains(ListItem.Genre,Boxe)">D05FAE6B</value>
+		<value condition="String.Contains(ListItem.Genre,information) | String.Contains(ListItem.Genre,Journal) | String.Contains(ListItem.Genre,News) | String.Contains(ListItem.Genre,Infos) | String.Contains(ListItem.Genre,Météo) | String.Contains(ListItem.Genre,Débat) | String.Contains(ListItem.Genre,Politique)">D05A8FD6</value>
+		<value condition="String.Contains(ListItem.Genre,Documentaire) | String.Contains(ListItem.Genre,Doc ) | String.Contains(ListItem.Genre,Découverte) | String.Contains(ListItem.Genre,Histoire) | String.Contains(ListItem.Genre,Nature) | String.Contains(ListItem.Genre,Animalier) | String.Contains(ListItem.Genre,Science)">D04FA6A0</value>
+		<value condition="String.Contains(ListItem.Genre,Film) | String.Contains(ListItem.Genre,Cinéma) | String.Contains(ListItem.Genre,Téléfilm) | String.Contains(ListItem.Genre,Drame) | String.Contains(ListItem.Genre,Comédie) | String.Contains(ListItem.Genre,Thriller) | String.Contains(ListItem.Genre,Policier) | String.Contains(ListItem.Genre,Western) | String.Contains(ListItem.Genre,Horreur) | String.Contains(ListItem.Genre,Action) | String.Contains(ListItem.Genre,Aventure)">D0C75A5A</value>
+		<value condition="String.Contains(ListItem.Genre,Série) | String.Contains(ListItem.Genre,Feuilleton) | String.Contains(ListItem.Genre,Sitcom)">D09A7FD1</value>
+		<value condition="String.Contains(ListItem.Genre,Musique) | String.Contains(ListItem.Genre,Clips) | String.Contains(ListItem.Genre,Concert) | String.Contains(ListItem.Genre,Musical) | String.Contains(ListItem.Genre,Opéra) | String.Contains(ListItem.Genre,Spectacle)">D0D06FA0</value>
+		<value condition="String.Contains(ListItem.Genre,Magazine) | String.Contains(ListItem.Genre,Divertissement) | String.Contains(ListItem.Genre,Jeu) | String.Contains(ListItem.Genre,Téléréalité) | String.Contains(ListItem.Genre,Talk) | String.Contains(ListItem.Genre,Humour) | String.Contains(ListItem.Genre,Variétés) | String.Contains(ListItem.Genre,Emission) | String.Contains(ListItem.Genre,Culture)">D0D9874A</value>
+		<value>FF3A3A38</value>
+	</variable>
+
+
+	<!-- 525 : Replay (Catch-up TV & More) au style de l'onglet Chaînes : en-tête TV (Replay sélectionné), liste
+	     à gauche avec logos ou vignettes en pastille, image, titre et résumé de l'élément au focus à droite -->
+	<expression name="Nickel_Replay">String.StartsWith(Container.FolderPath,plugin://plugin.video.catchuptvandmore) | String.StartsWith(Container.FolderPath,plugin://plugin.video.orange.fr/)</expression>
+	<variable name="Nickel_Replay_Art">
+		<value condition="!String.IsEmpty(Container(525).ListItem.Art(fanart)) + !String.Contains(Container(525).ListItem.Art(fanart),catchuptvandmore%2ffanart) + !String.Contains(Container(525).ListItem.Art(fanart),catchuptvandmore/fanart)">$INFO[Container(525).ListItem.Art(fanart)]</value>
+		<value condition="!String.IsEmpty(Container(525).ListItem.Art(thumb))">$INFO[Container(525).ListItem.Art(thumb)]</value>
+		<value>$INFO[Container(525).ListItem.Icon]</value>
+	</variable>
+	<!-- fond : seulement une vraie image de chaîne ou d'émission (pas le fond générique de l'extension) -->
+	<variable name="Nickel_Replay_Bg">
+		<value condition="!String.IsEmpty(Container(525).ListItem.Art(fanart)) + !String.Contains(Container(525).ListItem.Art(fanart),catchuptvandmore%2ffanart) + !String.Contains(Container(525).ListItem.Art(fanart),catchuptvandmore/fanart)">$INFO[Container(525).ListItem.Art(fanart)]</value>
+	</variable>
+	<!-- rubriques du Replay (genres, chaînes, recherche…) : icônes Nickel à la place des icônes de l'extension
+	     et des illustrations des catégories ; les vraies images (logos de chaînes, émissions) restent -->
+	<expression name="Nickel_Replay_Use_Icon">String.Contains(ListItem.Art(thumb),catchuptvandmore/icon) | String.Contains(ListItem.Art(thumb),catchuptvandmore%2ficon) | String.Contains(ListItem.Art(thumb),codequick) | String.IsEmpty(ListItem.Art(thumb)) | String.Contains(Container.FolderPath,/categories/)</expression>
+	<expression name="Nickel_Replay_Focus_Use_Icon">String.Contains(Container(525).ListItem.Art(thumb),catchuptvandmore/icon) | String.Contains(Container(525).ListItem.Art(thumb),catchuptvandmore%2ficon) | String.Contains(Container(525).ListItem.Art(thumb),codequick) | String.IsEmpty(Container(525).ListItem.Art(thumb)) | String.Contains(Container.FolderPath,/categories/)</expression>
+	<variable name="Nickel_Replay_Icon">
+		<value condition="String.Contains(ListItem.Label,Recherch)">nickel/genres/search.png</value>
+		<value condition="String.Contains(ListItem.Label,Direct) | String.Contains(ListItem.Label,Live)">nickel/genres/live.png</value>
+		<value condition="String.Contains(ListItem.Label,Chaîne) | String.Contains(ListItem.Label,Chaine)">nickel/genres/channels.png</value>
+		<value condition="String.Contains(ListItem.Label,Catégor) | String.Contains(ListItem.Label,Categor) | String.Contains(ListItem.Label,Genre)">nickel/genres/categories.png</value>
+		<value condition="String.Contains(ListItem.Label,A-Z) | String.Contains(ListItem.Label,Tous les) | String.Contains(ListItem.Label,Toutes les) | String.Contains(ListItem.Label,Liste)">nickel/genres/list.png</value>
+		<value condition="String.Contains(ListItem.Label,Série) | String.Contains(ListItem.Label,Serie) | String.Contains(ListItem.Label,Fiction) | String.Contains(ListItem.Label,Feuilleton)">nickel/genres/series.png</value>
+		<value condition="String.Contains(ListItem.Label,Ciném) | String.Contains(ListItem.Label,Cinem) | String.Contains(ListItem.Label,Film)">nickel/genres/cinema.png</value>
+		<value condition="String.Contains(ListItem.Label,Jeunesse) | String.Contains(ListItem.Label,Enfant) | String.Contains(ListItem.Label,Kids) | String.Contains(ListItem.Label,Dessin) | String.Contains(ListItem.Label,Anim)">nickel/genres/kids.png</value>
+		<value condition="String.Contains(ListItem.Label,Docu) | String.Contains(ListItem.Label,Découv) | String.Contains(ListItem.Label,Reportage) | String.Contains(ListItem.Label,Société) | String.Contains(ListItem.Label,Societe) | String.Contains(ListItem.Label,Histoire) | String.Contains(ListItem.Label,Science) | String.Contains(ListItem.Label,Nature)">nickel/genres/documentary.png</value>
+		<value condition="String.Contains(ListItem.Label,Info) | String.Contains(ListItem.Label,JT) | String.Contains(ListItem.Label,Journal) | String.Contains(ListItem.Label,Actu) | String.Contains(ListItem.Label,Politique) | String.Contains(ListItem.Label,Débat) | String.Contains(ListItem.Label,Parlement) | String.Contains(ListItem.Label,Magazine) | String.Contains(ListItem.Label,Météo)">nickel/genres/news.png</value>
+		<value condition="String.Contains(ListItem.Label,Sport) | String.Contains(ListItem.Label,Rugby) | String.Contains(ListItem.Label,Foot) | String.Contains(ListItem.Label,NBA) | String.Contains(ListItem.Label,NFL) | String.Contains(ListItem.Label,Tennis) | String.Contains(ListItem.Label,Golf) | String.Contains(ListItem.Label,Vélo) | String.Contains(ListItem.Label,Biathlon) | String.Contains(ListItem.Label,Auto)">nickel/genres/sport.png</value>
+		<value condition="String.Contains(ListItem.Label,Arts) | String.Contains(ListItem.Label,Culture) | String.Contains(ListItem.Label,Musique) | String.Contains(ListItem.Label,Concert) | String.Contains(ListItem.Label,Spectacle) | String.Contains(ListItem.Label,Théâtre)">nickel/genres/arts.png</value>
+		<value condition="String.Contains(ListItem.Label,Divert) | String.Contains(ListItem.Label,Émission) | String.Contains(ListItem.Label,Emission) | String.Contains(ListItem.Label,Jeu) | String.Contains(ListItem.Label,Humour) | String.Contains(ListItem.Label,Variét) | String.Contains(ListItem.Label,Talk)">nickel/genres/entertainment.png</value>
+		<value>nickel/genres/replay.png</value>
+	</variable>
+	<variable name="Nickel_Replay_Icon_Bold">
+		<value condition="String.Contains(ListItem.Label,Recherch)">nickel/genres/search_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,Direct) | String.Contains(ListItem.Label,Live)">nickel/genres/live_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,Chaîne) | String.Contains(ListItem.Label,Chaine)">nickel/genres/channels_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,Catégor) | String.Contains(ListItem.Label,Categor) | String.Contains(ListItem.Label,Genre)">nickel/genres/categories_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,A-Z) | String.Contains(ListItem.Label,Tous les) | String.Contains(ListItem.Label,Toutes les) | String.Contains(ListItem.Label,Liste)">nickel/genres/list_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,Série) | String.Contains(ListItem.Label,Serie) | String.Contains(ListItem.Label,Fiction) | String.Contains(ListItem.Label,Feuilleton)">nickel/genres/series_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,Ciném) | String.Contains(ListItem.Label,Cinem) | String.Contains(ListItem.Label,Film)">nickel/genres/cinema_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,Jeunesse) | String.Contains(ListItem.Label,Enfant) | String.Contains(ListItem.Label,Kids) | String.Contains(ListItem.Label,Dessin) | String.Contains(ListItem.Label,Anim)">nickel/genres/kids_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,Docu) | String.Contains(ListItem.Label,Découv) | String.Contains(ListItem.Label,Reportage) | String.Contains(ListItem.Label,Société) | String.Contains(ListItem.Label,Societe) | String.Contains(ListItem.Label,Histoire) | String.Contains(ListItem.Label,Science) | String.Contains(ListItem.Label,Nature)">nickel/genres/documentary_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,Info) | String.Contains(ListItem.Label,JT) | String.Contains(ListItem.Label,Journal) | String.Contains(ListItem.Label,Actu) | String.Contains(ListItem.Label,Politique) | String.Contains(ListItem.Label,Débat) | String.Contains(ListItem.Label,Parlement) | String.Contains(ListItem.Label,Magazine) | String.Contains(ListItem.Label,Météo)">nickel/genres/news_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,Sport) | String.Contains(ListItem.Label,Rugby) | String.Contains(ListItem.Label,Foot) | String.Contains(ListItem.Label,NBA) | String.Contains(ListItem.Label,NFL) | String.Contains(ListItem.Label,Tennis) | String.Contains(ListItem.Label,Golf) | String.Contains(ListItem.Label,Vélo) | String.Contains(ListItem.Label,Biathlon) | String.Contains(ListItem.Label,Auto)">nickel/genres/sport_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,Arts) | String.Contains(ListItem.Label,Culture) | String.Contains(ListItem.Label,Musique) | String.Contains(ListItem.Label,Concert) | String.Contains(ListItem.Label,Spectacle) | String.Contains(ListItem.Label,Théâtre)">nickel/genres/arts_bold.png</value>
+		<value condition="String.Contains(ListItem.Label,Divert) | String.Contains(ListItem.Label,Émission) | String.Contains(ListItem.Label,Emission) | String.Contains(ListItem.Label,Jeu) | String.Contains(ListItem.Label,Humour) | String.Contains(ListItem.Label,Variét) | String.Contains(ListItem.Label,Talk)">nickel/genres/entertainment_bold.png</value>
+		<value>nickel/genres/replay_bold.png</value>
+	</variable>
+	<variable name="Nickel_Replay_Focus_Icon">
+		<value condition="String.Contains(Container(525).ListItem.Label,Recherch)">nickel/genres/search_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,Direct) | String.Contains(Container(525).ListItem.Label,Live)">nickel/genres/live_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,Chaîne) | String.Contains(Container(525).ListItem.Label,Chaine)">nickel/genres/channels_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,Catégor) | String.Contains(Container(525).ListItem.Label,Categor) | String.Contains(Container(525).ListItem.Label,Genre)">nickel/genres/categories_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,A-Z) | String.Contains(Container(525).ListItem.Label,Tous les) | String.Contains(Container(525).ListItem.Label,Toutes les) | String.Contains(Container(525).ListItem.Label,Liste)">nickel/genres/list_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,Série) | String.Contains(Container(525).ListItem.Label,Serie) | String.Contains(Container(525).ListItem.Label,Fiction) | String.Contains(Container(525).ListItem.Label,Feuilleton)">nickel/genres/series_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,Ciném) | String.Contains(Container(525).ListItem.Label,Cinem) | String.Contains(Container(525).ListItem.Label,Film)">nickel/genres/cinema_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,Jeunesse) | String.Contains(Container(525).ListItem.Label,Enfant) | String.Contains(Container(525).ListItem.Label,Kids) | String.Contains(Container(525).ListItem.Label,Dessin) | String.Contains(Container(525).ListItem.Label,Anim)">nickel/genres/kids_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,Docu) | String.Contains(Container(525).ListItem.Label,Découv) | String.Contains(Container(525).ListItem.Label,Reportage) | String.Contains(Container(525).ListItem.Label,Société) | String.Contains(Container(525).ListItem.Label,Societe) | String.Contains(Container(525).ListItem.Label,Histoire) | String.Contains(Container(525).ListItem.Label,Science) | String.Contains(Container(525).ListItem.Label,Nature)">nickel/genres/documentary_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,Info) | String.Contains(Container(525).ListItem.Label,JT) | String.Contains(Container(525).ListItem.Label,Journal) | String.Contains(Container(525).ListItem.Label,Actu) | String.Contains(Container(525).ListItem.Label,Politique) | String.Contains(Container(525).ListItem.Label,Débat) | String.Contains(Container(525).ListItem.Label,Parlement) | String.Contains(Container(525).ListItem.Label,Magazine) | String.Contains(Container(525).ListItem.Label,Météo)">nickel/genres/news_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,Sport) | String.Contains(Container(525).ListItem.Label,Rugby) | String.Contains(Container(525).ListItem.Label,Foot) | String.Contains(Container(525).ListItem.Label,NBA) | String.Contains(Container(525).ListItem.Label,NFL) | String.Contains(Container(525).ListItem.Label,Tennis) | String.Contains(Container(525).ListItem.Label,Golf) | String.Contains(Container(525).ListItem.Label,Vélo) | String.Contains(Container(525).ListItem.Label,Biathlon) | String.Contains(Container(525).ListItem.Label,Auto)">nickel/genres/sport_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,Arts) | String.Contains(Container(525).ListItem.Label,Culture) | String.Contains(Container(525).ListItem.Label,Musique) | String.Contains(Container(525).ListItem.Label,Concert) | String.Contains(Container(525).ListItem.Label,Spectacle) | String.Contains(Container(525).ListItem.Label,Théâtre)">nickel/genres/arts_bold.png</value>
+		<value condition="String.Contains(Container(525).ListItem.Label,Divert) | String.Contains(Container(525).ListItem.Label,Émission) | String.Contains(Container(525).ListItem.Label,Emission) | String.Contains(Container(525).ListItem.Label,Jeu) | String.Contains(Container(525).ListItem.Label,Humour) | String.Contains(Container(525).ListItem.Label,Variét) | String.Contains(Container(525).ListItem.Label,Talk)">nickel/genres/entertainment_bold.png</value>
+		<value>nickel/genres/replay_bold.png</value>
+	</variable>
+	<include name="Nickel_Replay_Row">
+		<param name="icon" default="$VAR[Nickel_Replay_Icon]" />
+		<definition>
+			<control type="image">
+				<left>6</left>
+				<top>$PARAM[top_in]</top>
+				<width>124</width>
+				<height>64</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+				<visible>!$EXP[Nickel_Replay_Use_Icon]</visible>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>$PARAM[top_in]</top>
+				<width>56</width>
+				<height>64</height>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$PARAM[icon_color]">$PARAM[icon]</texture>
+				<visible>$EXP[Nickel_Replay_Use_Icon]</visible>
+			</control>
+			<control type="label">
+				<left>164</left>
+				<width>550</width>
+				<height>$PARAM[height]</height>
+				<aligny>center</aligny>
+				<font>$PARAM[font]</font>
+				<textcolor>$PARAM[color]</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+		</definition>
+	</include>
+	<!-- résumé de l'aperçu, sauf s'il ne fait que répéter le titre -->
+	<variable name="Nickel_Replay_Plot">
+		<value condition="String.IsEqual(Container(525).ListItem.Plot,Container(525).ListItem.Label)"></value>
+		<value>$INFO[Container(525).ListItem.Plot]</value>
+	</variable>
+	<include name="Nickel_View_Replay">
+		<control type="group">
+			<visible>Control.IsVisible(525)</visible>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>400</fadetime>
+				<texture background="true" colordiffuse="22FFFFFF">$VAR[Nickel_Replay_Bg]</texture>
+			</control>
+			<control type="image">
+				<width>1100</width>
+				<height>1080</height>
+				<texture colordiffuse="E00C0C0B">nickel/gradient_left.png</texture>
+			</control>
+		</control>
+		<include content="Nickel_TV_Header">
+			<param name="visible" value="Control.IsVisible(525)" />
+			<param name="target" value="525" />
+			<param name="chaines_color" value="nickel_dim" />
+			<param name="replay_color" value="$VAR[Light_Color]" />
+		</include>
+		<control type="list" id="525">
+			<viewtype label="Replay">list</viewtype>
+			<left>80</left>
+			<top>150</top>
+			<width>720</width>
+			<height>880</height>
+			<orientation>vertical</orientation>
+			<focusposition>3</focusposition>
+			<movement>3</movement>
+			<scrolltime tween="cubic" easing="out">220</scrolltime>
+			<onup>4530</onup>
+			<!-- Droite : boutons « Plus tard » / « Favori » sous l'aperçu (vraie vidéo ou émission, pas les rubriques) -->
+			<onright condition="!$EXP[Nickel_Replay_Focus_Use_Icon]">5261</onright>
+			<visible>$EXP[Nickel_Replay]</visible>
+			<itemlayout width="720" height="96">
+				<include content="Nickel_Replay_Row">
+					<param name="top" value="10" />
+					<param name="top_in" value="16" />
+					<param name="height" value="96" />
+					<param name="font" value="Nickel_Heading" />
+					<param name="color" value="nickel_dim" />
+					<param name="icon_color" value="nickel_dim" />
+				</include>
+			</itemlayout>
+			<focusedlayout width="720" height="116">
+				<include content="Nickel_Replay_Row">
+					<param name="top" value="20" />
+					<param name="top_in" value="26" />
+					<param name="height" value="116" />
+					<param name="font" value="Nickel_List_Focused" />
+					<param name="color" value="$VAR[Light_Color]" />
+					<param name="icon_color" value="$VAR[Accent_Color]" />
+					<param name="icon" value="$VAR[Nickel_Replay_Icon_Bold]" />
+				</include>
+			</focusedlayout>
+		</control>
+		<include content="Nickel_Chevrons"><param name="id" value="525" /><param name="left" value="416" /><param name="up" value="102" /><param name="down" value="1032" /></include>
+		<!-- à droite : image, titre, infos et résumé de l'élément au focus -->
+		<control type="group">
+			<visible>Control.IsVisible(525)</visible>
+			<animation effect="fade" start="100" end="0" time="120" condition="Container(525).Scrolling">Conditional</animation>
+			<control type="image">
+				<left>840</left>
+				<top>150</top>
+				<width>1000</width>
+				<height>562</height>
+				<aspectratio>keep</aspectratio>
+				<fadetime>250</fadetime>
+				<texture background="true">$VAR[Nickel_Replay_Art]</texture>
+				<visible>!$EXP[Nickel_Replay_Focus_Use_Icon]</visible>
+			</control>
+			<!-- rubrique : grande icône Nickel sur un cadre discret -->
+			<control type="group">
+				<visible>$EXP[Nickel_Replay_Focus_Use_Icon]</visible>
+				<control type="image">
+					<left>840</left>
+					<top>150</top>
+					<width>1000</width>
+					<height>562</height>
+					<texture colordiffuse="10EBEDEE">nickel/white.png</texture>
+				</control>
+				<control type="image">
+					<left>1220</left>
+					<top>311</top>
+					<width>240</width>
+					<height>240</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="$VAR[Accent_Color]">$VAR[Nickel_Replay_Focus_Icon]</texture>
+				</control>
+			</control>
+			<control type="label">
+				<left>840</left>
+				<top>736</top>
+				<width>1000</width>
+				<height>64</height>
+				<font>Nickel_OSD_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[Container(525).ListItem.Label]</label>
+			</control>
+			<control type="label">
+				<left>840</left>
+				<top>800</top>
+				<width>640</width>
+				<height>40</height>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>[UPPERCASE]$INFO[Container(525).ListItem.Premiered]$INFO[Container(525).ListItem.Duration(mins), / , MIN]$INFO[Container(525).ListItem.Genre, / ][/UPPERCASE]</label>
+			</control>
+			<!-- heure de fin si la vidéo est lancée maintenant, à droite comme pour les programmes des chaînes -->
+			<control type="label">
+				<left>1500</left>
+				<top>800</top>
+				<width>340</width>
+				<height>40</height>
+				<align>right</align>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>$INFO[Container(525).ListItem.EndTimeResume,FIN À ]</label>
+				<visible>!String.IsEmpty(Container(525).ListItem.Duration)</visible>
+			</control>
+			<!-- résumé, justifié -->
+			<control type="textbox">
+				<left>840</left>
+				<top>852</top>
+				<width>1000</width>
+				<height>150</height>
+				<font>Nickel_Row</font>
+				<textcolor>nickel_text2</textcolor>
+				<align>justify</align>
+				<label>$VAR[Nickel_Replay_Plot]</label>
+				<autoscroll delay="23000" time="4600" repeat="10000">true</autoscroll>
+			</control>
+			<!-- « Plus tard » / « Favori » de l'élément au focus, sous le résumé (état : propriétés du helper) -->
+			<control type="grouplist" id="5260">
+				<left>840</left>
+				<top>1010</top>
+				<width>1000</width>
+				<height>60</height>
+				<orientation>horizontal</orientation>
+				<itemgap>0</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<visible>!$EXP[Nickel_Replay_Focus_Use_Icon]</visible>
+				<!-- dans « Plus tard » : signet devant le premier bouton -->
+				<control type="image">
+					<width>64</width>
+					<height>44</height>
+					<top>8</top>
+					<aspectratio align="left">keep</aspectratio>
+					<texture colordiffuse="$VAR[Accent_Color]">nickel/icons/osd_bookmark_bold.png</texture>
+					<visible>!String.IsEmpty(Window(home).Property(nickel_later))</visible>
+				</control>
+				<include content="Nickel_Header_Button">
+					<param name="id" value="5261" />
+					<param name="label" value="Plus tard" />
+					<param name="left" value="525" />
+					<param name="right" value="5262" />
+					<param name="visible" value="true" />
+					<onfocus>RunScript(script.nickel.helper,action=nickel_list_state,container=525)</onfocus>
+					<onclick>RunScript(script.nickel.helper,action=nickel_toggle_later,container=525)</onclick>
+					<onup>4530</onup>
+				</include>
+				<include content="Nickel_Header_Slash"><param name="id" value="5269" /><param name="texture" value="$VAR[Nickel_Sep_Fav]" /><param name="visible" value="true" /></include>
+				<include content="Nickel_Header_Button">
+					<param name="id" value="5262" />
+					<param name="label" value="Favori" />
+					<param name="left" value="5261" />
+					<param name="right" value="5262" />
+					<param name="visible" value="true" />
+					<onfocus>RunScript(script.nickel.helper,action=nickel_list_state,container=525)</onfocus>
+					<onclick>RunScript(script.nickel.helper,action=nickel_toggle_favourite,container=525)</onclick>
+					<onup>4530</onup>
+				</include>
+			</control>
+		</control>
+	</include>
+</includes>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : recherche dans le guide TV. Liste Nickel (522) avec visuel et description de l'élément au focus, en-tête Nickel.
+	(Remplace les vues Copacetic 50/500-505.)
+-->
+<window>
+	<!-- tvsearch / radiosearch -->
+	<defaultcontrol always="true">522</defaultcontrol>
+	<views>522</views>
+	<backgroundcolor>nickel_bg</backgroundcolor>
+	<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	<controls>
+		<include content="Nickel_Library_Background" />
+		<include content="Nickel_View_Text_List" />
+		<include content="Nickel_Text_List_Detail" />
+		<include content="Nickel_Library_Header" />
+	</controls>
+</window>

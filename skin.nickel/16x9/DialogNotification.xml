@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : notifications de Kodi et des extensions.
+	Bandeau en haut de l'écran, opaque à 85 % : il recouvre l'en-tête le temps de l'affichage, qu'on devine dessous.
+-->
+<window>
+	<zorder>4</zorder>
+	<animation effect="slide" start="0,-160" end="0,0" time="260" tween="cubic" easing="out">WindowOpen</animation>
+	<animation effect="slide" start="0,0" end="0,-160" time="220" tween="cubic" easing="in">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>140</height>
+			<texture colordiffuse="990C0C0B">nickel/white.png</texture>
+		</control>
+		<control type="image">
+			<top>140</top>
+			<width>1920</width>
+			<height>40</height>
+			<texture colordiffuse="700C0C0B">nickel/gradient_top.png</texture>
+		</control>
+		<control type="image" id="400">
+			<left>80</left>
+			<top>38</top>
+			<width>64</width>
+			<height>64</height>
+			<aspectratio>keep</aspectratio>
+		</control>
+		<control type="label" id="401">
+			<left>170</left>
+			<top>26</top>
+			<width>1670</width>
+			<height>48</height>
+			<aligny>center</aligny>
+			<font>Nickel_Heading</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+		</control>
+		<control type="label" id="402">
+			<left>170</left>
+			<top>74</top>
+			<width>1670</width>
+			<height>40</height>
+			<aligny>center</aligny>
+			<font>Nickel_Filter</font>
+			<textcolor>nickel_text3</textcolor>
+		</control>
+	</controls>
+</window>

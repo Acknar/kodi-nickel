@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : chaînes pendant la TV en direct (OK pendant le direct) : panneau à gauche sur l'image, même rangées
+	que l'onglet TV (logo, chaîne, programme, couleur de la famille, progression). Kodi change de chaîne au clic.
+-->
+<window>
+	<!-- pvrosdchannels -->
+	<defaultcontrol always="true">11</defaultcontrol>
+	<zorder>2</zorder>
+	<animation effect="slide" start="-300,0" end="0,0" time="250" tween="cubic" easing="out">WindowOpen</animation>
+	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>900</width>
+			<height>1080</height>
+			<texture colordiffuse="F20C0C0B">nickel/white.png</texture>
+		</control>
+		<control type="image">
+			<left>900</left>
+			<width>500</width>
+			<height>1080</height>
+			<texture colordiffuse="F20C0C0B">nickel/gradient_left.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>48</top>
+			<width>760</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>Nickel_OSD_Title</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>Chaînes</label>
+		</control>
+		<control type="list" id="11">
+			<left>80</left>
+			<top>150</top>
+			<width>760</width>
+			<height>880</height>
+			<orientation>vertical</orientation>
+			<focusposition>3</focusposition>
+			<movement>3</movement>
+			<scrolltime tween="cubic" easing="out">220</scrolltime>
+			<itemlayout width="760" height="100">
+				<include content="Nickel_TV_Row">
+					<param name="badge_top" value="16" />
+					<param name="logo_top" value="22" />
+					<param name="height" value="92" />
+					<control type="label">
+						<left>174</left>
+						<top>14</top>
+						<width>560</width>
+						<height>40</height>
+						<font>Nickel_Heading</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.ChannelName]</label>
+					</control>
+					<control type="image">
+						<left>174</left>
+						<top>56</top>
+						<width>6</width>
+						<height>26</height>
+						<texture colordiffuse="$VAR[Nickel_Genre_Color]">nickel/white.png</texture>
+					</control>
+					<control type="label">
+						<left>192</left>
+						<top>52</top>
+						<width>542</width>
+						<height>34</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_faint</textcolor>
+						<label>$INFO[ListItem.Title]</label>
+					</control>
+				</include>
+			</itemlayout>
+			<focusedlayout width="760" height="124">
+				<include content="Nickel_TV_Row">
+					<param name="badge_top" value="28" />
+					<param name="logo_top" value="34" />
+					<param name="height" value="116" />
+					<control type="label">
+						<left>174</left>
+						<top>10</top>
+						<width>560</width>
+						<height>56</height>
+						<font>Nickel_List_Focused</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.ChannelName]</label>
+					</control>
+					<control type="image">
+						<left>174</left>
+						<top>70</top>
+						<width>6</width>
+						<height>26</height>
+						<texture colordiffuse="$VAR[Nickel_Genre_Color]">nickel/white.png</texture>
+					</control>
+					<control type="label">
+						<left>192</left>
+						<top>66</top>
+						<width>542</width>
+						<height>34</height>
+						<font>Nickel_Filter</font>
+						<textcolor>nickel_text3</textcolor>
+						<label>$INFO[ListItem.Title]</label>
+					</control>
+					<control type="progress">
+						<left>174</left>
+						<top>104</top>
+						<width>420</width>
+						<height>8</height>
+						<info>ListItem.Progress</info>
+						<texturebg border="4" colordiffuse="nickel_track">nickel/flat_bar.png</texturebg>
+						<midtexture border="4" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+						<visible>!String.IsEmpty(ListItem.Title)</visible>
+					</control>
+				</include>
+			</focusedlayout>
+		</control>
+		<include content="Nickel_Chevrons"><param name="id" value="11" /><param name="left" value="436" /><param name="up" value="102" /><param name="down" value="1034" /></include>
+	</controls>
+</window>

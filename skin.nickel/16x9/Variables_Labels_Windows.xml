@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+	<variable name="loginscreen_Welcome_Label">
+		<!-- Good morning / afternoon, / evening / Seasonal messages... Who's watching? -->
+		<value condition="System.Date(12-25,12-26)">$LOCALIZE[31911]</value>
+		<value condition="System.Date(04-22,04-23)">$LOCALIZE[31914]</value>
+		<value condition="System.Date(04-21,04-22) | System.Date(06-28,06-29)">$LOCALIZE[31913]</value>
+		<value condition="System.Date(03-12,03-13)">$LOCALIZE[31910]</value>
+		<value condition="System.Date(03-11,03-12)">$LOCALIZE[31909]</value>
+		<value condition="System.Date(03-22,03-23)">$LOCALIZE[31912]</value>
+		<value condition="System.Date(03-08,03-09)">$LOCALIZE[31908][CR]</value>
+		<value condition="System.Date(02-19,02-20)">$LOCALIZE[31907]</value>
+		<value condition="System.Date(02-11,02-12)">$LOCALIZE[31906]</value>
+		<value condition="System.Date(01-19,01-20)">$LOCALIZE[31905][CR]</value>
+		<value condition="System.Date(01-01,01-02)">$LOCALIZE[31904]</value>
+		<value condition="System.Time(17:00,00:00) + Integer.IsGreaterOrEqual(System.Time(hh),5)">$LOCALIZE[31901]</value>
+		<value condition="System.Time(12:00,17:00)">$LOCALIZE[31902]</value>
+		<value>$LOCALIZE[31903]</value>
+	</variable>
+
+	<variable name="musicplaylisteditor_Override_LeftLabel">
+		<value condition="String.IsEqual(ListItem.DBType,song)">$VAR[TrackNumber_Label,,.]$INFO[ListItem.Title, ]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="musicplaylisteditor_Override_LeftLabel2">
+		<value condition="String.IsEqual(ListItem.DBType,song)">$INFO[ListItem.Label2]</value>
+		<value />
+	</variable>
+	<variable name="musicplaylisteditor_Directory_Label">
+		<!-- items / item / No items -->
+		<value condition="Integer.IsGreater(Container(50).NumItems,1)">$INFO[Container(50).NumItems,, $LOCALIZE[31622]]</value>
+		<value condition="Integer.IsGreater(Container(50).NumItems,0)">$INFO[Container(50).NumItems,, $LOCALIZE[31623]]</value>
+		<value>$LOCALIZE[31625]</value>
+	</variable>
+	<variable name="musicplaylisteditor_Info_Label">
+		<value condition="!Control.HasFocus(50) + !Control.HasFocus(60) + Integer.IsGreater(Container(100).NumItems,1)">$INFO[Container(100).ListItem.Artist][CR]$INFO[Container(100).ListItem.Album][CR]$INFO[Container(100).ListItem.Year]</value>
+		<value condition="[Control.HasFocus(50) | Control.HasFocus(60)] + String.IsEqual(Container(50).ListItem.DBType,song)">$INFO[Container(50).ListItem.Artist][CR]$INFO[Container(50).ListItem.Artist][CR]$INFO[Container(50).ListItem.Year]</value>
+		<value condition="[Control.HasFocus(50) | Control.HasFocus(60)] + String.IsEqual(Container(50).ListItem.DBType,album)">$INFO[Container(50).ListItem.Artist][CR]$INFO[Container(50).ListItem.Year]</value>
+	</variable>
+	<variable name="musicplaylisteditor_Playlist_Label">
+		<!-- songs / song / No songs added -->
+		<value condition="Integer.IsGreater(Container(100).NumItems,1)">$INFO[Container(100).NumItems,, $LOCALIZE[31626]]</value>
+		<value condition="Integer.IsGreater(Container(100).NumItems,0)">$INFO[Container(100).NumItems,, $LOCALIZE[31627]]</value>
+		<value>$LOCALIZE[31628]</value>
+	</variable>
+
+	<variable name="pvrchannelmanager_Info_Label">
+		<value condition="!String.IsEmpty(Window.Property(IsRadio))">$VAR[Nickel_Divider_Bold]$INFO[Container(20).NumItems, , $LOCALIZE[19024]]</value>
+		<value>$VAR[Nickel_Divider_Bold]$INFO[Container(20).NumItems, , $LOCALIZE[19023]]</value>
+	</variable>
+
+	<variable name="pvrgroupmanager_Info_Label">
+		<value condition="!String.IsEmpty(Window.Property(IsRadio))">$VAR[Nickel_Divider_Bold]$INFO[Container(13).NumItems, , $LOCALIZE[19174]]</value>
+		<value>$VAR[Nickel_Divider_Bold]$INFO[Container(13).NumItems, , $LOCALIZE[19173]]</value>
+	</variable>
+
+	<variable name="script-upnext_Label">
+		<value condition="!Integer.IsGreater(Window.Property(Episode),9)">$VAR[Window_Property_Season_Divider_Bold]$INFO[Window.Property(season), ]$INFO[Window.Property(episode),x0]</value>
+		<value>$VAR[Window_Property_Season_Divider_Bold]$INFO[Window.Property(season), ]$INFO[Window.Property(episode),x]</value>
+	</variable>
+
+	<!-- Large / Small / Medium-->
+
+	<variable name="skinshortcuts_Background_Override_Label2">
+		<value condition="!String.IsEmpty(Container(211).ListItem.Property(backgroundLabel))">$INFO[Container(211).ListItem.Property(backgroundLabel)]</value>
+		<value />
+	</variable>
+
+	<variable name="subtitlesearch_Label">
+		<value condition="ListItem.Property(hearingimp) + ListItem.Property(sync)">$INFO[ListItem.Label,, CC SYNC]$VAR[ListItem_Label2_Divider_Bold, , ]$INFO[ListItem.Label2]</value>
+		<value condition="ListItem.Property(hearingimp)">$INFO[ListItem.Label,, CC]$VAR[ListItem_Label2_Divider_Bold, , ]$INFO[ListItem.Label2]</value>
+		<value condition="ListItem.Property(sync)">$INFO[ListItem.Label,, SYNC]$VAR[ListItem_Label2_Divider_Bold, , ]$INFO[ListItem.Label2]</value>
+		<value>$INFO[ListItem.Label]$VAR[ListItem_Label2_Divider_Bold, , ]$INFO[ListItem.Label2]</value>
+	</variable>
+
+	<variable name="videoosd_Subtitle_Toggle_Label">
+		<!-- LANG / Disabled / Not available -->
+		<value condition="VideoPlayer.SubtitlesEnabled + VideoPlayer.HasSubtitles">[UPPERCASE]$INFO[VideoPlayer.SubtitlesLanguage][/UPPERCASE]</value>
+		<value condition="VideoPlayer.HasSubtitles">$LOCALIZE[1223]</value>
+		<value>$LOCALIZE[10005]</value>
+	</variable>
+
+</includes>

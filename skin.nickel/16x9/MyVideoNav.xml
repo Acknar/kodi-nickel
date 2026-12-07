@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : vidéos (Films, Séries, Documentaires, Apps, extensions vidéo). Vues : carrousel 520, grille 521,
+	liste 522 (genres, Apps, dossiers), épisodes 523 ; en-tête Nickel avec filtres.
+-->
+<window>
+	<!-- videos -->
+	<!-- vidéo restée en fond (retour du lecteur : replay, film, série ; ou chaîne de l'onglet TV) : arrêtée à
+	     l'arrivée dans les listes vidéo -->
+	<onload condition="Player.HasVideo">PlayerControl(Stop)</onload>
+	<defaultcontrol always="true">520</defaultcontrol>
+	<onload>ClearProperty(nickel_episode_from_home,videos)</onload>
+	<onload>ClearProperty(nickel_episode_refresh,videos)</onload>
+	<onload>ClearProperty(nickel_episode_query,videos)</onload>
+	<onload>ClearProperty(nickel_episode_checked,videos)</onload>
+	<onload>ClearProperty(nickel_cursor_series,videos)</onload>
+	<onload>ClearProperty(nickel_cursor_path,home)</onload>
+	<onunload condition="!String.IsEmpty(Window(videos).Property(nickel_cursor_series))">Skin.SetString(nickel_pick_$INFO[Window(videos).Property(nickel_cursor_series)],$INFO[Window(videos).Property(nickel_cursor_number)])</onunload>
+	<views>526,520,521,522,523,525</views>
+	<backgroundcolor>nickel_bg</backgroundcolor>
+	<!-- la bibliothèque monte du bas en fondu (suite du glissement de l'accueil) -->
+	<animation effect="fade" start="0" end="100" time="400" delay="200">WindowOpen</animation>
+	<animation effect="slide" start="0,120" end="0,0" time="450" delay="200" tween="cubic" easing="out">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="250">WindowClose</animation>
+	<controls>
+		<include content="Nickel_Library_Background" />
+		<include content="Nickel_View_Rows" />
+		<include content="Nickel_View_Carousel" />
+		<include content="Nickel_View_Grid" />
+		<include content="Nickel_View_Text_List" />
+		<include content="Nickel_Text_List_Detail" />
+		<include content="Nickel_View_Episodes" />
+		<include content="Nickel_Library_Header" />
+		<!-- Replay (Catch-up TV & More) : vue 525 au style de l'onglet TV -->
+		<include content="Nickel_View_Replay" />
+		<!-- nœud brut de Kodi atteint par Retour (retour aussitôt à la racine, Timers.xml) : jamais montré -->
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+			<visible>[String.IsEqual(Container.FolderPath,videodb://) | String.IsEqual(Container.FolderPath,videodb://movies/) | String.IsEqual(Container.FolderPath,videodb://tvshows/) | String.IsEqual(Container.FolderPath,library://video/) | String.IsEqual(Container.FolderPath,plugin://script.nickel.helper/)]</visible>
+		</control>
+	</controls>
+</window>

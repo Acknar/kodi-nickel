@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : indicateur de chargement. Il prend la place de l'heure en haut à droite (les horloges des écrans Nickel
+	se masquent pendant ce temps) : il ne chevauche rien.
+-->
+<window>
+	<animation effect="fade" start="0" end="100" time="200" delay="300">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<right>80</right>
+			<top>48</top>
+			<width>56</width>
+			<height>56</height>
+			<texture colordiffuse="$VAR[Light_Color]">nickel/spinner.png</texture>
+			<animation effect="rotate" end="-360" center="auto" time="1000" loop="true" condition="true">Conditional</animation>
+			<visible>!Window.IsVisible(shutdownmenu) + !VideoPlayer.IsFullscreen</visible>
+		</control>
+		<control type="image">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>96</width>
+			<height>96</height>
+			<texture colordiffuse="$VAR[Light_Color]">nickel/spinner.png</texture>
+			<animation effect="rotate" end="-360" center="auto" time="1000" loop="true" condition="true">Conditional</animation>
+			<visible>VideoPlayer.IsFullscreen</visible>
+		</control>
+		<control type="progress" id="10">
+			<visible>false</visible>
+		</control>
+	</controls>
+</window>

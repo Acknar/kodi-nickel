@@ -1,0 +1,15 @@
+/* Page de départ de Chromium (skin Nickel) : mêmes couleurs que l'interface de Kodi */
+html, body { margin: 0; background: #0c0c0b; color: #ebedee; font: 28px "Inter", sans-serif; }
+body { padding: 64px 80px; }
+#q { width: 100%; box-sizing: border-box; font: 40px "Inter", sans-serif; padding: 22px 32px; border-radius: 18px;
+     border: 3px solid #3a3a38; background: #1b1b1a; color: #ebedee; outline: none; }
+#q:focus { border-color: #e8a33d; }
+h2 { font-size: 30px; color: #9a9c9e; font-weight: 600; margin: 56px 0 18px; }
+.row { display: flex; flex-wrap: wrap; gap: 28px; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 230px;
+        height: 170px; border-radius: 18px; background: #1b1b1a; color: #ebedee; text-decoration: none;
+        outline: none; border: 3px solid transparent; transition: transform .12s; }
+.tile img { width: 64px; height: 64px; margin-bottom: 16px; }
+.tile span { font-size: 22px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile:focus { border-color: #e8a33d; transform: scale(1.08); }
+.empty { color: #6b6d6f; font-size: 24px; }

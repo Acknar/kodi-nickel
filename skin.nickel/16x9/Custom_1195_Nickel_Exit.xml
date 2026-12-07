@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : menu de sortie (maquette v3 06). Ouvert par l'icône marche/arrêt de l'accueil : ActivateWindow(1195).
+	Rien ici n'éteint le serveur : Quit() rend la main à Plasma Bigscreen.
+	Icônes : blanches au repos (gris clair), au focus plus grandes et en version grasse ; légende sous chaque icône.
+-->
+<window type="dialog" id="1195">
+	<defaultcontrol always="true">9100</defaultcontrol>
+	<zorder>3</zorder>
+	<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="C80C0C0B">nickel/white.png</texture>
+		</control>
+		<control type="list" id="9100">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>1280</width>
+			<height>260</height>
+			<orientation>horizontal</orientation>
+			<scrolltime>0</scrolltime>
+			<onup>Dialog.Close(1195)</onup>
+			<ondown>Dialog.Close(1195)</ondown>
+			<itemlayout width="320" height="260">
+				<control type="image">
+					<centerleft>160</centerleft>
+					<top>32</top>
+					<width>96</width>
+					<height>96</height>
+					<texture colordiffuse="nickel_text3">$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<top>180</top>
+					<width>320</width>
+					<height>40</height>
+					<align>center</align>
+					<font>Nickel_Icon_Label</font>
+					<textcolor>nickel_text3</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout width="320" height="260">
+				<control type="image">
+					<centerleft>160</centerleft>
+					<top>18</top>
+					<width>125</width>
+					<height>125</height>
+					<texture colordiffuse="$VAR[Light_Color]">$INFO[ListItem.Property(icon_bold)]</texture>
+				</control>
+				<control type="label">
+					<top>176</top>
+					<width>320</width>
+					<height>44</height>
+					<align>center</align>
+					<font>Nickel_Icon_Label_Focused</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</focusedlayout>
+			<content>
+				<item>
+					<visible>!System.Platform.Android</visible>
+					<label>Retour à Bigscreen</label>
+					<icon>nickel/icons/osd_exit.png</icon>
+					<property name="icon_bold">nickel/icons/osd_exit_bold.png</property>
+					<onclick>Quit()</onclick>
+				</item>
+				<item>
+					<visible>System.Platform.Android</visible>
+					<label>Retour à Android</label>
+					<icon>nickel/icons/osd_exit.png</icon>
+					<property name="icon_bold">nickel/icons/osd_exit_bold.png</property>
+					<onclick>Dialog.Close(all,true)</onclick>
+					<onclick>StartAndroidActivity(org.nickel.home,org.nickel.home.SYSTEM_HOME)</onclick>
+				</item>
+				<item>
+					<label>Redémarrer Kodi</label>
+					<icon>nickel/icons/osd_restart.png</icon>
+					<property name="icon_bold">nickel/icons/osd_restart_bold.png</property>
+					<onclick>RestartApp()</onclick>
+				</item>
+				<item>
+					<label>Écran en veille</label>
+					<icon>nickel/icons/osd_sleep.png</icon>
+					<property name="icon_bold">nickel/icons/osd_sleep_bold.png</property>
+					<onclick>Dialog.Close(all)</onclick>
+					<onclick>ActivateScreensaver()</onclick>
+				</item>
+				<item>
+					<label>Annuler</label>
+					<icon>nickel/icons/osd_back.png</icon>
+					<property name="icon_bold">nickel/icons/osd_back_bold.png</property>
+					<onclick>Dialog.Close(1195)</onclick>
+				</item>
+			</content>
+		</control>
+	</controls>
+</window>

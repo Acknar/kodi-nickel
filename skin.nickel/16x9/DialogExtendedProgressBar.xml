@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : progression en arrière-plan (mise à jour de la bibliothèque, téléchargements).
+	Bandeau opaque en haut de l'écran : il recouvre l'en-tête le temps de l'affichage au lieu de s'y superposer.
+-->
+<window>
+	<zorder>5</zorder>
+	<animation effect="slide" start="0,-160" end="0,0" time="260" tween="cubic" easing="out">WindowOpen</animation>
+	<animation effect="slide" start="0,0" end="0,-160" time="220" tween="cubic" easing="in">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>140</height>
+			<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+		</control>
+		<control type="image">
+			<top>140</top>
+			<width>1920</width>
+			<height>40</height>
+			<texture colordiffuse="700C0C0B">nickel/gradient_top.png</texture>
+		</control>
+		<control type="label" id="30">
+			<left>80</left>
+			<top>26</top>
+			<width>1760</width>
+			<height>48</height>
+			<aligny>center</aligny>
+			<font>Nickel_Heading</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+		</control>
+		<control type="label" id="31">
+			<left>80</left>
+			<top>74</top>
+			<width>1200</width>
+			<height>40</height>
+			<aligny>center</aligny>
+			<font>Nickel_Filter</font>
+			<textcolor>nickel_text3</textcolor>
+		</control>
+		<control type="progress" id="32">
+			<left>1340</left>
+			<top>90</top>
+			<width>500</width>
+			<height>10</height>
+			<texturebg border="5" colordiffuse="nickel_disabled">nickel/flat_bar.png</texturebg>
+			<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+		</control>
+	</controls>
+</window>

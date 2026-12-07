@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : audio et sous-titres sur un seul écran (maquette v3 10). Fichier généré par tools/gen_streams_dialog.py.
+	Ouvert par l'icône sous-titres du lecteur : ActivateWindow(1196). Les pistes sont lues par script.nickel.helper
+	(action nickel_streams) et changées par nickel_set_stream (JSON-RPC Player.SetAudioStream / Player.SetSubtitle).
+-->
+<window type="dialog" id="1196">
+	<defaultcontrol always="true">9201</defaultcontrol>
+	<zorder>1</zorder>
+	<onload>RunScript(script.nickel.helper,action=nickel_streams)</onload>
+	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="D20C0C0B">nickel/white.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>48</top>
+			<width>1200</width>
+			<height>60</height>
+			<aligny>center</aligny>
+			<font>Nickel_OSD_Title</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>Audio et sous-titres</label>
+		</control>
+		<control type="label">
+			<right>80</right>
+			<top>48</top>
+			<width>240</width>
+			<height>60</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>Nickel_Clock</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$INFO[System.Time]</label>
+			<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>230</top>
+			<width>640</width>
+			<height>40</height>
+			<font>Nickel_Meta</font>
+			<textcolor>nickel_faint</textcolor>
+			<label>AUDIO</label>
+		</control>
+		<control type="list" id="9201">
+			<left>80</left>
+			<top>284</top>
+			<width>640</width>
+			<height>492</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<onleft>9201</onleft>
+			<onright>9202</onright>
+			<ondown>9210</ondown>
+				<itemlayout width="640" height="82">
+					<control type="image">
+						<top>21</top>
+						<width>40</width>
+						<height>40</height>
+						<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_watched_done_bold.png</texture>
+						<visible>String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+					<control type="label">
+						<left>58</left>
+						<width>582</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+					<control type="label">
+						<left>58</left>
+						<width>582</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="640" height="82">
+					<control type="image">
+						<top>21</top>
+						<width>40</width>
+						<height>40</height>
+						<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_watched_done_bold.png</texture>
+						<visible>String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+					<control type="label">
+						<left>58</left>
+						<width>582</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List_Focused</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>Control.HasFocus(9201)</visible>
+					</control>
+					<control type="label">
+						<left>58</left>
+						<width>582</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(9201) + String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+					<control type="label">
+						<left>58</left>
+						<width>582</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(9201) + !String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+				</focusedlayout>
+			<content>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_0_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_0_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=0)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_0_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_1_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_1_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=1)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_1_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_2_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_2_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=2)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_2_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_3_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_3_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=3)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_3_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_4_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_4_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=4)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_4_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_5_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_5_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=5)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_5_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_6_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_6_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=6)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_6_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_7_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_7_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=7)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_7_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_8_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_8_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=8)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_8_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_9_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_9_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=9)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_9_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_10_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_10_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=10)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_10_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_audio_11_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_audio_11_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=audio,index=11)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_audio_11_label))</visible>
+					</item>
+			</content>
+		</control>
+		<include content="Nickel_Chevrons"><param name="id" value="9201" /><param name="left" value="672" /><param name="up" value="226" /><param name="down" value="780" /></include>
+		<control type="label">
+			<left>760</left>
+			<top>230</top>
+			<width>1000</width>
+			<height>40</height>
+			<font>Nickel_Meta</font>
+			<textcolor>nickel_faint</textcolor>
+			<label>SOUS-TITRES</label>
+		</control>
+		<control type="list" id="9202">
+			<left>760</left>
+			<top>284</top>
+			<width>1000</width>
+			<height>492</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<onleft>9201</onleft>
+			<onright>9202</onright>
+			<ondown>9210</ondown>
+				<itemlayout width="1000" height="82">
+					<control type="image">
+						<top>21</top>
+						<width>40</width>
+						<height>40</height>
+						<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_watched_done_bold.png</texture>
+						<visible>String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+					<control type="label">
+						<left>58</left>
+						<width>942</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+					<control type="label">
+						<left>58</left>
+						<width>942</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="1000" height="82">
+					<control type="image">
+						<top>21</top>
+						<width>40</width>
+						<height>40</height>
+						<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_watched_done_bold.png</texture>
+						<visible>String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+					<control type="label">
+						<left>58</left>
+						<width>942</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List_Focused</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>Control.HasFocus(9202)</visible>
+					</control>
+					<control type="label">
+						<left>58</left>
+						<width>942</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(9202) + String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+					<control type="label">
+						<left>58</left>
+						<width>942</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(9202) + !String.IsEqual(ListItem.Property(selected),true)</visible>
+					</control>
+				</focusedlayout>
+			<content>
+					<item>
+						<label>Désactivés</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_off_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=suboff,index=0)</onclick>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_0_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_0_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=0)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_0_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_1_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_1_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=1)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_1_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_2_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_2_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=2)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_2_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_3_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_3_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=3)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_3_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_4_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_4_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=4)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_4_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_5_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_5_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=5)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_5_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_6_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_6_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=6)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_6_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_7_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_7_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=7)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_7_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_8_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_8_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=8)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_8_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_9_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_9_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=9)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_9_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_10_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_10_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=10)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_10_label))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(home).Property(nickel_sub_11_label)]</label>
+						<property name="selected">$INFO[Window(home).Property(nickel_sub_11_selected)]</property>
+						<onclick>RunScript(script.nickel.helper,action=nickel_set_stream,kind=sub,index=11)</onclick>
+						<visible>!String.IsEmpty(Window(home).Property(nickel_sub_11_label))</visible>
+					</item>
+					<item>
+						<label>Rechercher en ligne…</label>
+						<property name="selected">false</property>
+						<onclick>Dialog.Close(1196)</onclick>
+						<onclick>ActivateWindow(subtitlesearch)</onclick>
+					</item>
+			</content>
+		</control>
+		<include content="Nickel_Chevrons"><param name="id" value="9202" /><param name="left" value="1712" /><param name="up" value="226" /><param name="down" value="780" /></include>
+		<control type="grouplist" id="9210">
+			<left>80</left>
+			<top>836</top>
+			<width>1760</width>
+			<height>70</height>
+			<orientation>horizontal</orientation>
+			<itemgap>0</itemgap>
+			<usecontrolcoords>true</usecontrolcoords>
+			<control type="button" id="9211">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<label>Décalage sous-titres$INFO[Player.SubtitleDelay, : ]</label>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+				<onclick>Dialog.Close(1196)</onclick>
+				<onclick>Action(SubtitleDelay)</onclick>
+				<onleft>9211</onleft>
+				<onright>9212</onright>
+				<onup>9202</onup>
+			</control>
+			<control type="image" id="9221">
+				<width>110</width>
+				<height>44</height>
+				<top>13</top>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$VAR[Accent_Color]">$VAR[Nickel_Slash_Texture]</texture>
+			</control>
+			<control type="button" id="9212">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<label>Taille et style…</label>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+				<onclick>Dialog.Close(1196)</onclick>
+				<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+				<onleft>9211</onleft>
+				<onright>9213</onright>
+				<onup>9202</onup>
+			</control>
+			<control type="image" id="9222">
+				<width>110</width>
+				<height>44</height>
+				<top>13</top>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$VAR[Accent_Color]">$VAR[Nickel_Slash_Texture]</texture>
+			</control>
+			<control type="button" id="9213">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<label>Décalage audio$INFO[Player.AudioDelay, : ]</label>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+				<onclick>Dialog.Close(1196)</onclick>
+				<onclick>Action(AudioDelay)</onclick>
+				<onleft>9212</onleft>
+				<onright>9213</onright>
+				<onup>9202</onup>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,1264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : vues de bibliothèque (maquettes v3 02, 02b, 02c, 03, 03b, 03c, 03d).
+	520 = carrousel (affiche au focus agrandie, infos alignées à droite contre elle, fondu à chaque déplacement)
+	521 = grille (7 affiches par ligne, titre et infos de l'élément au focus en haut)
+	En-tête commun : nom de section, état « vus » / Genres / Trier, bouton vus (œil) et bouton d'affichage.
+	État « vus » : filtre natif de la fenêtre Vidéos (contrôle 10 : tous / non vus / vus) ;
+	« En cours » (séries) : chemin videodb://inprogresstvshows/.
+-->
+<includes>
+
+	<!-- Retour à la racine d'un onglet (Films, Séries, Tout, Streaming, Apps) : l'accueil directement. Sans cela, Kodi
+	     remonte au dossier parent (nœud brut de la bibliothèque ou racine du helper), affiché un instant avant le
+	     renvoi des minuteurs (Timers.xml). -->
+	<expression name="Nickel_Nav_Root">Window.IsActive(videos) + [String.IsEqual(Container.FolderPath,videodb://movies/titles/) | String.IsEqual(Container.FolderPath,videodb://tvshows/titles/) | String.IsEqual(Container.FolderPath,plugin://script.nickel.helper/?nickel=all) | String.IsEqual(Container.FolderPath,plugin://script.nickel.helper/?nickel=stream) | String.IsEqual(Container.FolderPath,plugin://script.nickel.helper/?nickel=apps) | String.IsEqual(Container.FolderPath,addons://sources/video/)]</expression>
+	<include name="Nickel_Back_Root">
+		<onback condition="$EXP[Nickel_Nav_Root]">ClearProperty(nickel_last_root,home)</onback>
+		<onback condition="$EXP[Nickel_Nav_Root]">ActivateWindow(home)</onback>
+	</include>
+	<!-- vues et rangées (maquette v3 22) : Retour depuis une rangée met le focus sur l'en-tête des options, Retour
+	     depuis l'en-tête ramène au menu principal (Nickel_Back_Root). Kodi traite Retour au niveau de la fenêtre
+	     (remontée au dossier parent) même quand le contrôle a un onback : la racine est donc retenue ici, et le
+	     minuteur nickel_videos_nodes (Timers.xml) y revient aussitôt avec le focus sur les options -->
+	<include name="Nickel_Back_View">
+		<onfocus condition="$EXP[Nickel_Nav_Root]">SetProperty(nickel_last_root,$INFO[Container.FolderPath],home)</onfocus>
+	</include>
+	<!-- Chevrons haut / bas d'une liste plus longue que l'écran : des choix restent au-dessus / au-dessous ; ils
+	     disparaissent aux extrémités. Utilisé par toutes les listes verticales (les fenêtres générées par tools/ ont
+	     la même chose, fonction chevrons). -->
+	<include name="Nickel_Chevrons">
+		<param name="id" />
+		<param name="left" />
+		<param name="up" />
+		<param name="down" />
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[up]</top>
+				<width>48</width>
+				<height>48</height>
+				<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+				<visible>Control.IsVisible($PARAM[id]) + Container($PARAM[id]).HasPrevious</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+			</control>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[down]</top>
+				<width>48</width>
+				<height>48</height>
+				<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+				<visible>Control.IsVisible($PARAM[id]) + Container($PARAM[id]).HasNext</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+			</control>
+		</definition>
+	</include>
+	<expression name="Nickel_View_Active">Control.IsVisible(526) | Control.IsVisible(520) | Control.IsVisible(521) | Control.IsVisible(522) | Control.IsVisible(523)</expression>
+	<!-- tout ce qui n'est ni films, ni séries, ni collections, ni épisodes (Apps, extensions, dossiers, saisons…) :
+	     liste Nickel 522 avec visuel et résumé de l'élément au focus -->
+	<expression name="Nickel_Content_Other">![Container.Content(seasons) + String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=stream)] + !Container.Content(movies) + !Container.Content(tvshows) + !Container.Content(sets) + !Container.Content(episodes) + !$EXP[Nickel_Replay]</expression>
+	<expression name="Nickel_Header_Filters">[Control.IsVisible(526) | Control.IsVisible(520) | Control.IsVisible(521)] + [!String.StartsWith(Container.FolderPath,plugin://) | String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) | String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=all) | String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=stream)]</expression>
+	<expression name="Nickel_Section_Stream">String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=stream) | [String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.Contains(Container.FolderPath,type=streaming)]</expression>
+	<expression name="Nickel_Section_All">String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=all) | [String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.Contains(Container.FolderPath,type=all)]</expression>
+	<!-- rubrique en cours (Films, Séries, Docus), aussi dans les listes Favoris / Plus tard du helper -->
+	<expression name="Nickel_Section_Shows">Container.Content(tvshows)</expression>
+	<expression name="Nickel_Section_Docus">[String.Contains(Container.FolderPath,%22is%22%2C%22value%22%3A%5B%22Documentaires) | String.Contains(Container.FolderPath,type=docu)] + !Container.Content(tvshows)</expression>
+	<!-- « À voir » (Plus tard) et « Favoris » : listes du helper, choisies dans le même menu que les vus -->
+	<expression name="Nickel_Seen_Later">String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.Contains(Container.FolderPath,kind=later)</expression>
+	<expression name="Nickel_Seen_Fav">String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.Contains(Container.FolderPath,kind=fav)</expression>
+	<expression name="Nickel_Seen_Progress">[String.Contains(Container.FolderPath,inprogresstvshows) | String.Contains(Container.FolderPath,%22inprogress%22)] | String.Contains(Container.FolderPath,seen=progress)</expression>
+	<expression name="Nickel_Seen_None">[!$EXP[Nickel_Seen_Progress] + !String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.IsEqual(Control.GetLabel(10),$LOCALIZE[16101])] | String.Contains(Container.FolderPath,seen=unwatched)</expression>
+	<expression name="Nickel_Seen_Done">[!$EXP[Nickel_Seen_Progress] + !String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.IsEqual(Control.GetLabel(10),$LOCALIZE[16102])] | String.Contains(Container.FolderPath,seen=watched)</expression>
+	<expression name="Nickel_Feminine">Container.Content(tvshows)</expression>
+
+	<!-- menus de choix (DialogSelect) : icône devant chaque choix ; fournie par les menus Nickel (nickel/…), sinon
+	     d'après le nom du tri dans le menu « Trier » de Kodi -->
+	<expression name="Nickel_Select_Has_Icon">String.StartsWith(ListItem.Icon,nickel/) | String.Contains(Control.GetLabel(1),méthode de tri)</expression>
+	<variable name="Nickel_Select_Icon">
+		<value condition="String.StartsWith(ListItem.Icon,nickel/)">$INFO[ListItem.Icon]</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,Dernière lecture)">nickel/icons/osd_restart_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,lecture)">nickel/icons/osd_watched_all_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,Aléatoire)">nickel/icons/osd_shuffle_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,Note)">nickel/icons/osd_star_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,Durée)">nickel/icons/osd_clock_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,Date)">nickel/icons/osd_calendar_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,Année)">nickel/icons/osd_calendar_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,ajout)">nickel/icons/osd_calendar_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,Titre)">nickel/icons/osd_alpha_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,Nom)">nickel/icons/osd_alpha_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,Fichier)">nickel/icons/osd_alpha_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri) + String.Contains(ListItem.Label,Libellé)">nickel/icons/osd_alpha_bold.png</value>
+		<value condition="String.Contains(Control.GetLabel(1),méthode de tri)">nickel/icons/osd_sort_bold.png</value>
+	</variable>
+	<variable name="Nickel_Section_Title">
+		<value condition="$EXP[Nickel_Section_Stream]">Streaming</value>
+		<value condition="String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=all) | [String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.Contains(Container.FolderPath,type=all)]">Tout</value>
+		<value condition="String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.Contains(Container.FolderPath,kind=fav) + String.Contains(Container.FolderPath,type=tvshow)">Séries</value>
+		<value condition="String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.Contains(Container.FolderPath,kind=fav) + String.Contains(Container.FolderPath,type=docu)">Films</value>
+		<value condition="String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.Contains(Container.FolderPath,kind=fav)">Films</value>
+		<value condition="String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.Contains(Container.FolderPath,type=tvshow)">Séries</value>
+		<value condition="String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.Contains(Container.FolderPath,type=docu)">Films</value>
+		<value condition="String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list)">Films</value>
+		<value condition="String.StartsWith(Container.FolderPath,plugin://plugin.video.themoviedb.helper)">Streaming$INFO[Container.FolderName, / ]</value>
+		<value condition="Container.Content(genres) + String.Contains(Container.FolderPath,tvshows)">Séries / genres</value>
+		<value condition="Container.Content(genres)">Films / genres</value>
+		<!-- dans un genre, le titre reste le type de média (le genre remplace « Genres » dans l'en-tête) -->
+		<value condition="Container.Content(tvshows)">Séries</value>
+		<value condition="Container.Content(sets)">Collections</value>
+		<value condition="Container.Content(movies)">Films</value>
+		<value condition="String.StartsWith(Container.FolderPath,addons://sources/video)">Apps</value>
+		<value condition="Window.IsActive(tvrecordings) + String.IsEmpty(Container.FolderName)">Enregistrements</value>
+		<value condition="Window.IsActive(tvrecordings)">Enregistrements / $INFO[Container.FolderName]</value>
+		<value condition="Window.IsActive(tvtimers) + String.IsEmpty(Container.FolderName)">Programmations</value>
+		<value condition="Window.IsActive(tvtimers)">Programmations / $INFO[Container.FolderName]</value>
+		<value condition="Window.IsActive(tvtimerrules) + String.IsEmpty(Container.FolderName)">Règles de programmation</value>
+		<value condition="Window.IsActive(tvtimerrules)">Règles de programmation / $INFO[Container.FolderName]</value>
+		<value condition="Window.IsActive(tvsearch) + String.IsEmpty(Container.FolderName)">Recherche TV</value>
+		<value condition="Window.IsActive(tvsearch)">Recherche TV / $INFO[Container.FolderName]</value>
+		<value condition="Window.IsActive(favouritesbrowser) + String.IsEmpty(Container.FolderName)">Favoris</value>
+		<value condition="Window.IsActive(favouritesbrowser)">Favoris / $INFO[Container.FolderName]</value>
+		<value condition="Window.IsActive(videoplaylist) + String.IsEmpty(Container.FolderName)">Liste de lecture</value>
+		<value condition="Window.IsActive(videoplaylist)">Liste de lecture / $INFO[Container.FolderName]</value>
+		<value condition="Window.IsActive(pictures) + String.IsEmpty(Container.FolderName)">Images</value>
+		<value condition="Window.IsActive(pictures)">Images / $INFO[Container.FolderName]</value>
+		<value condition="Window.IsActive(music) + String.IsEmpty(Container.FolderName)">Musique</value>
+		<value condition="Window.IsActive(music)">Musique / $INFO[Container.FolderName]</value>
+		<value condition="Window.IsActive(programs) + String.IsEmpty(Container.FolderName)">Programmes</value>
+		<value condition="Window.IsActive(programs)">Programmes / $INFO[Container.FolderName]</value>
+		<value condition="Window.IsActive(addonbrowser) + [String.IsEmpty(Container.FolderName) | String.IsEqual(Container.FolderPath,addons://)]">Extensions</value>
+		<value condition="Window.IsActive(addonbrowser)">Extensions / $INFO[Container.FolderName]</value>
+		<value condition="String.StartsWith(Container.FolderPath,plugin://plugin.video.themoviedb.helper)">Streaming</value>
+		<value>$INFO[Container.FolderName]</value>
+	</variable>
+	<!-- fiche : bouton Vu / Non vu -->
+	<expression name="Nickel_Info_Watchable">!String.IsEmpty(ListItem.Property(nickel_stream_key)) | [Integer.IsGreater(ListItem.DBID,0) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)]]</expression>
+	<expression name="Nickel_Item_Read">Integer.IsGreater(ListItem.PlayCount,0)</expression>
+	<expression name="Nickel_Info_Read">[Window.IsVisible(movieinformation) + [String.IsEqual(Window(movieinformation).Property(nickel_seen),1) | [String.IsEmpty(Window(movieinformation).Property(nickel_seen)) + $EXP[Nickel_Item_Read]]]] | [!Window.IsVisible(movieinformation) + Integer.IsGreater(Container(523).ListItem.PlayCount,0)]</expression>
+	<expression name="Nickel_Fold">$EXP[Nickel_Item_Read] | [String.IsEqual(ListItem.DBType,tvshow) + [ListItem.IsResumable | Integer.IsGreater(ListItem.Property(WatchedEpisodes),0) | String.IsEqual(ListItem.Property(nickel_started),1)]]</expression>
+	<variable name="Nickel_Info_Watched_Label">
+		<value condition="$EXP[Nickel_Info_Read]">Marquer comme non lu</value>
+		<value>Marquer comme lu</value>
+	</variable>
+	<!-- séparateurs de l'en-tête (même logique que « vus ») : point par défaut ; icône du genre ouvert, du tri choisi -->
+	<!-- entrée « Genres » : le nom du genre ouvert à sa place -->
+	<variable name="Nickel_Genre_Label">
+		<value condition="[String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=all) | String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=stream)] + String.Contains(Container.FolderPath,genre=)">$INFO[Window(home).Property(nickel_all_genre)]</value>
+		<value condition="String.Contains(Container.FolderPath,%22is%22%2C%22value%22%3A%5B%22Documentaires)">Documentaires</value>
+		<value condition="String.Contains(Container.FolderPath,/genres/) + !Container.Content(genres)">$INFO[Container.FolderName]</value>
+		<value>Genres</value>
+	</variable>
+	<variable name="Nickel_Sep_Genre">
+		<value condition="String.Contains(Container.FolderPath,%22is%22%2C%22value%22%3A%5B%22Documentaires)">nickel/genres/documentary_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Science) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Science)]]">nickel/genres/scifi_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Sci-Fi) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Sci-Fi)]]">nickel/genres/scifi_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Action) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Action)]]">nickel/genres/action_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Aventure) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Aventure)]]">nickel/genres/adventure_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Adventure) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Adventure)]]">nickel/genres/adventure_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Animation) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Animation)]]">nickel/genres/kids_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Enfant) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Enfant)]]">nickel/genres/kids_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Kids) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Kids)]]">nickel/genres/kids_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Jeunesse) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Jeunesse)]]">nickel/genres/kids_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Comédie) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Comédie)]]">nickel/genres/comedy_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Comedy) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Comedy)]]">nickel/genres/comedy_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Crime) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Crime)]]">nickel/genres/crime_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Policier) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Policier)]]">nickel/genres/crime_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Documentaire) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Documentaire)]]">nickel/genres/documentary_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Docu) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Docu)]]">nickel/genres/documentary_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Drame) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Drame)]]">nickel/genres/drama_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Drama) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Drama)]]">nickel/genres/drama_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Famil) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Famil)]]">nickel/genres/family_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Fantastique) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Fantastique)]]">nickel/genres/fantasy_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Fantasy) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Fantasy)]]">nickel/genres/fantasy_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Guerre) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Guerre)]]">nickel/genres/war_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,War) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),War)]]">nickel/genres/war_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Histoire) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Histoire)]]">nickel/genres/history_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,History) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),History)]]">nickel/genres/history_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Horreur) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Horreur)]]">nickel/genres/horror_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Horror) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Horror)]]">nickel/genres/horror_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Musique) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Musique)]]">nickel/genres/arts_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Music) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Music)]]">nickel/genres/arts_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Mystère) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Mystère)]]">nickel/genres/mystery_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Mystery) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Mystery)]]">nickel/genres/mystery_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Romance) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Romance)]]">nickel/genres/romance_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Téléfilm) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Téléfilm)]]">nickel/genres/channels_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Thriller) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Thriller)]]">nickel/genres/thriller_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Western) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Western)]]">nickel/genres/western_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,News) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),News)]]">nickel/genres/news_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Info) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Info)]]">nickel/genres/news_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Reality) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Reality)]]">nickel/genres/entertainment_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Talk) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Talk)]]">nickel/genres/entertainment_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres) + [String.Contains(Container.FolderName,Soap) | [String.Contains(Container.FolderPath,genre=) + String.Contains(Window(home).Property(nickel_all_genre),Soap)]]">nickel/genres/series_bold.png</value>
+		<value condition="[String.Contains(Container.FolderPath,/genres/) | String.Contains(Container.FolderPath,genre=)] + !Container.Content(genres)">nickel/genres/categories_bold.png</value>
+		<value>$VAR[Nickel_Slash_Texture]</value>
+	</variable>
+	<!-- tri : Streaming trie chez TMDb (paramètre sort de la liste), les autres avec Kodi -->
+	<variable name="Nickel_Sort_Label">
+		<value condition="$EXP[Nickel_Section_Stream]">Trier : $INFO[Window(home).Property(nickel_stream_sort)]</value>
+		<value>Trier : $INFO[Container.SortMethod]</value>
+	</variable>
+	<variable name="Nickel_Sep_Sort">
+		<value condition="$EXP[Nickel_Section_Stream] + String.Contains(Container.FolderPath,sort=rating)">nickel/icons/osd_star_bold.png</value>
+		<value condition="$EXP[Nickel_Section_Stream] + String.Contains(Container.FolderPath,sort=date)">nickel/icons/osd_calendar_bold.png</value>
+		<value condition="$EXP[Nickel_Section_Stream]">$VAR[Nickel_Slash_Texture]</value>
+		<value condition="String.IsEqual(Container.SortMethod,Titre) | String.IsEmpty(Container.SortMethod)">$VAR[Nickel_Slash_Texture]</value>
+		<value condition="String.Contains(Container.SortMethod,Dernière lecture)">nickel/icons/osd_restart_bold.png</value>
+		<value condition="String.Contains(Container.SortMethod,lecture)">nickel/icons/osd_watched_all_bold.png</value>
+		<value condition="String.Contains(Container.SortMethod,Aléatoire)">nickel/icons/osd_shuffle_bold.png</value>
+		<value condition="String.Contains(Container.SortMethod,Note)">nickel/icons/osd_star_bold.png</value>
+		<value condition="String.Contains(Container.SortMethod,Durée)">nickel/icons/osd_clock_bold.png</value>
+		<value condition="String.Contains(Container.SortMethod,Date)">nickel/icons/osd_calendar_bold.png</value>
+		<value condition="String.Contains(Container.SortMethod,Année)">nickel/icons/osd_calendar_bold.png</value>
+		<value condition="String.Contains(Container.SortMethod,ajout)">nickel/icons/osd_calendar_bold.png</value>
+		<value condition="String.Contains(Container.SortMethod,Titre)">nickel/icons/osd_alpha_bold.png</value>
+		<value condition="String.Contains(Container.SortMethod,Nom)">nickel/icons/osd_alpha_bold.png</value>
+		<value condition="String.Contains(Container.SortMethod,Fichier)">nickel/icons/osd_alpha_bold.png</value>
+		<value>nickel/icons/osd_sort_bold.png</value>
+	</variable>
+	<!-- libellé d'un élément : rien pour « .. » (Kodi le met dans une liste vide, même sans éléments parents) -->
+	<variable name="Nickel_Item_Label">
+		<value condition="ListItem.IsParentFolder"></value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="Nickel_Empty_Label">
+		<value condition="$EXP[Nickel_Seen_Fav]">Aucun favori pour l'instant.</value>
+		<value condition="$EXP[Nickel_Seen_Later]">Rien à voir plus tard pour l'instant.</value>
+		<value condition="$EXP[Nickel_Seen_Progress]">Rien en cours.</value>
+		<value>Aucun titre ne correspond.</value>
+	</variable>
+	<variable name="Nickel_Seen_Label">
+		<value condition="$EXP[Nickel_Seen_Later]">À voir</value>
+		<value condition="$EXP[Nickel_Seen_Fav]">Favoris</value>
+		<value condition="$EXP[Nickel_Seen_Progress]">En cours</value>
+		<value condition="$EXP[Nickel_Seen_None] + $EXP[Nickel_Feminine]">Non vues</value>
+		<value condition="$EXP[Nickel_Seen_None]">Non vus</value>
+		<value condition="$EXP[Nickel_Seen_Done] + $EXP[Nickel_Feminine]">Déjà vues</value>
+		<value condition="$EXP[Nickel_Seen_Done]">Déjà vus</value>
+		<value condition="$EXP[Nickel_Feminine]">Toutes</value>
+		<value>Tous</value>
+	</variable>
+	<!-- séparateur avant le filtre « vus » (maquette v3 17, même logique que la fiche) : point pour Tous, œil pour
+	     Déjà vus, œil fermé pour Non vus, cercle entamé pour En cours -->
+	<variable name="Nickel_Sep_Seen">
+		<value condition="$EXP[Nickel_Seen_Later]">nickel/icons/osd_bookmark_bold.png</value>
+		<value condition="$EXP[Nickel_Seen_Fav]">nickel/icons/osd_star_bold.png</value>
+		<value condition="$EXP[Nickel_Seen_Progress]">nickel/icons/osd_watched_progress_bold.png</value>
+		<value condition="$EXP[Nickel_Seen_None]">nickel/icons/osd_unwatched_bold.png</value>
+		<value condition="$EXP[Nickel_Seen_Done]">nickel/icons/osd_watched_all_bold.png</value>
+		<value>$VAR[Nickel_Slash_Texture]</value>
+	</variable>
+	<variable name="Nickel_Seasons">
+		<value condition="Integer.IsGreater(ListItem.Property(TotalSeasons),1)">$INFO[ListItem.Property(TotalSeasons),, SAISONS]</value>
+		<value>$INFO[ListItem.Property(TotalSeasons),, SAISON]</value>
+	</variable>
+	<!-- première ligne : année, saisons et épisodes vus (séries) ou durée (films) ; les genres sont à part -->
+	<variable name="Nickel_Item_Meta1">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year,, / ]$VAR[Nickel_Seasons]$INFO[ListItem.Property(WatchedEpisodes), / ]$INFO[ListItem.Property(TotalEpisodes),/, VUS]</value>
+		<value condition="!String.IsEmpty(ListItem.Year) + !String.IsEmpty(ListItem.Duration)">$INFO[ListItem.Year] / $VAR[Nickel_Info_Duration]</value>
+		<value condition="!String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]</value>
+		<value>$VAR[Nickel_Info_Duration]</value>
+	</variable>
+	<variable name="Nickel_Item_Meta">
+		<value condition="!String.IsEmpty(ListItem.Genre)">$VAR[Nickel_Item_Meta1] / $INFO[ListItem.Genre]</value>
+		<value>$VAR[Nickel_Item_Meta1]</value>
+	</variable>
+	<variable name="Nickel_Item_Credit">
+		<value condition="$EXP[Nickel_Seen_Done] + !String.IsEmpty(ListItem.LastPlayed)">Vu le $INFO[ListItem.LastPlayed(date)]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Studio]</value>
+		<value>$INFO[ListItem.Director,Réalisation : ]</value>
+	</variable>
+	<variable name="Nickel_Poster">
+		<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
+		<value>$INFO[ListItem.Icon]</value>
+	</variable>
+	<!-- icône de l'affichage en cours (maquette v3 18) -->
+
+
+	<include name="Nickel_Bar_Button_Style">
+		<param name="color" default="nickel_dim" />
+		<param name="font" default="Nickel_Bar_Item" />
+		<param name="zoom" default="110" />
+		<definition>
+			<font>$PARAM[font]</font>
+			<textcolor>$PARAM[color]</textcolor>
+			<focusedcolor>$VAR[Light_Color]</focusedcolor>
+			<texturefocus />
+			<texturenofocus />
+			<textoffsetx>0</textoffsetx>
+			<aligny>center</aligny>
+			<animation effect="zoom" start="100" end="$PARAM[zoom]" center="auto" time="150">Focus</animation>
+			<animation effect="zoom" start="$PARAM[zoom]" end="100" center="auto" time="150">Unfocus</animation>
+		</definition>
+	</include>
+
+	<!-- Bouton texte de l'en-tête : gris au repos, blanc et agrandi au focus -->
+	<include name="Nickel_Header_Button">
+		<param name="id" />
+		<param name="label" />
+		<param name="color" default="nickel_dim" />
+		<param name="left" default="4501" />
+		<param name="right" default="4512" />
+		<param name="visible" default="$EXP[Nickel_Header_Filters]" />
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<include>Nickel_Back_Root</include>
+				<width>auto</width>
+				<height>64</height>
+				<visible>$PARAM[visible]</visible>
+				<include content="Nickel_Bar_Button_Style"><param name="color" value="$PARAM[color]" /></include>
+				<label>$PARAM[label]</label>
+				<animation effect="fade" start="100" end="0" time="0" condition="String.IsEqual(Window(home).Property(nickel_dropdown),$PARAM[id])">Conditional</animation>
+				<!-- menu déroulé en cours d'ouverture (propriété posée au clic) : les flèches restent sur l'entrée -->
+				<onleft condition="String.IsEmpty(Window(home).Property(nickel_dropdown))">$PARAM[left]</onleft>
+				<onleft condition="!String.IsEmpty(Window(home).Property(nickel_dropdown))">SetFocus($PARAM[id])</onleft>
+				<onright condition="String.IsEmpty(Window(home).Property(nickel_dropdown))">$PARAM[right]</onright>
+				<onright condition="!String.IsEmpty(Window(home).Property(nickel_dropdown))">SetFocus($PARAM[id])</onright>
+				<ondown condition="String.IsEmpty(Window(home).Property(nickel_dropdown)) + Control.IsVisible(526)">526</ondown>
+				<ondown condition="String.IsEmpty(Window(home).Property(nickel_dropdown)) + Control.IsVisible(520)">520</ondown>
+				<ondown condition="String.IsEmpty(Window(home).Property(nickel_dropdown)) + Control.IsVisible(521)">521</ondown>
+				<ondown condition="!String.IsEmpty(Window(home).Property(nickel_dropdown))">SetFocus($PARAM[id])</ondown>
+				<onup condition="!String.IsEmpty(Window(home).Property(nickel_dropdown))">SetFocus($PARAM[id])</onup>
+				<nested />
+			</control>
+		</definition>
+	</include>
+	<include name="Nickel_Header_Slash">
+		<param name="id" default="4591" />
+		<param name="texture" default="$VAR[Nickel_Slash_Texture]" />
+		<param name="visible" default="$EXP[Nickel_Header_Filters]" />
+		<param name="owner" default="0" />
+		<definition>
+		<control type="image" id="$PARAM[id]">
+			<width>112</width>
+			<height>46</height>
+			<top>9</top>
+			<aspectratio>keep</aspectratio>
+			<visible>$PARAM[visible]</visible>
+			<animation effect="fade" start="100" end="0" time="0" condition="String.IsEqual(Window(home).Property(nickel_dropdown),$PARAM[owner])">Conditional</animation>
+			<texture colordiffuse="$VAR[Accent_Color]">$PARAM[texture]</texture>
+		</control>
+		</definition>
+	</include>
+
+	<include name="Nickel_Library_Header">
+		<control type="group">
+			<visible>$EXP[Nickel_View_Active] + !$EXP[Infoscreen_IsVisible]</visible>
+			<control type="grouplist" id="4500">
+				<left>80</left>
+				<top>48</top>
+				<width>1300</width>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<itemgap>0</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<onright>4512</onright>
+				<control type="label">
+					<width>auto</width>
+					<height>64</height>
+					<aligny>center</aligny>
+					<font>Nickel_Bar_Title</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>$VAR[Nickel_Section_Title]</label>
+					<visible>!Control.IsVisible(523) + !$EXP[Nickel_Header_Filters]</visible>
+				</control>
+				<!-- Films / Séries / Docus : le titre est un bouton, OK ouvre le choix de la rubrique -->
+				<control type="button" id="4499">
+					<include>Nickel_Back_Root</include>
+					<width>auto</width>
+					<height>64</height>
+					<font>Nickel_Bar_Title</font>
+					<label>$VAR[Nickel_Section_Title]</label>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<focusedcolor>$VAR[Light_Color]</focusedcolor>
+					<texturefocus />
+					<texturenofocus />
+					<textoffsetx>0</textoffsetx>
+					<aligny>center</aligny>
+					<animation effect="zoom" start="100" end="108" center="auto" time="150">Focus</animation>
+					<animation effect="zoom" start="108" end="100" center="auto" time="150">Unfocus</animation>
+					<animation effect="fade" start="100" end="0" time="0" condition="String.IsEqual(Window(home).Property(nickel_dropdown),4499)">Conditional</animation>
+					<visible>!Control.IsVisible(523) + $EXP[Nickel_Header_Filters]</visible>
+					<onright condition="String.IsEmpty(Window(home).Property(nickel_dropdown))">4501</onright>
+					<onright condition="!String.IsEmpty(Window(home).Property(nickel_dropdown))">SetFocus(4499)</onright>
+					<onleft condition="!String.IsEmpty(Window(home).Property(nickel_dropdown))">SetFocus(4499)</onleft>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_dropdown))">SetFocus(4499)</onup>
+					<onclick>SetProperty(nickel_dropdown,4499,home)</onclick>
+					<onclick>RunScript(script.nickel.helper,action=nickel_pick_section)</onclick>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_dropdown)) + Control.IsVisible(526)">526</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_dropdown)) + Control.IsVisible(520)">520</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_dropdown)) + Control.IsVisible(521)">521</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_dropdown))">SetFocus(4499)</ondown>
+				</control>
+				<control type="image" id="4590">
+					<width>44</width>
+					<height>64</height>
+					<texture />
+					<visible>!$EXP[Nickel_Header_Filters]</visible>
+				</control>
+				<include content="Nickel_Header_Slash"><param name="id" value="4596" /><param name="owner" value="4501" /><param name="texture" value="$VAR[Nickel_Sep_Seen]" /></include>
+				<include content="Nickel_Header_Button">
+					<param name="id" value="4501" />
+					<param name="left" value="4499" />
+					<param name="right" value="4502" />
+					<param name="label" value="$VAR[Nickel_Seen_Label]" />
+					<onclick>SetProperty(nickel_dropdown,4501,home)</onclick>
+					<onclick>RunScript(script.nickel.helper,action=nickel_pick_seen)</onclick>
+				</include>
+				<include content="Nickel_Header_Slash"><param name="id" value="4591" /><param name="owner" value="4502" /><param name="texture" value="$VAR[Nickel_Sep_Genre]" /></include>
+				<include content="Nickel_Header_Button">
+					<param name="id" value="4502" />
+					<param name="left" value="4501" />
+					<param name="right" value="4503" />
+					<param name="label" value="$VAR[Nickel_Genre_Label]" />
+					<onclick>SetProperty(nickel_dropdown,4502,home)</onclick>
+					<onclick>RunScript(script.nickel.helper,action=nickel_pick_genre)</onclick>
+				</include>
+				<include content="Nickel_Header_Slash"><param name="id" value="4592" /><param name="owner" value="4503" /><param name="texture" value="$VAR[Nickel_Sep_Sort]" /></include>
+				<include content="Nickel_Header_Button">
+					<param name="id" value="4503" />
+					<param name="left" value="4502" />
+					<param name="right" value="" />
+					<param name="label" value="$VAR[Nickel_Sort_Label]" />
+					<onclick>SetProperty(nickel_dropdown,4503,home)</onclick>
+					<onclick>RunScript(script.nickel.helper,action=nickel_sort_menu)</onclick>
+					<onright>4512</onright>
+				</include>
+			</control>
+			<control type="label">
+				<description>Liste vide (Favoris, À voir, filtre sans résultat) : message à la place des infos</description>
+				<left>80</left>
+				<top>170</top>
+				<width>1300</width>
+				<height>60</height>
+				<font>Nickel_List</font>
+				<textcolor>nickel_dim</textcolor>
+				<label>$VAR[Nickel_Empty_Label]</label>
+				<visible>$EXP[Nickel_Header_Filters] + Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
+			</control>
+			<control type="button" id="3">
+				<description>Tri natif de la fenêtre Vidéos (le clic ouvre la liste des tris)</description>
+				<visible allowhiddenfocus="true">false</visible>
+			</control>
+			<control type="button" id="10">
+				<description>Mode vus natif de la fenêtre Vidéos (tous / non vus / vus) : Kodi écrit l'état dans son libellé</description>
+				<visible allowhiddenfocus="true">false</visible>
+			</control>
+			<!-- loupe : même place que sur l'accueil, même recherche (bibliothèque) -->
+			<control type="button" id="4512">
+				<include>Nickel_Back_Root</include>
+				<description>Recherche</description>
+				<visible>$EXP[Nickel_Header_Filters]</visible>
+				<left>1464</left>
+				<top>57</top>
+				<width>46</width>
+				<height>46</height>
+				<texturenofocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_search.png</texturenofocus>
+				<texturefocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_search_bold.png</texturefocus>
+				<animation effect="zoom" start="100" end="130" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="130" end="100" center="auto" time="150">Unfocus</animation>
+				<onclick>SetProperty(globalsearch_focusing,true,home)</onclick>
+				<onclick>RunScript(script.nickel.helper,action=globalsearch_input,mode=auto)</onclick>
+				<onleft>4503</onleft>
+				<onright>4513</onright>
+				<ondown condition="Control.IsVisible(526)">526</ondown>
+				<ondown condition="Control.IsVisible(520)">520</ondown>
+				<ondown condition="Control.IsVisible(521)">521</ondown>
+			</control>
+			<!-- paramètres et marche / arrêt : mêmes boutons et même place que sur l'accueil -->
+			<control type="button" id="4513">
+				<include>Nickel_Back_Root</include>
+				<description>Paramètres</description>
+				<visible>$EXP[Nickel_Header_Filters]</visible>
+				<left>1550</left>
+				<top>57</top>
+				<width>46</width>
+				<height>46</height>
+				<texturenofocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_settings.png</texturenofocus>
+				<texturefocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_settings_bold.png</texturefocus>
+				<animation effect="zoom" start="100" end="130" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="130" end="100" center="auto" time="150">Unfocus</animation>
+				<onclick>ActivateWindow(1197)</onclick>
+				<onleft>4512</onleft>
+				<onright>4514</onright>
+				<ondown condition="Control.IsVisible(526)">526</ondown>
+				<ondown condition="Control.IsVisible(520)">520</ondown>
+				<ondown condition="Control.IsVisible(521)">521</ondown>
+			</control>
+			<control type="button" id="4514">
+				<include>Nickel_Back_Root</include>
+				<description>Marche / arrêt</description>
+				<visible>$EXP[Nickel_Header_Filters]</visible>
+				<left>1636</left>
+				<top>57</top>
+				<width>46</width>
+				<height>46</height>
+				<texturenofocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_power.png</texturenofocus>
+				<texturefocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_power_bold.png</texturefocus>
+				<animation effect="zoom" start="100" end="130" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="130" end="100" center="auto" time="150">Unfocus</animation>
+				<onclick>ActivateWindow(1195)</onclick>
+				<onleft>4513</onleft>
+				<ondown condition="Control.IsVisible(526)">526</ondown>
+				<ondown condition="Control.IsVisible(520)">520</ondown>
+				<ondown condition="Control.IsVisible(521)">521</ondown>
+			</control>
+			<control type="label">
+				<right>80</right>
+				<top>48</top>
+				<width>240</width>
+				<height>64</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>Nickel_Clock</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[System.Time]</label>
+				<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+			</control>
+		</control>
+	</include>
+
+	<!-- Fond : image de l'élément au focus, très assombrie (Kodi ne floute pas en direct) -->
+	<include name="Nickel_Library_Background">
+		<control type="group">
+			<!-- vue en rangées : fond propre en haut (Nickel_Rows.xml), sombre sous les rangées -->
+			<visible>$EXP[Nickel_View_Active] + !Control.IsVisible(526)</visible>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>400</fadetime>
+				<texture background="true" colordiffuse="38FFFFFF">$INFO[ListItem.Art(fanart)]</texture>
+				<visible>!$EXP[Nickel_Content_Other] | Container.Content(genres)</visible>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>216</height>
+				<texture colordiffuse="C80C0C0B">nickel/gradient_top.png</texture>
+			</control>
+		</control>
+	</include>
+
+	<expression name="Nickel_Poster_Serie">String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.Property(nickel_kind),SÉRIE)</expression>
+	<expression name="Nickel_Poster_Film">String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.Property(nickel_kind),FILM)</expression>
+	<variable name="Nickel_Poster_Type_Icon">
+		<value condition="$EXP[Nickel_Poster_Serie]">nickel/genres/series.png</value>
+		<value condition="$EXP[Nickel_Poster_Film]">nickel/genres/cinema.png</value>
+	</variable>
+	<include name="Nickel_Poster_Markers">
+		<param name="left" default="0" />
+		<param name="top" default="0" />
+		<!-- étiquette (Replay, Streaming…) : 26 dans les rangées de l'accès rapide, au-dessus de la barre de progression -->
+		<param name="badge_bottom" default="10" />
+		<param name="width" />
+		<param name="height" />
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<control type="group">
+					<left>6</left><top>6</top>
+					<visible>String.IsEqual(ListItem.Property(nickel_mixed_types),1) + [$EXP[Nickel_Poster_Film] | $EXP[Nickel_Poster_Serie]]</visible>
+					<control type="image">
+						<width>38</width><height>38</height>
+						<texture border="6" colordiffuse="DB101010">nickel/badge.png</texture>
+					</control>
+					<control type="image">
+						<left>3</left><top>3</top><width>32</width><height>32</height>
+						<texture>$VAR[Nickel_Poster_Type_Icon]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<bottom>0</bottom><width>$PARAM[width]</width><height>32</height>
+					<visible>String.IsEqual(ListItem.Property(nickel_badge),À VENIR)</visible>
+					<control type="image">
+						<width>$PARAM[width]</width><height>32</height>
+						<texture colordiffuse="EB161616">nickel/white.png</texture>
+					</control>
+					<control type="label">
+						<width>$PARAM[width]</width><height>32</height>
+						<align>center</align><aligny>center</aligny>
+						<font>Nickel_Badge</font><textcolor>$VAR[Light_Color]</textcolor>
+						<label>À VENIR</label>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<visible>!String.IsEmpty(ListItem.Property(nickel_badge)) + !String.IsEqual(ListItem.Property(nickel_badge),À VENIR)</visible>
+				<control type="image">
+					<left>8</left>
+					<bottom>$PARAM[badge_bottom]</bottom>
+					<width>120</width>
+					<height>28</height>
+					<texture colordiffuse="DC0C0C0B" border="6">nickel/badge.png</texture>
+				</control>
+				<control type="label">
+					<left>8</left>
+					<bottom>$PARAM[badge_bottom]</bottom>
+					<width>120</width>
+					<height>28</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>Nickel_Badge</font>
+					<textcolor>$VAR[Accent_Color]</textcolor>
+					<label>$INFO[ListItem.Property(nickel_badge)]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Affiche + coin corné (élément vu) ; x/y/w/h = position et taille de l'affiche -->
+	<include name="Nickel_Poster_Art">
+		<param name="left" default="0" />
+		<param name="top" default="0" />
+		<param name="width" />
+		<param name="height" />
+		<param name="corner" />
+		<param name="corner_left" />
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">$VAR[Nickel_Poster]</texture>
+				<visible>!$EXP[Nickel_Fold] | String.IsEqual(Window(home).Property(nickel_no_dogear),1)</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true" diffuse="nickel/dogear_mask_poster.png">$VAR[Nickel_Poster]</texture>
+				<visible>$EXP[Nickel_Fold] + !String.IsEqual(Window(home).Property(nickel_no_dogear),1)</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[corner_left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[corner]</width>
+				<height>$PARAM[corner]</height>
+				<texture>nickel/dogear_flap.png</texture>
+				<visible>$EXP[Nickel_Fold] + !String.IsEqual(Window(home).Property(nickel_no_dogear),1)</visible>
+			</control>
+			<include content="Nickel_Poster_Markers">
+				<param name="left" value="$PARAM[left]" />
+				<param name="top" value="$PARAM[top]" />
+				<param name="width" value="$PARAM[width]" />
+				<param name="height" value="$PARAM[height]" />
+			</include>
+		</definition>
+	</include>
+
+	<!-- 520 : carrousel -->
+	<include name="Nickel_View_Carousel">
+		<control type="fixedlist" id="520">
+			<include>Nickel_Back_View</include>
+			<viewtype label="Carrousel">list</viewtype>
+			<left>720</left>
+			<top>180</top>
+			<width>1360</width>
+			<height>760</height>
+			<orientation>horizontal</orientation>
+			<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_520</include>
+			<include condition="Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_520_Move</include>
+			<scrolltime tween="cubic" easing="out">420</scrolltime>
+			<onup>4500</onup>
+			<visible>[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | [Container.Content(seasons) + String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=stream)]] + !$EXP[Nickel_Replay]</visible>
+			<itemlayout width="440" height="760">
+				<include content="Nickel_Poster_Art">
+					<param name="top" value="60" />
+					<param name="width" value="400" />
+					<param name="height" value="600" />
+					<param name="corner" value="58" />
+					<param name="corner_left" value="342" />
+				</include>
+			</itemlayout>
+			<focusedlayout width="520" height="760">
+				<include content="Nickel_Poster_Art">
+					<param name="width" value="480" />
+					<param name="height" value="720" />
+					<param name="corner" value="70" />
+					<param name="corner_left" value="410" />
+				</include>
+			</focusedlayout>
+		</control>
+		<!-- bloc d'infos aligné à droite contre l'affiche ; s'efface pendant le déplacement -->
+		<control type="group">
+			<visible>Control.IsVisible(520)</visible>
+			<animation effect="fade" start="100" end="0" time="140" condition="Container(520).OnNext | Container(520).OnPrevious | Container(520).Scrolling">Conditional</animation>
+			<!-- empilement à hauteurs fixes : rien ne se chevauche ni ne défile -->
+			<control type="grouplist">
+				<left>112</left>
+				<top>160</top>
+				<width>560</width>
+				<height>780</height>
+				<orientation>vertical</orientation>
+				<itemgap>6</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<!-- titre sur autant de lignes qu'il faut (hauteur automatique) : un titre long décale les infos au lieu
+				     de les recouvrir -->
+				<control type="textbox">
+					<width>560</width>
+					<height>auto</height>
+					<align>right</align>
+					<font>Nickel_Title</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>$VAR[Nickel_Item_Label]</label>
+				</control>
+				<control type="label">
+					<width>560</width>
+					<height>40</height>
+					<align>right</align>
+					<font>Nickel_Meta</font>
+					<textcolor>nickel_text2</textcolor>
+					<label>[UPPERCASE]$VAR[Nickel_Item_Meta1][/UPPERCASE]</label>
+				</control>
+				<control type="textbox">
+					<width>560</width>
+					<height>58</height>
+					<align>right</align>
+					<aligny>top</aligny>
+					<font>Nickel_Row</font>
+					<textcolor>nickel_text2</textcolor>
+					<label>[UPPERCASE]$INFO[ListItem.Genre][/UPPERCASE]</label>
+					<autoscroll>false</autoscroll>
+					<visible>!String.IsEmpty(ListItem.Genre)</visible>
+				</control>
+				<control type="label">
+					<width>560</width>
+					<height>42</height>
+					<align>right</align>
+					<font>Nickel_Heading</font>
+					<textcolor>$VAR[Accent_Color]</textcolor>
+					<label>$INFO[ListItem.Rating,★ ]</label>
+					<visible>!String.IsEmpty(ListItem.Rating)</visible>
+				</control>
+				<control type="label">
+					<width>560</width>
+					<height>38</height>
+					<align>right</align>
+					<font>Nickel_Row</font>
+					<textcolor>nickel_faint</textcolor>
+					<label>$VAR[Nickel_Item_Credit]</label>
+					<visible>!String.IsEmpty(ListItem.Director) | !String.IsEmpty(ListItem.Studio) | !String.IsEmpty(ListItem.LastPlayed)</visible>
+				</control>
+				<control type="image">
+					<width>560</width>
+					<height>16</height>
+					<texture />
+				</control>
+				<control type="textbox">
+					<width>560</width>
+					<height>264</height>
+					<align>right</align>
+					<aligny>top</aligny>
+					<font>Nickel_Row</font>
+					<textcolor>nickel_text2</textcolor>
+					<label>$INFO[ListItem.Plot]</label>
+					<autoscroll delay="23400" time="2600" repeat="10000">true</autoscroll>
+				</control>
+			</control>
+		</control>
+	</include>
+
+	<!-- 521 : grille -->
+	<include name="Nickel_View_Grid">
+		<control type="panel" id="521">
+			<include>Nickel_Back_View</include>
+			<viewtype label="Grille">wrap</viewtype>
+			<left>80</left>
+			<top>240</top>
+			<width>1800</width>
+			<height>840</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">300</scrolltime>
+			<onup>4500</onup>
+			<visible>[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !$EXP[Nickel_Replay]</visible>
+			<itemlayout width="246" height="380">
+				<include content="Nickel_Poster_Art">
+					<param name="width" value="216" />
+					<param name="height" value="324" />
+					<param name="corner" value="32" />
+					<param name="corner_left" value="184" />
+				</include>
+			</itemlayout>
+			<focusedlayout width="246" height="380">
+				<control type="group">
+					<animation effect="zoom" start="100" end="115" center="108,162" time="150" reversible="false">Focus</animation>
+					<include content="Nickel_Poster_Art">
+						<param name="width" value="216" />
+						<param name="height" value="324" />
+						<param name="corner" value="32" />
+						<param name="corner_left" value="184" />
+					</include>
+				</control>
+			</focusedlayout>
+		</control>
+		<include content="Nickel_Chevrons"><param name="id" value="521" /><param name="left" value="956" /><param name="up" value="192" /><param name="down" value="1032" /></include>
+		<control type="group">
+			<visible>Control.IsVisible(521)</visible>
+			<control type="grouplist">
+				<left>80</left>
+				<top>140</top>
+				<width>1760</width>
+				<height>70</height>
+				<orientation>horizontal</orientation>
+				<itemgap>28</itemgap>
+				<control type="label">
+					<width>auto</width>
+					<height>70</height>
+					<aligny>center</aligny>
+					<font>Nickel_Section</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>$VAR[Nickel_Item_Label]</label>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>70</height>
+					<aligny>center</aligny>
+					<font>Nickel_Meta</font>
+					<textcolor>nickel_text2</textcolor>
+					<label>[UPPERCASE]$VAR[Nickel_Item_Meta][/UPPERCASE]</label>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>70</height>
+					<aligny>center</aligny>
+					<font>Nickel_Heading</font>
+					<textcolor>$VAR[Accent_Color]</textcolor>
+					<label>$INFO[ListItem.Rating,★ ]</label>
+				</control>
+			</control>
+		</control>
+	</include>
+
+	<!-- 522 : liste de texte (genres) : gris au repos, blanc, gras et plus grand au focus -->
+	<include name="Nickel_View_Text_List">
+		<control type="list" id="522">
+			<include>Nickel_Back_View</include>
+			<viewtype label="Liste Nickel">list</viewtype>
+			<left>80</left>
+			<top>170</top>
+			<width>1100</width>
+			<height>860</height>
+			<orientation>vertical</orientation>
+			<focusposition>3</focusposition>
+			<movement>3</movement>
+			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<visible>[Container.Content(genres) | $EXP[Nickel_Content_Other]] + !$EXP[Nickel_Replay]</visible>
+			<itemlayout height="72" width="1100">
+				<control type="label">
+					<width>1100</width>
+					<height>72</height>
+					<aligny>center</aligny>
+					<font>Nickel_Filter</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Item_Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout height="72" width="1100">
+				<control type="label">
+					<width>1100</width>
+					<height>72</height>
+					<aligny>center</aligny>
+					<font>Nickel_Section</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>$VAR[Nickel_Item_Label]</label>
+				</control>
+			</focusedlayout>
+		</control>
+		<include content="Nickel_Chevrons"><param name="id" value="522" /><param name="left" value="606" /><param name="up" value="122" /><param name="down" value="1032" /></include>
+	</include>
+
+
+	<include name="Nickel_Text_List_Detail">
+		<control type="group">
+			<visible>Control.IsVisible(522) + !Container.Content(genres)</visible>
+			<animation effect="fade" start="100" end="0" time="120" condition="Container(522).Scrolling">Conditional</animation>
+			<control type="image">
+				<left>1260</left>
+				<top>180</top>
+				<width>580</width>
+				<height>420</height>
+				<aspectratio aligny="top">keep</aspectratio>
+				<texture background="true">$VAR[Nickel_Text_List_Art]</texture>
+			</control>
+			<control type="label">
+				<left>1260</left>
+				<top>620</top>
+				<width>580</width>
+				<height>40</height>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>[UPPERCASE]$INFO[Container(522).ListItem.Label2][/UPPERCASE]</label>
+			</control>
+			<control type="textbox">
+				<left>1260</left>
+				<top>670</top>
+				<width>580</width>
+				<height>290</height>
+				<aligny>top</aligny>
+				<font>Nickel_Row</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>$INFO[Container(522).ListItem.Plot]$INFO[Container(522).ListItem.AddonDescription]</label>
+				<autoscroll delay="24300" time="2700" repeat="10000">true</autoscroll>
+			</control>
+		</control>
+	</include>
+	<variable name="Nickel_Text_List_Art">
+		<value condition="!String.IsEmpty(Container(522).ListItem.Art(poster))">$INFO[Container(522).ListItem.Art(poster)]</value>
+		<value condition="!String.IsEmpty(Container(522).ListItem.Art(thumb))">$INFO[Container(522).ListItem.Art(thumb)]</value>
+		<value>$INFO[Container(522).ListItem.Icon]</value>
+	</variable>
+
+	<!-- 523 : épisodes (maquette 05) : logo de la série, saisons sur une ligne, carrousel 16:9 ;
+	     la barre de lecture est sous la vignette au focus (pas sur l'image) -->
+	<variable name="Nickel_Episode_Thumb">
+		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value>$INFO[ListItem.Art(fanart)]</value>
+	</variable>
+	<variable name="Nickel_Episode_Meta">
+		<value condition="Integer.IsGreater(ListItem.Season,0)">S$INFO[ListItem.Season]$INFO[ListItem.Episode, / É]$INFO[ListItem.Duration(mins), / , MIN]$INFO[ListItem.Year, / ]</value>
+		<value>$INFO[ListItem.Episode,É]$INFO[ListItem.Duration(mins), / , MIN]$INFO[ListItem.Year, / ]</value>
+	</variable>
+	<variable name="Nickel_Episode_Series_Key">
+		<value condition="!String.IsEmpty(Container(523).ListItem.Property(nickel_stream_key))">$INFO[Container(523).ListItem.Property(nickel_stream_key)]</value>
+		<value condition="Integer.IsGreater(Container(523).ListItem.TvShowDBID,0)">library_$INFO[Container(523).ListItem.TvShowDBID]</value>
+	</variable>
+	<variable name="Nickel_Season_Label">
+		<value condition="Integer.IsEqual(Container(523).ListItem.Season,0)">Hors-saison</value>
+		<value>Saison $INFO[Container(523).ListItem.Season]</value>
+	</variable>
+	<variable name="Nickel_Series_Play_Label">
+		<value condition="$EXP[Nickel_Info_Show_Resume] | String.IsEqual(ListItem.Property(nickel_started),1) | ListItem.IsResumable | Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)">Reprendre</value>
+		<value>Lire</value>
+	</variable>
+
+	<include name="Nickel_Thumb_Art">
+		<param name="left" default="0" />
+		<param name="top" default="0" />
+		<param name="width" />
+		<param name="height" />
+		<param name="corner" />
+		<param name="corner_left" />
+		<param name="texture" default="$VAR[Nickel_Episode_Thumb]" />
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">$PARAM[texture]</texture>
+				<visible>!$EXP[Nickel_Fold]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true" diffuse="nickel/dogear_mask_16x9.png">$PARAM[texture]</texture>
+				<visible>$EXP[Nickel_Fold]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[corner_left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[corner]</width>
+				<height>$PARAM[corner]</height>
+				<texture>nickel/dogear_flap.png</texture>
+				<visible>$EXP[Nickel_Fold]</visible>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Nickel_View_Episodes">
+		<!-- logo (ou titre) de la série -->
+		<control type="group">
+			<visible>Control.IsVisible(523)</visible>
+			<control type="image">
+				<left>80</left>
+				<top>36</top>
+				<width>420</width>
+				<height>84</height>
+				<aspectratio align="left" aligny="center">keep</aspectratio>
+				<texture background="true">$INFO[Container(523).ListItem.Art(tvshow.clearlogo)]</texture>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>36</top>
+				<width>1300</width>
+				<height>84</height>
+				<aligny>center</aligny>
+				<font>Nickel_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[Container.ShowTitle]</label>
+				<visible>String.IsEmpty(Container(523).ListItem.Art(tvshow.clearlogo))</visible>
+			</control>
+		</control>
+		<control type="grouplist">
+			<left>720</left><top>210</top><width>500</width><height>80</height>
+			<orientation>horizontal</orientation><itemgap>24</itemgap>
+			<visible>Control.IsVisible(523)</visible>
+			<animation effect="fade" start="100" end="0" time="0" condition="String.IsEqual(Window(home).Property(nickel_dropdown),4520)">Conditional</animation>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="4520" /><param name="zoom" value="110" />
+				<param name="font" value="Main_Menu_Unfocused" />
+				<param name="color" value="$VAR[Light_Color]" /><param name="label" value="$VAR[Nickel_Season_Label]" />
+				<ondown>523</ondown>
+				<onclick>RunScript(script.nickel.helper,action=nickel_series_episodes,choose=1)</onclick>
+			</include>
+			<control type="image">
+				<width>32</width><height>80</height><aspectratio>keep</aspectratio>
+				<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_chevron_down_bold.png</texture>
+			</control>
+		</control>
+		<!-- carrousel des épisodes -->
+		<control type="fixedlist" id="523">
+			<onback condition="String.IsEqual(Window(videos).Property(nickel_episode_from_home),1)">ActivateWindow(home)</onback>
+			<include>Nickel_Back_View</include>
+			<viewtype label="Épisodes">list</viewtype>
+			<left>720</left>
+			<top>330</top>
+			<width>1200</width>
+			<height>520</height>
+			<orientation>horizontal</orientation>
+			<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_523</include>
+			<include condition="Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_523_Move</include>
+			<scrolltime tween="cubic" easing="out">420</scrolltime>
+			<ondown condition="$EXP[Nickel_Episode_Empty]">4522</ondown>
+			<ondown condition="!$EXP[Nickel_Episode_Empty]">4521</ondown>
+			<onup>4520</onup>
+			<visible>Container.Content(episodes) + !$EXP[Nickel_Replay]</visible>
+			<itemlayout width="520" height="520">
+				<include content="Nickel_Thumb_Art">
+					<param name="top" value="45" />
+					<param name="width" value="480" />
+					<param name="height" value="270" />
+					<param name="corner" value="62" />
+					<param name="corner_left" value="418" />
+				</include>
+			</itemlayout>
+			<focusedlayout width="680" height="520">
+				<include content="Nickel_Thumb_Art">
+					<param name="width" value="640" />
+					<param name="height" value="360" />
+					<param name="corner" value="83" />
+					<param name="corner_left" value="557" />
+				</include>
+				<control type="progress">
+					<top>388</top>
+					<width>640</width>
+					<height>10</height>
+					<info>ListItem.PercentPlayed</info>
+					<texturebg border="5" colordiffuse="nickel_disabled">nickel/flat_bar.png</texturebg>
+					<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+				<control type="label">
+					<top>412</top>
+					<width>640</width>
+					<height>40</height>
+					<align>right</align>
+					<font>Nickel_Meta</font>
+					<textcolor>nickel_text2</textcolor>
+					<label>FIN À $INFO[ListItem.EndTimeResume]</label>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+			</focusedlayout>
+		</control>
+		<control type="grouplist">
+			<left>720</left><top>850</top><width>1160</width><height>80</height>
+			<orientation>horizontal</orientation><itemgap>0</itemgap>
+			<visible>Control.IsVisible(523)</visible>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="4521" />
+				<param name="label" value="Lire" />
+				<enable>!$EXP[Nickel_Episode_Empty]</enable>
+				<disabledcolor>nickel_disabled</disabledcolor>
+				<onup>523</onup><onright>4522</onright>
+				<onclick>SetFocus(523)</onclick><onclick>Action(Select)</onclick>
+			</include>
+			<include content="Nickel_Info_Slash">
+				<param name="id" value="4524" />
+				<param name="texture" value="$VAR[Nickel_Sep_Watched]" />
+				<param name="color" value="$VAR[Nickel_Sep_Watched_Color]" />
+			</include>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="4522" />
+				<param name="label" value="$VAR[Nickel_Info_Watched_Label]" />
+				<onup>523</onup><onleft>4521</onleft><onright>4523</onright>
+				<onclick>SetFocus(523)</onclick>
+				<onclick>RunScript(script.nickel.helper,action=nickel_toggle_watched,refresh=1,dbtype=episode,dbid=$INFO[Container(523).ListItem.DBID])</onclick>
+			</include>
+			<include content="Nickel_Info_Slash">
+				<param name="id" value="4525" />
+			</include>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="4523" />
+				<param name="label" value="Plus" />
+				<onup>523</onup><onleft>4522</onleft>
+				<onclick>SetFocus(523)</onclick><onclick>Action(ContextMenu)</onclick>
+			</include>
+		</control>
+		<control type="label">
+			<left>720</left><top>931</top><width>1160</width><height>38</height>
+			<font>Nickel_Meta</font><textcolor>nickel_dim</textcolor>
+			<label>$VAR[Nickel_Episode_Play_Label]</label>
+			<visible>Control.IsVisible(523) + !String.IsEqual(Container(523).ListItem.DBType,folder)</visible>
+		</control>
+		<!-- infos alignées à droite contre la vignette ; fondu au déplacement -->
+		<control type="group">
+			<visible>Control.IsVisible(523)</visible>
+			<animation effect="fade" start="100" end="0" time="140" condition="Container(523).OnNext | Container(523).OnPrevious | Container(523).Scrolling">Conditional</animation>
+			<control type="label">
+				<left>112</left>
+				<top>300</top>
+				<width>560</width>
+				<height>140</height>
+				<align>right</align>
+				<aligny>bottom</aligny>
+				<wrapmultiline>true</wrapmultiline>
+				<font>Nickel_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[ListItem.Title]</label>
+			</control>
+			<control type="label">
+				<left>112</left>
+				<top>450</top>
+				<width>560</width>
+				<height>44</height>
+				<align>right</align>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>[UPPERCASE]$VAR[Nickel_Episode_Meta][/UPPERCASE]</label>
+			</control>
+			<control type="textbox">
+				<left>112</left>
+				<top>530</top>
+				<width>560</width>
+				<height>272</height>
+				<align>right</align>
+				<font>Nickel_Body</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>$INFO[ListItem.Plot]</label>
+				<autoscroll delay="18400" time="2300" repeat="10000">true</autoscroll>
+			</control>
+		</control>
+	</include>
+
+
+	<!-- Fiche (DialogVideoInfo) -->
+	<expression name="Nickel_Info_Show_Resume">String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(Window(movieinformation).Property(nickel_resume_show)) + String.IsEqual(Window(movieinformation).Property(nickel_resume_show),ListItem.DBID)</expression>
+	<variable name="Nickel_Info_Play_Label">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">Épisodes</value>
+		<value condition="$EXP[Nickel_Info_Resume]">Depuis le début</value>
+		<value>Lire</value>
+	</variable>
+	<expression name="Nickel_Info_Resume">ListItem.IsResumable + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)]</expression>
+	<!-- état « vu » / « Plus tard » / « favori » : le séparateur qui précède le bouton devient un œil, un signet ou une
+	     étoile (maquette v3 17) ; état « Plus tard » / « favori » : propriétés nickel_later / nickel_fav du helper -->
+	<variable name="Nickel_Sep_Watched_Color">
+		<value condition="!$EXP[Nickel_Info_Read]">$VAR[Accent_Color]</value>
+		<value condition="Control.HasFocus(9011) | Control.HasFocus(4522)">$VAR[Light_Color]</value>
+		<value>nickel_dim</value>
+	</variable>
+	<variable name="Nickel_Sep_Watched">
+		<value condition="$EXP[Nickel_Info_Read]">nickel/icons/osd_watched_all_bold.png</value>
+		<value>$VAR[Nickel_Slash_Texture]</value>
+	</variable>
+	<variable name="Nickel_Sep_Later">
+		<value condition="!String.IsEmpty(Window(home).Property(nickel_later))">nickel/icons/osd_bookmark_bold.png</value>
+		<value>$VAR[Nickel_Slash_Texture]</value>
+	</variable>
+	<variable name="Nickel_Sep_Fav">
+		<value condition="!String.IsEmpty(Window(home).Property(nickel_fav))">nickel/icons/osd_star_bold.png</value>
+		<value>$VAR[Nickel_Slash_Texture]</value>
+	</variable>
+	<variable name="Nickel_Info_Fanart">
+		<!-- fond générique d'une extension (ex. Internet Archive) : l'image de l'élément à la place -->
+		<value condition="String.Contains(ListItem.Art(fanart),/addons/plugin.) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+		<value>$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+	<variable name="Nickel_Info_Logo">
+		<value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value>
+		<value>$INFO[ListItem.Art(tvshow.clearlogo)]</value>
+	</variable>
+	<variable name="Nickel_Info_Duration">
+		<value condition="Integer.IsGreaterOrEqual(ListItem.Duration(secs),3600)">$INFO[ListItem.Duration(h)] H $INFO[ListItem.Duration(mm)]</value>
+		<value>$INFO[ListItem.Duration(mins),, MIN]</value>
+	</variable>
+	<variable name="Nickel_Info_Meta">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$VAR[Nickel_Episode_Meta]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$VAR[Nickel_Item_Meta]</value>
+		<value condition="!String.IsEmpty(ListItem.Premiered)">$INFO[ListItem.Premiered]$VAR[Nickel_Info_Duration_Sep]$INFO[ListItem.Genre, / ]</value>
+		<value condition="!String.IsEmpty(Window(movieinformation).Property(nickel_premiere))">$INFO[Window(movieinformation).Property(nickel_premiere)]$VAR[Nickel_Info_Duration_Sep]$INFO[ListItem.Genre, / ]</value>
+		<value condition="!String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]$VAR[Nickel_Info_Duration_Sep]$INFO[ListItem.Genre, / ]</value>
+		<value>$VAR[Nickel_Info_Duration]$INFO[ListItem.Genre, / ]</value>
+	</variable>
+	<variable name="Nickel_Info_Duration_Sep">
+		<value condition="!String.IsEmpty(ListItem.Duration)"> / $VAR[Nickel_Info_Duration]</value>
+	</variable>
+	<variable name="Nickel_Info_Tagline">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Title]</value>
+		<value>$INFO[ListItem.Tagline]</value>
+	</variable>
+	<variable name="Nickel_Info_Credit">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]$INFO[ListItem.Director, / Réalisation : ]</value>
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Studio]</value>
+		<value>$INFO[ListItem.Director,Réalisation : ]</value>
+	</variable>
+	<include name="Nickel_Info_Button">
+		<param name="id" />
+		<param name="label" />
+		<param name="visible" default="true" />
+		<param name="font" default="Nickel_Bar_Item" />
+		<param name="color" default="nickel_dim" />
+		<param name="zoom" default="110" />
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>80</height>
+				<visible>$PARAM[visible]</visible>
+				<include content="Nickel_Bar_Button_Style">
+					<param name="zoom" value="$PARAM[zoom]" /><param name="font" value="$PARAM[font]" /><param name="color" value="$PARAM[color]" />
+				</include>
+				<label>$PARAM[label]</label>
+				<nested />
+			</control>
+		</definition>
+	</include>
+	<include name="Nickel_Info_Slash">
+		<param name="id" />
+		<param name="texture" default="$VAR[Nickel_Slash_Texture]" />
+		<param name="color" default="$VAR[Accent_Color]" />
+		<param name="visible" default="true" />
+		<definition>
+			<control type="group" id="$PARAM[id]">
+				<width>96</width><height>80</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="image">
+					<centerleft>50%</centerleft><centertop>50%</centertop>
+					<width>50</width><height>50</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="$PARAM[color]">$PARAM[texture]</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+</includes>

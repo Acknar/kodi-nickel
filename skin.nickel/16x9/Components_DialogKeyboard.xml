@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+
+
+
+
+
+
+	<include name="Numeric_Label_Button">
+		<param name="id" default="1000" />
+		<param name="position" default="" />
+		<param name="width" default="90" />
+		<definition>
+			<control type="group">
+				<width>$PARAM[width]</width>
+				<height>$PARAM[width]</height>
+				<control type="group">
+					<visible>Control.HasFocus($PARAM[id]) + Container($PARAM[id]).Position($PARAM[position])</visible>
+					<control type="label">
+						<align>center</align>
+						<aligny>center</aligny>
+						<label>$INFO[Container($PARAM[id]).ListItemPosition($PARAM[position]).Label]</label>
+						<font>Special_Keyboard_Button_0</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+					</control>
+					<control type="image">
+						<left>15</left>
+						<right>15</right>
+						<bottom>0</bottom>
+						<height>6</height>
+						<texture colordiffuse="00FFFFFF">views/white_100.png</texture>
+					</control>
+				</control>
+				<control type="label">
+					<visible>![Control.HasFocus($PARAM[id]) + Container($PARAM[id]).Position($PARAM[position])]</visible>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>$INFO[Container($PARAM[id]).ListItemPosition($PARAM[position]).Label]</label>
+					<font>Special_Keyboard_Button_5</font>
+					<textcolor>nickel_dim</textcolor>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+
+
+
+</includes>

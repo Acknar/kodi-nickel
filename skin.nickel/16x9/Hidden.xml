@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+
+	<include name="DialogNumeric_Hidden">
+		<!-- Hidden buttons -->
+		<control type="group">
+			<visible allowhiddenfocus="true">false</visible>
+			<control type="button" id="10" />
+			<control type="button" id="11" />
+			<control type="button" id="12" />
+			<control type="button" id="13" />
+			<control type="button" id="14" />
+			<control type="button" id="15" />
+			<control type="button" id="16" />
+			<control type="button" id="17" />
+			<control type="button" id="18" />
+			<control type="button" id="19" />
+			<control type="button" id="20" />
+			<control type="button" id="22" />
+			<control type="button" id="23" />
+		</control>
+		<!-- Hidden panel -->
+		<control type="panel" id="1000">
+			<onup>1001</onup>
+			<ondown>1001</ondown>
+			<onright>301</onright>
+			<visible allowhiddenfocus="true">false</visible>
+			<width>360</width>
+			<height>360</height>
+			<orientation>vertical</orientation>
+			<itemlayout width="90" height="90" />
+			<focusedlayout width="90" height="90" />
+			<content>
+				<item>
+					<description>7</description>
+					<label>12317</label>
+					<onclick>Sendclick(17)</onclick>
+				</item>
+				<item>
+					<description>8</description>
+					<label>12318</label>
+					<onclick>Sendclick(18)</onclick>
+				</item>
+				<item>
+					<description>9</description>
+					<label>12319</label>
+					<onclick>Sendclick(19)</onclick>
+				</item>
+				<item>
+					<description>Backspace</description>
+					<!--<label>⌫</label>-->
+					<label>←</label>
+					<onclick>Sendclick(23)</onclick>
+				</item>
+				<item>
+					<description>4</description>
+					<label>12314</label>
+					<onclick>Sendclick(14)</onclick>
+				</item>
+				<item>
+					<description>5</description>
+					<label>12315</label>
+					<onclick>Sendclick(15)</onclick>
+				</item>
+				<item>
+					<description>6</description>
+					<label>12316</label>
+					<onclick>Sendclick(16)</onclick>
+				</item>
+				<item>
+					<description>Left Arrow_With_Tail_Template</description>
+					<!--<label>←</label>-->
+					<label>‹</label>
+					<onclick>Sendclick(20)</onclick>
+				</item>
+				<item>
+					<description>1</description>
+					<label>12311</label>
+					<onclick>Sendclick(11)</onclick>
+				</item>
+				<item>
+					<description>2</description>
+					<label>12312</label>
+					<onclick>Sendclick(12)</onclick>
+				</item>
+				<item>
+					<description>3</description>
+					<label>12313</label>
+					<onclick>Sendclick(13)</onclick>
+				</item>
+				<item>
+					<description>Right Arrow_With_Tail_Template</description>
+					<!--<label>←</label>-->
+					<label>›</label>
+					<onclick>Sendclick(22)</onclick>
+				</item>
+			</content>
+		</control>
+		<!-- Hidden panel 2 -->
+		<control type="panel" id="1001">
+			<onup>SetFocus(1000,9)</onup>
+			<onright>301</onright>
+			<ondown>301</ondown>
+			<visible allowhiddenfocus="true">false</visible>
+			<width>120</width>
+			<height>120</height>
+			<orientation>vertical</orientation>
+			<itemlayout width="120" height="120" />
+			<focusedlayout width="120" height="120" />
+			<content>
+				<item>
+					<description>0</description>
+					<label>12310</label>
+					<onclick>Sendclick(10)</onclick>
+				</item>
+			</content>
+		</control>
+	</include>
+
+	<include name="filebrowser_Hidden">
+		<control type="button" id="4010">
+			<visible allowhiddenfocus="true">false</visible>
+			<onfocus condition="Control.IsVisible(450)">SetFocus(450)</onfocus>
+			<onfocus condition="Control.IsVisible(451)">SetFocus(451)</onfocus>
+		</control>
+	</include>
+
+	<include name="mediasource_Hidden">
+		<control type="grouplist" id="4005">
+			<visible allowhiddenfocus="true">false</visible>
+			<orientation>horizontal</orientation>
+			<onleft>10</onleft>
+			<onright>10</onright>
+			<onup condition="String.IsEmpty(Container(10).ListItemNoWrap(-1).Label)">4000</onup>
+			<onup condition="!String.IsEmpty(Container(10).ListItemNoWrap(-1).Label)">Control.Move(10,-1)</onup>
+			<ondown condition="!String.IsEmpty(Container(10).ListItemNoWrap(1).Label)">Control.Move(10,1)</ondown>
+			<ondown condition="String.IsEmpty(Container(10).ListItemNoWrap(1).Label)">12</ondown>
+			<control type="button" id="11" />
+			<control type="button" id="13" />
+			<control type="button" id="14" />
+		</control>
+	</include>
+
+	<include name="musicplaylisteditor_Hidden">
+		<include content="Hidden_Components">
+			<control type="label" id="12" />
+			<control type="label" id="101" />
+		</include>
+		<include content="Focus_Setter">
+			<param name="target_id" value="SetFocus(50,1,absolute)" />
+		</include>
+	</include>
+
+	<include name="pvrgroupmanager_Hidden">
+		<control type="grouplist" id="4005">
+			<visible allowhiddenfocus="true">false</visible>
+			<orientation>horizontal</orientation>
+			<onleft>13</onleft>
+			<onright condition="Container(13).HasPrevious | Container(13).HasNext">60</onright>
+			<onright condition="![Container(13).HasPrevious | Container(13).HasNext] + Integer.IsGreater(Container(11).NumItems,0)">11</onright>
+			<onright condition="![Container(13).HasPrevious | Container(13).HasNext] + !Integer.IsGreater(Container(11).NumItems,0)">12</onright>
+			<control type="button" id="27">
+				<ondown>SetFocus(13)</ondown>
+				<ondown>Down</ondown>
+				<ondown>SetFocus(27)</ondown>
+				<onup>SetFocus(13)</onup>
+				<onup>Up</onup>
+				<onup>SetFocus(27)</onup>
+			</control>
+			<control type="radiobutton" id="25">
+				<ondown>SetFocus(13)</ondown>
+				<ondown>Down</ondown>
+				<ondown>SetFocus(25)</ondown>
+				<onup>SetFocus(13)</onup>
+				<onup>Up</onup>
+				<onup>SetFocus(25)</onup>
+			</control>
+			<control type="button" id="28">
+				<ondown>SetFocus(13)</ondown>
+				<ondown>Down</ondown>
+				<ondown>SetFocus(28)</ondown>
+				<onup>SetFocus(13)</onup>
+				<onup>Up</onup>
+				<onup>SetFocus(28)</onup>
+			</control>
+		</control>
+	</include>
+
+	<include name="seekbar_Hidden">
+		<control type="slider" id="401">
+			<visible allowhiddenfocus="true">false</visible>
+		</control>
+		<control type="slider" id="402">
+			<visible allowhiddenfocus="true">false</visible>
+		</control>
+		<control type="slider" id="403">
+			<visible allowhiddenfocus="true">false</visible>
+		</control>
+	</include>
+
+	<include name="skinshortcuts_Hidden">
+		<include content="Hidden_Components">
+			<control type="button" id="306" />
+			<control type="button" id="309" />
+			<control type="button" id="312" />
+		</include>
+		<control type="button" id="304">
+			<include content="Hidden_Button_Template" />
+			<onleft>10</onleft>
+			<onright>303</onright>
+			<onup>Control.Move(211,-1)</onup>
+			<ondown>Control.Move(211,1)</ondown>
+		</control>
+		<control type="button" id="303">
+			<include content="Hidden_Button_Template" />
+			<onleft>304</onleft>
+			<onright>301</onright>
+			<onup>Control.Move(211,-1)</onup>
+			<ondown>Control.Move(211,1)</ondown>
+		</control>
+		<control type="button" id="301">
+			<include content="Hidden_Button_Template" />
+			<onleft>303</onleft>
+			<onright>302</onright>
+			<onup>Control.Move(211,-1)</onup>
+			<ondown>Control.Move(211,1)</ondown>
+		</control>
+		<control type="button" id="302">
+			<include content="Hidden_Button_Template" />
+			<onleft>301</onleft>
+			<onright>9001</onright>
+			<onup>Control.Move(211,-1)</onup>
+			<ondown>Control.Move(211,1)</ondown>
+		</control>
+	</include>
+
+	<include name="smartplaylisteditor_Hidden">
+		<control type="button" id="15">
+			<include content="Hidden_Button_Template" />
+		</control>
+		<control type="button" id="13">
+			<include content="Hidden_Button_Template" />
+		</control>
+		<control type="button" id="14">
+			<include content="Hidden_Button_Template" />
+			<onleft>10</onleft>
+			<onup condition="String.IsEqual(Container(10).ListItem(-1).Label,$LOCALIZE[21423])">SetFocus(10)</onup>
+			<ondown condition="String.IsEqual(Container(10).ListItem(1).Label,$LOCALIZE[21423])">SetFocus(10)</ondown>
+			<onup>Control.Move(10,-1)</onup>
+			<ondown>Control.Move(10,1)</ondown>
+			<onright>21</onright>
+		</control>
+	</include>
+
+</includes>

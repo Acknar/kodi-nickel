@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Boutons de propriétés du dialogue de gestion (script-skinshortcuts.xml). -->
+<properties>
+	<property name="background" type="background" />
+	<buttons>
+		<button id="310" property="background" />
+	</buttons>
+</properties>

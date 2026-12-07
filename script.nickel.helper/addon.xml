@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<addon id="script.nickel.helper" name="Nickel Helper" version="1.1.6+nickel.9" provider-name="Acknar, d'après realcopacetic">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1" />
+    <import addon="script.module.pil" version="5.1.0" />
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="plugin.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.service" library="service.py" />
+  <extension point="xbmc.python.script" library="script.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <platform>all</platform>
+    <license>GPL-3.0-or-later</license>
+    <assets>
+      <icon>resources/icon.png</icon>
+    </assets>
+    <summary lang="en_GB">Helper for the Nickel skin (fork of Copacetic Helper 1.1.6 by realcopacetic)</summary>
+    <summary lang="fr_FR">Assistant du skin Nickel (fork de Copacetic Helper 1.1.6 de realcopacetic)</summary>
+    <description lang="en_GB">Personal fork of script.copacetic.helper 1.1.6 by realcopacetic (GPL-3.0), renamed so that its service runs under skin.nickel.</description>
+    <description lang="fr_FR">Fork personnel de script.copacetic.helper 1.1.6 de realcopacetic (GPL-3.0), renommé pour que son service tourne avec skin.nickel.</description>
+  </extension>
+</addon>

@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<timers>
+  <!-- nickel_browse : généré par tools/gen_browse.py -->
+  <timer>
+    <name>nickel_quitte_films</name>
+    <start>Window.IsActive(home) + String.IsEqual(Container(3000).ListItem.Property(name),films)</start>
+    <stop>Window.IsActive(home) + !String.IsEmpty(Container(3000).ListItem.Property(name)) + !String.IsEqual(Container(3000).ListItem.Property(name),films)</stop>
+    <onstop>RunScript(script.nickel.helper,action=nickel_browse_reset)</onstop>
+  </timer>
+  <timer>
+    <name>nickel_quitte_series</name>
+    <start>Window.IsActive(home) + String.IsEqual(Container(3000).ListItem.Property(name),series)</start>
+    <stop>Window.IsActive(home) + !String.IsEmpty(Container(3000).ListItem.Property(name)) + !String.IsEqual(Container(3000).ListItem.Property(name),series)</stop>
+    <onstop>RunScript(script.nickel.helper,action=nickel_browse_reset)</onstop>
+  </timer>
+  <timer>
+    <name>nickel_quitte_streaming</name>
+    <start>Window.IsActive(home) + String.IsEqual(Container(3000).ListItem.Property(name),streaming)</start>
+    <stop>Window.IsActive(home) + !String.IsEmpty(Container(3000).ListItem.Property(name)) + !String.IsEqual(Container(3000).ListItem.Property(name),streaming)</stop>
+    <onstop>RunScript(script.nickel.helper,action=nickel_browse_reset)</onstop>
+  </timer>
+  <timer>
+    <name>nickel_episode_refresh</name>
+    <start>Window.IsActive(videos) + !System.HasActiveModalDialog + !Window.IsVisible(movieinformation) + !String.IsEmpty(Window(videos).Property(nickel_episode_refresh))</start>
+    <stop>String.IsEmpty(Window(videos).Property(nickel_episode_refresh))</stop>
+    <onstart>ClearProperty(nickel_episode_refresh,videos)</onstart>
+    <onstart>Container.Refresh</onstart>
+  </timer>
+  <timer>
+    <name>nickel_retour_fiche</name>
+    <start>Window.IsVisible(home) + Window.IsVisible(movieinformation)</start>
+    <stop>!Window.IsVisible(movieinformation)</stop>
+    <onstart>SetProperty(nickel_info_origin,$INFO[Window(home).Property(nickel_b_last)],home)</onstart>
+    <onstop condition="Window.IsActive(home) + !String.IsEmpty(Window(home).Property(nickel_info_origin))">RunScript(script.nickel.helper,action=nickel_info_return,row=$INFO[Window(home).Property(nickel_info_origin)])</onstop>
+  </timer>
+  <timer>
+    <name>nickel_entree_accueil</name>
+    <start>Window.IsActive(home) + Control.HasFocus(4010) + Integer.IsGreater(Container(3000).NumItems,0) + !System.HasActiveModalDialog + ![[String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + !String.IsEmpty(Window(home).Property(nickel_paging_row)) + String.IsEqual(Window(home).Property(nickel_paging_row),Window(home).Property(nickel_b_last))] + String.IsEmpty(Window(home).Property(nickel_b_restore))</start>
+    <stop>![Window.IsActive(home) + Control.HasFocus(4010) + Integer.IsGreater(Container(3000).NumItems,0) + !System.HasActiveModalDialog + ![[String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + !String.IsEmpty(Window(home).Property(nickel_paging_row)) + String.IsEqual(Window(home).Property(nickel_paging_row),Window(home).Property(nickel_b_last))] + String.IsEmpty(Window(home).Property(nickel_b_restore))]</stop>
+    <onstart>SetFocus(3000)</onstart>
+  </timer>
+  <timer>
+    <name>nickel_carousel_window</name>
+    <start>[String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + String.IsEmpty(Window(home).Property(nickel_paging_row)) + Window.IsActive(home) + !String.IsEmpty(ListItem.Property(nickel_window_target))</start>
+    <stop>![[String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + String.IsEmpty(Window(home).Property(nickel_paging_row)) + Window.IsActive(home) + !String.IsEmpty(ListItem.Property(nickel_window_target))]</stop>
+    <onstart>RunScript(script.nickel.helper,action=nickel_stream_page,row=$INFO[System.CurrentControlID])</onstart>
+  </timer>
+  <timer>
+    <name>nickel_fin_recherche</name>
+    <start>!String.IsEmpty(Window(home).Property(nickel_b_search)) + Window.IsActive(home) + [Control.HasFocus(3000) | Control.HasFocus(4599) | Control.HasFocus(4600) | Control.HasFocus(4601) | Control.HasFocus(4602)]</start>
+    <stop>String.IsEmpty(Window(home).Property(nickel_b_search))</stop>
+    <onstart>ClearProperty(nickel_b_search_q,home)</onstart>
+    <onstart>ClearProperty(nickel_b_search,home)</onstart>
+  </timer>
+  <timer>
+    <name>nickel_browse_restore</name>
+    <start reset="true">Window.IsActive(home) + String.IsEqual(Window(home).Property(nickel_b_restore),1)</start>
+    <stop>[String.IsEqual(Window(home).Property(nickel_b_last),4599) + Integer.IsGreater(Container(4599).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4600) + Integer.IsGreater(Container(4600).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4601) + Integer.IsGreater(Container(4601).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4602) + Integer.IsGreater(Container(4602).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4701) + [Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] | [String.IsEqual(Window(home).Property(nickel_b_last),4702) + Integer.IsGreater(Container(4702).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4711) + Integer.IsGreater(Container(4711).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4712) + Integer.IsGreater(Container(4712).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4713) + Integer.IsGreater(Container(4713).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4714) + Integer.IsGreater(Container(4714).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4715) + Integer.IsGreater(Container(4715).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4716) + Integer.IsGreater(Container(4716).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4717) + Integer.IsGreater(Container(4717).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4718) + Integer.IsGreater(Container(4718).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4719) + Integer.IsGreater(Container(4719).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4720) + Integer.IsGreater(Container(4720).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4721) + Integer.IsGreater(Container(4721).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4722) + Integer.IsGreater(Container(4722).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4723) + Integer.IsGreater(Container(4723).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4724) + Integer.IsGreater(Container(4724).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4725) + Integer.IsGreater(Container(4725).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4726) + Integer.IsGreater(Container(4726).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4727) + Integer.IsGreater(Container(4727).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4728) + Integer.IsGreater(Container(4728).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4729) + Integer.IsGreater(Container(4729).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4730) + Integer.IsGreater(Container(4730).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4731) + Integer.IsGreater(Container(4731).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4732) + Integer.IsGreater(Container(4732).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4733) + Integer.IsGreater(Container(4733).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4734) + Integer.IsGreater(Container(4734).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4735) + Integer.IsGreater(Container(4735).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4736) + Integer.IsGreater(Container(4736).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4737) + Integer.IsGreater(Container(4737).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4738) + Integer.IsGreater(Container(4738).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4790) + Integer.IsGreater(Container(4790).NumItems,0)] | [String.IsEqual(Window(home).Property(nickel_b_last),4791) + Integer.IsGreater(Container(4791).NumItems,0)] | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nickel_browse_restore),3)</stop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4599) + Integer.IsGreater(Container(4599).NumItems,0)">SetFocus(4599)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4600) + Integer.IsGreater(Container(4600).NumItems,0)">SetFocus(4600)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4601) + Integer.IsGreater(Container(4601).NumItems,0)">SetFocus(4601)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4602) + Integer.IsGreater(Container(4602).NumItems,0)">SetFocus(4602)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4701) + [Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]">SetFocus(4701)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4702) + Integer.IsGreater(Container(4702).NumItems,0)">SetFocus(4702)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4711) + Integer.IsGreater(Container(4711).NumItems,0)">SetFocus(4711)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4712) + Integer.IsGreater(Container(4712).NumItems,0)">SetFocus(4712)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4713) + Integer.IsGreater(Container(4713).NumItems,0)">SetFocus(4713)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4714) + Integer.IsGreater(Container(4714).NumItems,0)">SetFocus(4714)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4715) + Integer.IsGreater(Container(4715).NumItems,0)">SetFocus(4715)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4716) + Integer.IsGreater(Container(4716).NumItems,0)">SetFocus(4716)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4717) + Integer.IsGreater(Container(4717).NumItems,0)">SetFocus(4717)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4718) + Integer.IsGreater(Container(4718).NumItems,0)">SetFocus(4718)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4719) + Integer.IsGreater(Container(4719).NumItems,0)">SetFocus(4719)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4720) + Integer.IsGreater(Container(4720).NumItems,0)">SetFocus(4720)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4721) + Integer.IsGreater(Container(4721).NumItems,0)">SetFocus(4721)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4722) + Integer.IsGreater(Container(4722).NumItems,0)">SetFocus(4722)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4723) + Integer.IsGreater(Container(4723).NumItems,0)">SetFocus(4723)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4724) + Integer.IsGreater(Container(4724).NumItems,0)">SetFocus(4724)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4725) + Integer.IsGreater(Container(4725).NumItems,0)">SetFocus(4725)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4726) + Integer.IsGreater(Container(4726).NumItems,0)">SetFocus(4726)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4727) + Integer.IsGreater(Container(4727).NumItems,0)">SetFocus(4727)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4728) + Integer.IsGreater(Container(4728).NumItems,0)">SetFocus(4728)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4729) + Integer.IsGreater(Container(4729).NumItems,0)">SetFocus(4729)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4730) + Integer.IsGreater(Container(4730).NumItems,0)">SetFocus(4730)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4731) + Integer.IsGreater(Container(4731).NumItems,0)">SetFocus(4731)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4732) + Integer.IsGreater(Container(4732).NumItems,0)">SetFocus(4732)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4733) + Integer.IsGreater(Container(4733).NumItems,0)">SetFocus(4733)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4734) + Integer.IsGreater(Container(4734).NumItems,0)">SetFocus(4734)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4735) + Integer.IsGreater(Container(4735).NumItems,0)">SetFocus(4735)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4736) + Integer.IsGreater(Container(4736).NumItems,0)">SetFocus(4736)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4737) + Integer.IsGreater(Container(4737).NumItems,0)">SetFocus(4737)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4738) + Integer.IsGreater(Container(4738).NumItems,0)">SetFocus(4738)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4790) + Integer.IsGreater(Container(4790).NumItems,0)">SetFocus(4790)</onstop>
+    <onstop condition="String.IsEqual(Window(home).Property(nickel_b_last),4791) + Integer.IsGreater(Container(4791).NumItems,0)">SetFocus(4791)</onstop>
+    <onstop>ClearProperty(nickel_b_restore,home)</onstop>
+  </timer>
+  <timer>
+    <name>nickel_from_lib</name>
+    <start reset="true">String.IsEqual(Window(home).Property(nickel_from_lib),1)</start>
+    <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nickel_from_lib),1)</stop>
+    <onstop>ClearProperty(nickel_from_lib,home)</onstop>
+  </timer>
+  <!-- fin nickel_browse -->
+  <!-- nickel_rows_focus : généré par tools/gen_dialogs.py (library_rows) -->
+  <timer>
+    <name>nickel_rows_focus</name>
+    <start reset="true">Window.IsActive(videos) + Control.HasFocus(526) + Control.IsVisible(5399)</start>
+    <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nickel_rows_focus),0)</stop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + [Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)]">SetFocus(5301)</onstop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + ![Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)] + [Integer.IsGreater(Container(5303).NumItems,0) + !Control.IsVisible(5398)]">SetFocus(5303)</onstop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + ![Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5303).NumItems,0) + !Control.IsVisible(5398)] + [Integer.IsGreater(Container(5304).NumItems,0) + !Control.IsVisible(5398)]">SetFocus(5304)</onstop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + ![Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5303).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5304).NumItems,0) + !Control.IsVisible(5398)] + Integer.IsGreater(Container(5302).NumItems,0)">SetFocus(5302)</onstop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + ![Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5303).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5304).NumItems,0) + !Control.IsVisible(5398)] + !Integer.IsGreater(Container(5302).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">SetFocus(5311)</onstop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + ![Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5303).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5304).NumItems,0) + !Control.IsVisible(5398)] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">SetFocus(5312)</onstop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + ![Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5303).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5304).NumItems,0) + !Control.IsVisible(5398)] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">SetFocus(5313)</onstop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + ![Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5303).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5304).NumItems,0) + !Control.IsVisible(5398)] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">SetFocus(5314)</onstop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + ![Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5303).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5304).NumItems,0) + !Control.IsVisible(5398)] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">SetFocus(5315)</onstop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + ![Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5303).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5304).NumItems,0) + !Control.IsVisible(5398)] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">SetFocus(5316)</onstop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + ![Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5303).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5304).NumItems,0) + !Control.IsVisible(5398)] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">SetFocus(5317)</onstop>
+    <onstop condition="Control.HasFocus(526) + Control.IsVisible(5399) + ![Integer.IsGreater(Container(5301).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5303).NumItems,0) + !Control.IsVisible(5398)] + ![Integer.IsGreater(Container(5304).NumItems,0) + !Control.IsVisible(5398)] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">SetFocus(5318)</onstop>
+  </timer>
+  <!-- fin nickel_rows_focus -->
+  <!-- Nickel : la fenêtre Vidéos ne montre jamais les nœuds bruts de la bibliothèque de Kodi. Elle peut y tomber si
+       Retour interrompt le chargement d'une liste, ou remonte d'une liste ouverte par un changement de type ou de
+       genre : racine, Films / Séries de Kodi -> accueil ; liste des genres -> le type sans filtre. Il faut que l'état
+       dure 1 s (pendant un chargement, le chemin est vide un instant). -->
+  <timer>
+    <name>nickel_videos_root</name>
+    <start reset="true">Window.IsActive(videos) + !Container.IsUpdating + String.IsEmpty(Container.FolderPath)</start>
+    <stop>!Window.IsActive(videos) | Container.IsUpdating | !String.IsEmpty(Container.FolderPath) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nickel_videos_root),1)</stop>
+    <onstop condition="Window.IsActive(videos) + String.IsEmpty(Container.FolderPath)">ActivateWindow(home)</onstop>
+  </timer>
+  <!-- nœuds parents bruts (Retour depuis la racine d'un type) : jamais vus pendant un chargement, renvoi immédiat -->
+  <timer>
+    <name>nickel_videos_nodes</name>
+    <start reset="true">Window.IsActive(videos) + !Container.IsUpdating + [String.IsEqual(Container.FolderPath,videodb://) | String.IsEqual(Container.FolderPath,videodb://movies/) | String.IsEqual(Container.FolderPath,videodb://tvshows/) | String.IsEqual(Container.FolderPath,library://video/) | String.IsEqual(Container.FolderPath,plugin://script.nickel.helper/)]</start>
+    <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nickel_videos_nodes),0)</stop>
+    <!-- Retour depuis une rangée à la racine d'un type (racine retenue par Nickel_Back_View) : retour à la racine,
+         focus sur l'en-tête des options ; sinon (Retour depuis l'en-tête, nœud atteint autrement) : l'accueil -->
+    <onstop condition="Window.IsActive(videos) + [String.IsEqual(Container.FolderPath,videodb://) | String.IsEqual(Container.FolderPath,videodb://movies/) | String.IsEqual(Container.FolderPath,videodb://tvshows/) | String.IsEqual(Container.FolderPath,library://video/) | String.IsEqual(Container.FolderPath,plugin://script.nickel.helper/)] + !String.IsEmpty(Window(home).Property(nickel_last_root))">Container.Update($INFO[Window(home).Property(nickel_last_root)],replace)</onstop>
+    <onstop condition="Window.IsActive(videos) + [String.IsEqual(Container.FolderPath,videodb://) | String.IsEqual(Container.FolderPath,videodb://movies/) | String.IsEqual(Container.FolderPath,videodb://tvshows/) | String.IsEqual(Container.FolderPath,library://video/) | String.IsEqual(Container.FolderPath,plugin://script.nickel.helper/)] + !String.IsEmpty(Window(home).Property(nickel_last_root))">SetProperty(nickel_focus_options,1,home)</onstop>
+    <onstop condition="Window.IsActive(videos) + [String.IsEqual(Container.FolderPath,videodb://) | String.IsEqual(Container.FolderPath,videodb://movies/) | String.IsEqual(Container.FolderPath,videodb://tvshows/) | String.IsEqual(Container.FolderPath,library://video/) | String.IsEqual(Container.FolderPath,plugin://script.nickel.helper/)] + String.IsEmpty(Window(home).Property(nickel_last_root))">ActivateWindow(home)</onstop>
+  </timer>
+  <!-- après ce retour à la racine (liste rechargée) : focus sur l'en-tête des options (Kodi remet le focus sur la
+       vue à la fin du chargement, d'où ce second temps) -->
+  <timer>
+    <name>nickel_focus_options</name>
+    <start reset="true">Window.IsActive(videos) + !String.IsEmpty(Window(home).Property(nickel_focus_options)) + !Container.IsUpdating + ![String.IsEqual(Container.FolderPath,videodb://) | String.IsEqual(Container.FolderPath,videodb://movies/) | String.IsEqual(Container.FolderPath,videodb://tvshows/) | String.IsEqual(Container.FolderPath,library://video/) | String.IsEqual(Container.FolderPath,plugin://script.nickel.helper/)] + Control.IsVisible(4499)</start>
+    <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nickel_focus_options),0)</stop>
+    <onstop>SetFocus(4499)</onstop>
+    <onstop>ClearProperty(nickel_focus_options,home)</onstop>
+  </timer>
+  <!-- nickel_entry (maquette v3 22) : la bibliothèque ouverte depuis l'accès rapide est prête (une rangée au focus,
+       ou les Tendances de Streaming chargées) : le voile d'entrée (MyVideoNav.xml) s'efface ; au plus 3 s -->
+  <timer>
+    <name>nickel_videos_genres</name>
+    <start reset="true">Window.IsActive(videos) + !Container.IsUpdating + [String.IsEqual(Container.FolderPath,videodb://movies/genres/) | String.IsEqual(Container.FolderPath,videodb://tvshows/genres/)]</start>
+    <stop>!Window.IsActive(videos) | Container.IsUpdating | [!String.IsEqual(Container.FolderPath,videodb://movies/genres/) + !String.IsEqual(Container.FolderPath,videodb://tvshows/genres/)] | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nickel_videos_genres),1)</stop>
+    <onstop condition="String.IsEqual(Container.FolderPath,videodb://movies/genres/)">Container.Update(videodb://movies/titles/,replace)</onstop>
+    <onstop condition="String.IsEqual(Container.FolderPath,videodb://tvshows/genres/)">Container.Update(videodb://tvshows/titles/,replace)</onstop>
+  </timer>
+  <!-- Nickel : filet de sécurité du menu déroulé de l'en-tête. La propriété nickel_dropdown est posée au clic (entrée
+       masquée, flèches gardées) ; si aucun menu ne s'est ouvert 4 s plus tard (script en échec), elle est effacée. -->
+  <timer>
+    <name>nickel_dropdown_guard</name>
+    <start reset="true">!String.IsEmpty(Window(home).Property(nickel_dropdown)) + !Window.IsVisible(Nickel_Dropdown.xml)</start>
+    <stop>String.IsEmpty(Window(home).Property(nickel_dropdown)) | Window.IsVisible(Nickel_Dropdown.xml) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nickel_dropdown_guard),4)</stop>
+    <onstop condition="!Window.IsVisible(Nickel_Dropdown.xml)">ClearProperty(nickel_dropdown,home)</onstop>
+  </timer>
+  <timer>
+    <name>infoline_changer</name>
+    <start reset="true">Window.IsVisible(videos)</start>
+    <reset>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(infoline_changer),14)</reset>
+    <stop>!Window.IsVisible(videos)</stop>
+  </timer>
+  <timer>
+    <name>home_visible</name>
+    <start reset="true">Window.IsVisible(home)</start>
+    <stop>!Window.IsVisible(home)</stop>
+  </timer>
+  <timer>
+    <name>videos_visible</name>
+    <start reset="true">Window.IsVisible(videos)</start>
+    <stop>!Window.IsVisible(videos)</stop>
+  </timer>
+  <timer>
+    <name>osd_idle</name>
+    <start reset="true">Window.IsActive(videoosd) | Window.IsActive(musicosd)</start>
+    <reset>!System.IdleTime(1) | Player.Paused</reset>
+    <stop>![Window.IsActive(videoosd) | Window.IsActive(musicosd)] | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(osd_idle),6)</stop>
+    <onstop condition="Window.IsActive(videoosd)">Dialog.Close(videoosd)</onstop>
+    <onstop condition="Window.IsActive(musicosd)">Dialog.Close(musicosd)</onstop>
+  </timer>
+  <!-- Le panneau de commandes s'ouvre à la pause (une fois par pause : Retour le referme). Les sauts (Gauche / Droite)
+       n'affichent que la barre seule (DialogSeekBar.xml, Nickel_SeekBar) : chaque appui saute. OK et Bas ouvrent aussi
+       le panneau (clavier : keymap nickel-lecteur.xml écrite par le helper). Le bandeau « épisode suivant » garde le
+       focus : pas d'ouverture par-dessus. -->
+  <timer>
+    <name>nickel_video_transport</name>
+    <start reset="true">Window.IsVisible(fullscreenvideo) + Player.Paused</start>
+    <stop>!Window.IsVisible(fullscreenvideo) | !Player.Paused</stop>
+    <onstart condition="!Window.IsVisible(videoosd) + !System.HasActiveModalDialog">ActivateWindow(videoosd)</onstart>
+  </timer>
+  <timer>
+    <name>video_playback</name>
+    <description>timer that starts whenever video has fullscreen playback</description>
+    <start reset="true">VideoPlayer.IsFullscreen</start>
+    <stop>!VideoPlayer.IsFullscreen</stop>
+    <onstart condition="!System.HasActiveModalDialog + !Window.IsVisible(videoosd)">ActivateWindow(videoosd)</onstart>
+  </timer>
+  <timer>
+    <name>video_playback_label_interruptor</name>
+    <description>timer started when videoosd or fullscreeninfo are loaded for the first time</description>
+    <stop>!Player.HasVideo</stop>
+  </timer>
+  <timer>
+    <name>music_playback</name>
+    <description>timer that starts whenever music is playing</description>
+    <start reset="true">Player.HasAudio + Player.Playing</start>
+    <stop>!Player.Playing</stop>
+  </timer>
+  <timer>
+    <name>music_visualisation</name>
+    <description>timer that starts whenever music visualisation is showing</description>
+  </timer>
+  <timer>
+    <name>nickel_tv_preview</name>
+    <description>Nickel : aperçu en direct de la chaîne au focus après une seconde sans bouger</description>
+    <start reset="true">Window.IsActive(tvchannels) + Control.HasFocus(524) + !String.IsEqual(Container(524).ListItem.ChannelName,VideoPlayer.ChannelName) + !String.IsEqual(Container(524).ListItem.ChannelName,Window(home).Property(nickel_tv_tried))</start>
+    <reset>!System.IdleTime(1)</reset>
+    <stop>Window.IsActive(tvchannels) + Control.HasFocus(524) + !Window.IsVisible(okdialog) + !String.IsEqual(Container(524).ListItem.ChannelName,VideoPlayer.ChannelName) + !String.IsEqual(Container(524).ListItem.ChannelName,Window(home).Property(nickel_tv_tried)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nickel_tv_preview),1) + System.IdleTime(1)</stop>
+    <!-- une chaîne n'est essayée qu'une fois tant que le focus y reste (chaîne hors offre : pas d'erreurs en boucle) -->
+    <onstop>SetProperty(nickel_tv_tried,$INFO[Container(524).ListItem.ChannelName],home)</onstop>
+    <onstop>PlayMedia($INFO[Container(524).ListItem.FileNameAndPath],1)</onstop>
+  </timer>
+  <timer>
+    <name>nickel_episode_cursor</name>
+    <start>Window.IsActive(videos) + Control.HasFocus(523) + String.IsEqual(Container(523).ListItem.DBType,episode) + !String.IsEqual(Container(523).ListItem.FileNameAndPath,Window(home).Property(nickel_cursor_path))</start>
+    <stop>String.IsEqual(Container(523).ListItem.FileNameAndPath,Window(home).Property(nickel_cursor_path)) | !Control.HasFocus(523)</stop>
+    <onstart>SetProperty(nickel_cursor_path,"$INFO[Container(523).ListItem.FileNameAndPath]",home)</onstart>
+    <onstart>SetProperty(nickel_cursor_series,$VAR[Nickel_Episode_Series_Key],videos)</onstart>
+    <onstart>SetProperty(nickel_cursor_number,$INFO[Container(523).ListItem.Season]:$INFO[Container(523).ListItem.Episode],videos)</onstart>
+    <onstart>SetProperty(nickel_pick_$VAR[Nickel_Episode_Series_Key],$INFO[Container(523).ListItem.Season]:$INFO[Container(523).ListItem.Episode],home)</onstart>
+  </timer>
+  <timer>
+    <name>nickel_episode_probe</name>
+    <start reset="true">Window.IsActive(videos) + Control.HasFocus(523) + !Container(523).Scrolling + String.StartsWith(Container(523).ListItem.FileNameAndPath,plugin://script.nickel.helper/?nickel=stream_play) + !String.IsEqual(Container(523).ListItem.FileNameAndPath,Window(videos).Property(nickel_episode_query))</start>
+    <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nickel_episode_probe),1)</stop>
+    <onstop condition="Window.IsActive(videos) + Control.HasFocus(523)">SetProperty(nickel_episode_query,$INFO[Container(523).ListItem.FileNameAndPath],videos)</onstop>
+    <onstop condition="Window.IsActive(videos) + Control.HasFocus(523)">RunScript(script.nickel.helper,action=nickel_episode_availability)</onstop>
+  </timer>
+</timers>

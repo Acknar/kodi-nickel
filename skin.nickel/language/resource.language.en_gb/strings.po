@@ -1,0 +1,837 @@
+# Kodi Media Center language file
+# Addon Name: Nickel
+# Addon id: skin.nickel
+# Addon Provider: Acknar, d'après Copacetic de realcopacetic
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#31001"
+msgid "Billboard"
+msgstr ""
+
+#Common
+
+msgctxt "#31002"
+msgid "Showcase"
+msgstr ""
+
+#Common
+
+msgctxt "#31003"
+msgid "Strip"
+msgstr ""
+
+#Common
+
+msgctxt "#31004"
+msgid "Grid"
+msgstr ""
+
+#Common
+
+msgctxt "#31005"
+msgid "Layout"
+msgstr ""
+
+#Common
+
+msgctxt "#31006"
+msgid "Posters"
+msgstr ""
+
+#Common
+
+msgctxt "#31007"
+msgid "Fanart"
+msgstr ""
+
+#Common
+
+msgctxt "#31008"
+msgid "Square"
+msgstr ""
+
+#: NEW
+#Common
+
+msgctxt "#31031"
+msgid "Spotlight"
+msgstr ""
+
+#: NEW
+#Common
+
+msgctxt "#31009"
+msgid "Like song"
+msgstr ""
+
+#/16x9/Templates_Dialogs.xml, /16x9/Notifications.xml
+
+msgctxt "#31010"
+msgid "Unlike song"
+msgstr ""
+
+#/16x9/Templates_Dialogs.xml, /16x9/Content_Infoscreens.xml
+
+msgctxt "#31011"
+msgid "Create radio station"
+msgstr ""
+
+
+
+
+#: V
+
+#/16x9/Content_Viewtype_Options.xml
+
+msgctxt "#31013"
+msgid "Order"
+msgstr ""
+
+#/16x9/Content_Viewtype_Options.xml
+
+msgctxt "#31100"
+msgid "Ends"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31102"
+msgid "Credit"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31105"
+msgid "8K"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31106"
+msgid "4K"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31107"
+msgid "Dolby Vision"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31108"
+msgid "HDR"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31109"
+msgid "Ultra HD"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31110"
+msgid "Full HD"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31111"
+msgid "HD"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31112"
+msgid "SD"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31113"
+msgid "HLG"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31114"
+msgid "mins"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31115"
+msgid "pics"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31116"
+msgid "pic"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31200"
+msgid "Continue watching"
+msgstr ""
+
+#/16x9/Components_Settings.xml
+#/16x9/Templates_Widgets.xml
+#/16x9/Variables_Labels_Widgets.xml
+#/16x9/MyPVRChannels.xml
+
+msgctxt "#31201"
+msgid "Next up"
+msgstr ""
+
+#/16x9/Components_Settings.xml
+#/16x9/Templates_Widgets.xml
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31202"
+msgid "Latest movies"
+msgstr ""
+
+#/16x9/Components_Settings.xml
+#/16x9/Templates_Widgets.xml
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31203"
+msgid "Latest TV shows"
+msgstr ""
+
+#/16x9/Components_Settings.xml
+#/16x9/Templates_Widgets.xml
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31204"
+msgid "Random movies"
+msgstr ""
+
+#/16x9/Components_Settings.xml
+#/16x9/Templates_Widgets.xml
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31205"
+msgid "Random TV shows"
+msgstr ""
+
+#/16x9/Components_Settings.xml
+#/16x9/Templates_Widgets.xml
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31206"
+msgid "Latest albums"
+msgstr ""
+
+#/16x9/Components_Settings.xml
+#/16x9/Templates_Widgets.xml
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31207"
+msgid "Recently played albums"
+msgstr ""
+
+#/16x9/Components_Settings.xml
+#/16x9/Templates_Widgets.xml
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31208"
+msgid "Random albums"
+msgstr ""
+
+#/16x9/Components_Settings.xml
+#/16x9/Templates_Widgets.xml
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31209"
+msgid "Liked songs"
+msgstr ""
+
+#/16x9/Components_Settings.xml, 16x9/Content_Settings.xml
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31210"
+msgid "Custom"
+msgstr ""
+
+
+
+
+
+
+#: T
+
+#/16x9/Templates_Widgets.xml
+
+msgctxt "#31211"
+msgid "More"
+msgstr ""
+
+#/16x9/Templates_Widgets.xml
+
+msgctxt "#31212"
+msgid "Most played"
+msgstr ""
+
+#/16x9/Templates_Widgets.xml
+
+msgctxt "#31214"
+msgid "Similar artists"
+msgstr ""
+
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31215"
+msgid "Similar songs"
+msgstr ""
+
+
+
+
+
+#: V
+
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31219"
+msgid "More from"
+msgstr ""
+
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31220"
+msgid "More soundtracks"
+msgstr ""
+
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31221"
+msgid "Similar albums"
+msgstr ""
+
+#/16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31301"
+msgid "Stop"
+msgstr ""
+
+#/16x9/Content_OSD.xml
+
+msgctxt "#31302"
+msgid "Rewind"
+msgstr ""
+
+#/16x9/Content_OSD.xml
+
+msgctxt "#31303"
+msgid "Forward"
+msgstr ""
+
+#/16x9/Content_OSD.xml
+
+msgctxt "#31304"
+msgid "Rating"
+msgstr ""
+
+#/16x9/Content_OSD.xml
+
+msgctxt "#31305"
+msgid "Playlist"
+msgstr ""
+
+
+
+
+#: N
+
+#/16x9/Notifications.xml
+
+msgctxt "#31306"
+msgid "Fullscreen"
+msgstr ""
+
+
+
+
+#: T
+
+#/16x9/Templates_MyPVR.xml
+
+msgctxt "#31308"
+msgid "Timeshift"
+msgstr ""
+
+#: NEW
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31309"
+msgid "Jump to"
+msgstr ""
+
+
+
+#########################################################################################################
+
+#: SETTINGS           314XX, 317XX
+#: SETTINGS HINTS     315XX, 318XX
+
+#########################################################################################################
+
+#: C
+
+#/16x9/Content_Settings.xml
+
+msgctxt "#31502"
+msgid "Build out your home screen with up to nine fully customisable widgets."
+msgstr ""
+
+#/16x9/Content_Settings.xml
+
+msgctxt "#31410"
+msgid "Choose accent colour"
+msgstr ""
+
+#/16x9/Content_Settings.xml
+
+msgctxt "#31412"
+msgid "Recommended Kodi settings for Nickel"
+msgstr ""
+
+#/16x9/Content_Settings.xml
+
+msgctxt "#31413"
+msgid "Nickel recommends changing the following Kodi settings for optimal user experience. Disable settings if you wish to keep their current value. Faded settings are disabled and show the current value."
+msgstr ""
+
+#/16x9/Content_Settings.xml
+
+msgctxt "#31414"
+msgid "These will not be changed."
+msgstr ""
+
+#/16x9/Content_Settings.xml
+
+msgctxt "#31417"
+msgid "Home menu"
+msgstr ""
+
+#/16x9/Content_Settings.xml
+
+msgctxt "#31426"
+msgid "Limit background slideshow artwork to..."
+msgstr ""
+
+#/16x9/Content_Settings.xml
+
+msgctxt "#31445"
+msgid "Widget"
+msgstr ""
+
+#: NEW
+#/16x9/Content_Settings.xml
+
+msgctxt "#31489"
+msgid "Configure widgets"
+msgstr ""
+
+#: NEW
+#/16x9/Content_Settings.xml
+
+msgctxt "#31701"
+msgid "Movement"
+msgstr ""
+
+#: NEW
+#/16x9/Content_Settings.xml
+
+msgctxt "#31496"
+msgid "Spotlight content with auto scroll"
+msgstr ""
+
+#: NEW
+#/16x9/Content_Settings.xml
+
+msgctxt "#31596"
+msgid "Widget will move forward one place every 10 seconds while system is idle. When combined with trailer autoplay option below to allow for each item's trailer to be played automatically as soon as the previous trailer is finished while system is idle."
+msgstr ""
+
+#/16x9/Content_Settings.xml
+
+msgctxt "#31467"
+msgid "Automatically play trailers for movies or tv shows in this widget"
+msgstr ""
+
+#/16x9/Content_Settings.xml
+
+msgctxt "#31567"
+msgid "Trailers will be played back automatically from any widgets showing movies or tv shows. Enable 'Spotlight content with auto scroll' option above to create a dynamic playlist of trailers for all items in the widget. Set delay in seconds before trailer playback starts under Extras > Trailer autoplay"
+msgstr ""
+
+#: NEW
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31476"
+msgid "Enable clearlogos"
+msgstr ""
+
+#: NEW
+#/16x9/Content_Settings.xml
+
+msgctxt "#31498"
+msgid "Prefer keyart for poster views"
+msgstr ""
+
+#: NEW
+#/16x9/Content_Settings.xml
+
+msgctxt "#31598"
+msgid "Remember 'keyart' is a custom art type. To ensure it is fetched locally or remotely by scrapers, make sure 'keyart' is included in your art type whitelists for movies and / or tv shows. You can do this by choosing 'Recommended Kodi Settings' under Nickel > General, or by navigating to Settings > Media > Videos > Artwork."
+msgstr ""
+
+#: NEW
+#/16x9/Content_Settings.xml
+
+msgctxt "#31499"
+msgid "Prefer landscape art for fanart views"
+msgstr ""
+
+#: NEW
+#/16x9/Content_Settings.xml
+
+msgctxt "#31599"
+msgid "Remember 'landscape' is a custom art type. To ensure it is fetched locally or remotely by scrapers, make sure 'landscape' is included in your art type whitelists for movies and / or tv shows. You can do this by choosing 'Recommended Kodi Settings' under Nickel > General, or by navigating to Settings > Media > Videos > Artwork."
+msgstr ""
+
+#: NEW
+#/16x9/Content_Settings.xml
+
+msgctxt "#31477"
+msgid "Prefer thumbnails for episodes instead of tv show fanart"
+msgstr ""
+
+
+
+
+# Views
+
+#: NEW
+#/16x9/Content_Settings.xml
+
+msgctxt "#31472"
+msgid "Nickel"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31473"
+msgid "Pause"
+msgstr ""
+
+#/16x9/Variables_Labels_Media.xml
+
+msgctxt "#31474"
+msgid "Auto-update"
+msgstr ""
+
+
+
+
+#########################################################################################################
+
+#: WINDOWS/DIALOGS    316XX
+
+#########################################################################################################
+
+#: C
+
+#/16x9/Content.xml
+
+msgctxt "#31600"
+msgid "Match"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31601"
+msgid "Limit"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31602"
+msgid "Sort"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31603"
+msgid "Direction"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31604"
+msgid "System"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31605"
+msgid "Video codec"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31606"
+msgid "Video resolution"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31607"
+msgid "Video aspect ratio"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31608"
+msgid "Audio codec"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31609"
+msgid "Audio channels"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31610"
+msgid "Audio bitrate"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31611"
+msgid "Memory"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31612"
+msgid "CPU"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31613"
+msgid "Video decoder"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31614"
+msgid "Pixel format"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31615"
+msgid "Screen resolution"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31616"
+msgid "System rendering speed"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31617"
+msgid "System memory usage"
+msgstr ""
+
+#/16x9/Content.xml
+
+msgctxt "#31618"
+msgid "System CPU usage"
+msgstr ""
+
+
+
+
+#: D
+
+#/16x9/DialogPlayerProcessInfo.xml
+
+msgctxt "#31619"
+msgid "PVR"
+msgstr ""
+
+#/16x9/DialogPlayerProcessInfo.xml
+
+msgctxt "#31620"
+msgid "Media"
+msgstr ""
+
+#/16x9/DialogPlayerProcessInfo.xml
+
+msgctxt "#31621"
+msgid "Player"
+msgstr ""
+
+#: NEW
+#/16x9/DialogPlayerProcessInfo.xml
+
+msgctxt "#31637"
+msgid "channels in"
+msgstr ""
+
+
+
+#: M
+#: NEW
+#/16x9/MyPVRChannels.xml
+
+msgctxt "#31622"
+msgid "items"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31623"
+msgid "item"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31625"
+msgid "No items"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31626"
+msgid "songs"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31627"
+msgid "song"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31628"
+msgid "No songs added"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31630"
+msgid "On first entry"
+msgstr ""
+
+
+
+
+#/16x9/VideoOSDBookmarks.xml
+
+msgctxt "#31900"
+msgid "Who's watching?"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31901"
+msgid "Good evening"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31902"
+msgid "Good afternoon"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31903"
+msgid "Good morning"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31904"
+msgid "Happy New Year"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31905"
+msgid "Happy National Popcorn Day"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31906"
+msgid "Happy Global Movie Day"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31907"
+msgid "Happy Baftas Day"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31908"
+msgid "Happy International Women's Day"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31909"
+msgid "Happy Razzies Day"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31910"
+msgid "Happy Oscars Day"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31911"
+msgid "Happy Xmas"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31912"
+msgid "Ramadan Mubarak"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31913"
+msgid "Eid Mubarak"
+msgstr ""
+
+#/16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31914"
+msgid "Happy Earth Day"
+msgstr ""

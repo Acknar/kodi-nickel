@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : guide des programmes (grille EPG), au style de l'onglet TV : même en-tête, cases sobres sans bordure, case teintée selon la famille du programme,
+	case au focus plus claire avec le titre en blanc, repère « maintenant » en métal, programme au focus en bas.
+-->
+<includes>
+
+	<include name="Nickel_Guide_View">
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+		</control>
+		<!-- fond : la chaîne en cours, plein écran et très assombrie -->
+		<control type="videowindow">
+			<width>1920</width>
+			<height>1080</height>
+			<visible>Player.HasVideo</visible>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="E80C0C0B">nickel/white.png</texture>
+			<visible>Player.HasVideo</visible>
+		</control>
+		<include content="Nickel_TV_Header">
+			<param name="visible" value="true" />
+			<param name="target" value="10" />
+			<param name="chaines_color" value="nickel_dim" />
+			<param name="guide_color" value="$VAR[Light_Color]" />
+		</include>
+		<control type="epggrid" id="10">
+			<left>80</left>
+			<top>140</top>
+			<width>1760</width>
+			<height>600</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Guide</include>
+			<timeblocks>30</timeblocks>
+			<rulerunit>6</rulerunit>
+			<onup>4530</onup>
+			<progresstexture border="0,0,6,0" colordiffuse="$VAR[Accent_Color]">nickel/guide_now.png</progresstexture>
+			<rulerlayout width="240" height="60">
+				<control type="label">
+					<width>240</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<font>Nickel_Filter</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</rulerlayout>
+			<rulerdatelayout width="320" height="60">
+				<control type="label">
+					<width>316</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<font>Nickel_Row</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</rulerdatelayout>
+			<channellayout width="320" height="96">
+				<include content="Nickel_Guide_Channel">
+					<param name="color" value="nickel_dim" />
+				</include>
+			</channellayout>
+			<focusedchannellayout width="320" height="96">
+				<include content="Nickel_Guide_Channel">
+					<param name="color" value="$VAR[Light_Color]" />
+				</include>
+			</focusedchannellayout>
+			<itemlayout width="96" height="96">
+				<control type="image" id="2">
+					<left>0</left>
+					<top>6</top>
+					<width>92</width>
+					<height>84</height>
+					<texture colordiffuse="$VAR[Nickel_Genre_Cell]">nickel/white.png</texture>
+				</control>
+				<!-- image du programme agrandie à la largeur de la barre, très assombrie (fond) -->
+				<control type="image" id="2">
+					<left>0</left>
+					<top>6</top>
+					<width>92</width>
+					<height>84</height>
+					<aspectratio>scale</aspectratio>
+					<texture background="true" colordiffuse="34FFFFFF">$INFO[ListItem.Icon]</texture>
+					<visible>$EXP[Nickel_Programme_Has_Thumb]</visible>
+				</control>
+				<!-- vignette du programme, une fois, au début de la barre (programmes d'au moins 25 min) -->
+				<control type="image">
+					<left>0</left>
+					<top>6</top>
+					<width>120</width>
+					<height>84</height>
+					<aspectratio>scale</aspectratio>
+					<texture background="true" colordiffuse="B4FFFFFF">$INFO[ListItem.Icon]</texture>
+					<visible>$EXP[Nickel_Guide_Cell_Thumb]</visible>
+				</control>
+				<control type="label" id="1">
+					<left>18</left>
+					<top>6</top>
+					<width>66</width>
+					<height>84</height>
+					<aligny>center</aligny>
+					<font>Nickel_Row</font>
+					<textcolor>DDEBEDEE</textcolor>
+					<shadowcolor>C0000000</shadowcolor>
+					<label>$VAR[Nickel_Guide_Cell_Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout width="96" height="96">
+				<control type="image" id="2">
+					<left>0</left>
+					<top>6</top>
+					<width>92</width>
+					<height>84</height>
+					<texture colordiffuse="$VAR[Nickel_Genre_Cell_Focus]">nickel/white.png</texture>
+				</control>
+				<!-- image du programme agrandie à la largeur de la barre, très assombrie (fond) -->
+				<control type="image" id="2">
+					<left>0</left>
+					<top>6</top>
+					<width>92</width>
+					<height>84</height>
+					<aspectratio>scale</aspectratio>
+					<texture background="true" colordiffuse="5CFFFFFF">$INFO[ListItem.Icon]</texture>
+					<visible>$EXP[Nickel_Programme_Has_Thumb]</visible>
+				</control>
+				<!-- vignette du programme, une fois, au début de la barre (programmes d'au moins 25 min) -->
+				<control type="image">
+					<left>0</left>
+					<top>6</top>
+					<width>120</width>
+					<height>84</height>
+					<aspectratio>scale</aspectratio>
+					<texture background="true" colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture>
+					<visible>$EXP[Nickel_Guide_Cell_Thumb]</visible>
+				</control>
+				<control type="label" id="1">
+					<left>18</left>
+					<top>6</top>
+					<width>66</width>
+					<height>84</height>
+					<aligny>center</aligny>
+					<font>Nickel_Heading</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<shadowcolor>E0000000</shadowcolor>
+					<label>$VAR[Nickel_Guide_Cell_Label]</label>
+				</control>
+			</focusedlayout>
+		</control>
+		<!-- programme au focus -->
+		<control type="group">
+			<visible>!String.IsEmpty(ListItem.Title) | !String.IsEmpty(ListItem.Label)</visible>
+			<control type="label">
+				<left>400</left>
+				<top>806</top>
+				<width>1440</width>
+				<height>64</height>
+				<font>Nickel_OSD_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+			<control type="image">
+				<left>400</left>
+				<top>876</top>
+				<width>6</width>
+				<height>28</height>
+				<texture colordiffuse="$VAR[Nickel_Genre_Color]">nickel/white.png</texture>
+			</control>
+			<control type="label">
+				<left>420</left>
+				<top>870</top>
+				<width>1420</width>
+				<height>40</height>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>[UPPERCASE]$INFO[ListItem.ChannelName,, / ]$INFO[ListItem.StartTime]$INFO[ListItem.EndTime, – ]$INFO[ListItem.Genre, / ][/UPPERCASE]</label>
+			</control>
+			<!-- vignette du programme à gauche, alignée sur la colonne des chaînes -->
+			<control type="image">
+				<left>80</left>
+				<top>812</top>
+				<width>296</width>
+				<height>167</height>
+				<aspectratio aligny="top">keep</aspectratio>
+				<fadetime>200</fadetime>
+				<texture background="true">$INFO[ListItem.Icon]</texture>
+				<visible>$EXP[Nickel_Programme_Has_Thumb]</visible>
+			</control>
+			<control type="textbox">
+				<left>400</left>
+				<top>920</top>
+				<width>1440</width>
+				<height>110</height>
+				<font>Nickel_Body</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>$INFO[ListItem.Plot]</label>
+				<autoscroll delay="17400" time="5800" repeat="10000">true</autoscroll>
+			</control>
+		</control>
+	</include>
+
+	<!-- case du guide : vignette au début de la barre si le programme dure au moins 25 min (assez de place) ;
+	     le titre est alors décalé (espaces insécables : seul le libellé id 1 suit la largeur de la case) -->
+	<expression name="Nickel_Guide_Cell_Thumb">$EXP[Nickel_Programme_Has_Thumb] + Integer.IsGreaterOrEqual(ListItem.Duration(mins),25)</expression>
+	<variable name="Nickel_Guide_Cell_Label">
+		<value condition="$EXP[Nickel_Guide_Cell_Thumb]">                    $INFO[ListItem.Label]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<expression name="Nickel_Programme_Has_Thumb">!String.IsEmpty(ListItem.Icon) + !String.IsEqual(ListItem.Icon,ListItem.ChannelLogo) + !String.Contains(ListItem.Icon,DefaultTV)</expression>
+
+	<include name="Nickel_Guide_Channel">
+		<param name="color" />
+		<definition>
+			<control type="label">
+				<width>62</width>
+				<height>96</height>
+				<aligny>center</aligny>
+				<font>Nickel_Row</font>
+				<textcolor>nickel_faint</textcolor>
+				<label>$INFO[ListItem.ChannelNumberLabel]</label>
+			</control>
+			<control type="image">
+				<left>68</left>
+				<top>24</top>
+				<width>84</width>
+				<height>48</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">$VAR[Nickel_TV_Channel_Badge]</texture>
+			</control>
+			<control type="image">
+				<left>68</left>
+				<top>24</top>
+				<width>84</width>
+				<height>48</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">$VAR[Nickel_TV_Logo_White]</texture>
+			</control>
+			<control type="label">
+				<left>66</left>
+				<top>18</top>
+				<width>88</width>
+				<height>60</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>Nickel_Badge</font>
+				<textcolor>nickel_text3</textcolor>
+				<focusedcolor>nickel_text3</focusedcolor>
+				<selectedcolor>nickel_text3</selectedcolor>
+				<disabledcolor>nickel_text3</disabledcolor>
+				<label>$INFO[ListItem.ChannelName]</label>
+				<visible>!String.Contains(ListItem.Icon,@http)</visible>
+			</control>
+			<control type="label">
+				<left>168</left>
+				<width>142</width>
+				<height>96</height>
+				<aligny>center</aligny>
+				<font>Nickel_Row</font>
+				<textcolor>$PARAM[color]</textcolor>
+				<focusedcolor>$PARAM[color]</focusedcolor>
+				<label>$INFO[ListItem.ChannelName]</label>
+			</control>
+		</definition>
+	</include>
+
+</includes>

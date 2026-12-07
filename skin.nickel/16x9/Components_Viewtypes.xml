@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+	<include name="Default_Scrolltime">
+		<scrolltime tween="sine" easing="inout">360</scrolltime>
+	</include>
+
+	<include name="User_Scroll_Delay_Template">
+		<param name="onprevious_id" default="5001" />
+		<param name="onprevious_trigger" default="Container.OnPrevious | Container(50).OnPrevious | Container(3201).OnPrevious | Container(3202).OnPrevious | Container(3203).OnPrevious | Container(3204).OnPrevious | Container(3205).OnPrevious | Container(3206).OnPrevious | Container(3207).OnPrevious | Container(3208).OnPrevious | Container(3209).OnPrevious | Container(11).OnPrevious | Container(52).OnPrevious" />
+		<param name="onnext_id" default="5002" />
+		<param name="onnext_trigger" default="Container.OnNext | Container(50).OnNext | Container(3201).OnNext | Container(3202).OnNext | Container(3203).OnNext | Container(3204).OnNext | Container(3205).OnNext | Container(3206).OnNext | Container(3207).OnNext | Container(3208).OnNext | Container(3209).OnNext | Container(11).OnNext | Container(52).OnNext" />
+		<param name="oncontainerswitch_id" default="5006" />
+		<param name="oncontainerswitch_trigger" />
+		<param name="content_delay" default="Default_Transition_1x" />
+		<param name="container_delay" default="Default_Transition_2x" />
+		<definition>
+			<control type="group" id="$PARAM[onprevious_id]">
+				<visible>$PARAM[onprevious_trigger]</visible>
+				<animation effect="slide" end="0,0" time="$PARAM[content_delay]" reversible="false">Hidden</animation>
+			</control>
+			<control type="group" id="$PARAM[onnext_id]">
+				<visible>$PARAM[onnext_trigger]</visible>
+				<animation effect="slide" end="0,0" time="$PARAM[content_delay]" reversible="false">Hidden</animation>
+			</control>
+			<control type="group" id="$PARAM[oncontainerswitch_id]">
+				<visible>$PARAM[oncontainerswitch_trigger]</visible>
+				<animation effect="slide" end="0,0" time="$PARAM[container_delay]" reversible="false">Hidden</animation>
+			</control>
+		</definition>
+	</include>
+
+	<include name="User_Scroll_Delay">
+		<include content="User_Scroll_Delay_Template" condition="![Skin.HasSetting(Quick_Transitions) + Skin.HasSetting(Zero_Transitions)]">
+			<param name="onprevious_id" value="$PARAM[onprevious_id]" />
+			<param name="onprevious_trigger" value="$PARAM[onprevious_trigger]" />
+			<param name="onnext_id" value="$PARAM[onnext_id]" />
+			<param name="onnext_trigger" value="$PARAM[onnext_trigger]" />
+			<param name="oncontainerswitch_id" value="$PARAM[oncontainerswitch_id]" />
+			<param name="oncontainerswitch_trigger" value="$PARAM[oncontainerswitch_trigger]" />
+		</include>
+	</include>
+
+	<include name="Simple_List_Layout">
+		<param name="visible" default="true" />
+		<param name="font" default="Main_Menu_Unfocused" />
+		<param name="textcolor" default="$VAR[Light_Color]" />
+		<param name="selectedcolor" default="$VAR[Light_Color]" />
+		<param name="scroll" default="false" />
+		<param name="label" default="$VAR[Title_Label]" />
+		<param name="label_left" default="120" />
+		<param name="label_maxwidth" default="720" />
+		<definition>
+			<control type="label">
+				<visible>$PARAM[visible]</visible>
+				<height>100%</height>
+				<left>$PARAM[label_left]</left>
+				<width max="$PARAM[label_maxwidth]">auto</width>
+				<font>$PARAM[font]</font>
+				<textcolor>$PARAM[textcolor]</textcolor>
+				<disabledcolor>$VAR[Light_Grey_Color]</disabledcolor>
+				<selectedcolor>$PARAM[selectedcolor]</selectedcolor>
+				<label>$PARAM[label]</label>
+				<scroll>$PARAM[scroll]</scroll>
+				<scrollsuffix> / </scrollsuffix>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Simple_List">
+		<param name="id" />
+		<param name="visible" default="true" />
+		<param name="layout" default="Simple" />
+		<param name="orientation" default="vertical" />
+		<param name="left" default="780" />
+		<param name="width" default="1020" />
+		<param name="height" default="540" />
+		<param name="focusposition" default="4" />
+		<param name="label_left" default="0" />
+		<param name="label" default="$INFO[ListItem.Label]" />
+		<param name="label_maxwidth" default="1020" />
+		<param name="textcolor" default="$VAR[Light_Color]" />
+		<param name="selectedcolor" default="$VAR[Accent_Color]" />
+		<param name="pagecontrol" default="60" />
+		<definition>
+			<control type="fixedlist" id="$PARAM[id]">
+				<visible allowhiddenfocus="true">$PARAM[visible]</visible>
+				<pagecontrol>$PARAM[pagecontrol]</pagecontrol>
+				<nested />
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<centertop>50%</centertop>
+				<height>$PARAM[height]</height>
+				<include content="Simple_List_Navigation" />
+				<onup>$PARAM[id]</onup>
+				<ondown>$PARAM[id]</ondown>
+				<preloaditems>2</preloaditems>
+				<focusposition>$PARAM[focusposition]</focusposition>
+				<orientation>vertical</orientation>
+				<include content="Default_Scrolltime" condition="!Skin.HasSetting(Quick_Transitions)" />
+				<itemlayout height="60" width="$PARAM[width]">
+					<include content="$PARAM[layout]_List_Layout">
+						<param name="icon_slide" value="$PARAM[icon_slide]" />
+						<param name="music_rating_slide" value="$PARAM[music_rating_slide]" />
+						<param name="now_playing_icon" value="$PARAM[now_playing_icon]" />
+						<param name="list_icon" value="false" />
+						<param name="label" value="$PARAM[label]" />
+						<param name="label_left" value="$PARAM[label_left]" />
+						<param name="textcolor" value="$PARAM[textcolor]" />
+						<param name="selectedcolor" value="$PARAM[selectedcolor]" />
+					</include>
+				</itemlayout>
+				<focusedlayout height="60" width="$PARAM[width]" condition="Control.HasFocus($PARAM[id]) | String.IsEqual(Window.Property(xmlfile),DialogVideoManager.xml)">
+					<include content="$PARAM[layout]_List_Layout">
+						<param name="icon_slide" value="$PARAM[icon_slide]" />
+						<param name="now_playing_icon" value="$PARAM[now_playing_icon]" />
+						<param name="music_rating_slide" value="$PARAM[music_rating_slide]" />
+						<param name="list_icon" value="false" />
+						<param name="label" value="$PARAM[label]" />
+						<param name="label_left" value="$PARAM[label_left]" />
+						<param name="label_maxwidth" value="$PARAM[label_maxwidth]" />
+						<param name="font" value="Main_Menu_Focused" />
+						<param name="textcolor" value="$PARAM[textcolor]" />
+						<param name="selectedcolor" value="$PARAM[selectedcolor]" />
+					</include>
+				</focusedlayout>
+				<focusedlayout height="60" width="$PARAM[width]" condition="!Control.HasFocus($PARAM[id]) + !String.IsEqual(Window.Property(xmlfile),DialogVideoManager.xml)">
+					<include content="Simple_List_Layout">
+						<param name="label" value="$PARAM[label]" />
+						<param name="label_left" value="$PARAM[label_left]" />
+						<param name="label_maxwidth" value="$PARAM[label_maxwidth]" />
+						<param name="textcolor" value="$PARAM[textcolor]" />
+						<param name="selectedcolor" value="$PARAM[selectedcolor]" />
+					</include>
+				</focusedlayout>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Breadcrumb_Label">
+		<!-- Nickel : titre en haut à gauche comme les écrans Nickel (sans barre d'accent) -->
+		<param name="visible" default="true" />
+		<param name="animation" default="Visible_Fade_Animation" />
+		<param name="align" default="left" />
+		<param name="bar" default="false" />
+		<param name="left" default="80" />
+		<param name="right" default="60" />
+		<param name="top" default="50" />
+		<param name="title_label_id" default="6308" />
+		<param name="title_label" default="$VAR[Title_Breadcrumb_Label]" />
+		<param name="title_font" default="Nickel_OSD_Title" />
+		<param name="maxtitlelabelwidth" default="1300" />
+		<param name="haspath" default="false" />
+		<param name="textcolor" default="$VAR[Light_Color]" />
+		<param name="info_label" default="$VAR[Info_Breadcrumb_Label]" />
+		<param name="info_label_visible" default="false" />
+		<param name="info_font" default="Nickel_Meta" />
+		<param name="maxinfolabelwidth" default="900" />
+		<definition>
+			<control type="group">
+				<visible>$PARAM[visible]</visible>
+				<include content="$PARAM[animation]" />
+				<nested />
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<height>60</height>
+				<control type="grouplist">
+					<orientation>horizontal</orientation>
+					<align>$PARAM[align]</align>
+					<itemgap>12</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="image">
+						<visible>$PARAM[bar]</visible>
+						<visible>!String.IsEmpty(Control.GetLabel($PARAM[title_label_id]))</visible>
+						<top>6</top>
+						<height>48</height>
+						<width>6</width>
+						<texture colordiffuse="$VAR[Accent_Color]">views/white_100.png</texture>
+					</control>
+					<control type="label" id="$PARAM[title_label_id]">
+						<height>60</height>
+						<width max="$PARAM[maxtitlelabelwidth]">auto</width>
+						<label>$PARAM[title_label]</label>
+						<font>$PARAM[title_font]</font>
+						<textcolor>$PARAM[textcolor]</textcolor>
+						<haspath>$PARAM[haspath]</haspath>
+					</control>
+					<control type="label">
+						<width max="$PARAM[maxinfolabelwidth]">auto</width>
+						<height>35</height>
+						<top>16</top>
+						<label>$PARAM[info_label]</label>
+						<font>$PARAM[info_font]</font>
+						<textcolor>$PARAM[textcolor]</textcolor>
+						<visible>$PARAM[info_label_visible]</visible>
+						<visible>!String.IsEmpty(Control.GetLabel($PARAM[title_label_id]))</visible>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Description_Label">
+		<param name="id" default="" />
+		<param name="type" default="label" />
+		<param name="visible" default="true" />
+		<param name="textcolor" default="$VAR[Breadcrumb_Label_Color]" />
+		<param name="font" default="Description" />
+		<param name="label" default="" />
+		<param name="left" default="150" />
+		<param name="right" default="240" />
+		<param name="height" default="180" />
+		<param name="bottom" default="0" />
+		<param name="align" default="left" />
+		<param name="aligny" default="center" />
+		<param name="haspath" default="true" />
+		<definition>
+			<control type="$PARAM[type]" id="$PARAM[id]">
+				<include content="Visible_Fade_Animation" />
+				<visible>$PARAM[visible]</visible>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<height>$PARAM[height]</height>
+				<bottom>$PARAM[bottom]</bottom>
+				<label>$PARAM[label]</label>
+				<align>$PARAM[align]</align>
+				<aligny>$PARAM[aligny]</aligny>
+				<font>$PARAM[font]</font>
+				<textcolor>$PARAM[textcolor]</textcolor>
+				<haspath>$PARAM[haspath]</haspath>
+				<nested />
+			</control>
+		</definition>
+	</include>
+
+	<!-- for 360 width progress bar (30 off each side for the width of the number icon -->
+
+	<!-- for 240 width progress bar (30 off each side for the width of the number icon -->
+
+</includes>

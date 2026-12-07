@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+	<include name="Hidden_Components">
+		<control type="group">
+			<visible>false</visible>
+			<nested />
+		</control>
+	</include>
+
+	<include name="Hidden_Control">
+		<animation effect="slide" end="1920,1080" time="0" condition="true">Conditional</animation>
+		<bottom>-10</bottom>
+		<right>-10</right>
+		<width>10</width>
+		<height>10</height>
+	</include>
+
+	<include name="Focus_Setter">
+		<param name="id" default="4010" />
+		<param name="target_id" />
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<visible allowhiddenfocus="true">false</visible>
+				<onfocus>$PARAM[target_id]</onfocus>
+				<onright>$PARAM[target_id]</onright>
+				<onleft>$PARAM[target_id]</onleft>
+				<ontop>$PARAM[target_id]</ontop>
+				<onbottom>$PARAM[target_id]</onbottom>
+				<onback>$PARAM[target_id]</onback>
+				<nested />
+			</control>
+		</definition>
+	</include>
+
+	<include name="Background_List">
+		<param name="content_source" default="Background_Home_Content" />
+		<param name="time" default="10000" />
+		<definition>
+			<control type="list" id="3300">
+				<include content="Hidden_Control" />
+				<include content="$PARAM[content_source]" />
+				<autoscroll time="$PARAM[time]">true</autoscroll>
+				<itemlayout />
+				<focusedlayout />
+			</control>
+		</definition>
+	</include>
+
+	<!-- Nickel : chaque fond reste au moins une minute -->
+	<include name="Background_Multiart">
+		<param name="visible" default="true" />
+		<param name="time" default="60000" />
+		<param name="include_list" default="true" />
+		<param name="content_source" default="Background_Global_Content" />
+		<param name="fadein_animation_condition" default="true" />
+		<param name="fadeout_animation_condition" default="true" />
+		<param name="include_label" default="true" />
+		<param name="texture_path" default="$INFO[Container(3300).ListItem.Art(fanart)]" />
+		<definition>
+			<include content="Background_List" condition="$PARAM[include_list]">
+				<param name="content_source" value="$PARAM[content_source]" />
+				<param name="time" value="$PARAM[time]" />
+			</include>
+			<include content="Background_Multiart_Template" condition="$PARAM[include_list]">
+				<param name="transition_time" value="$PARAM[time]" />
+			</include>
+			<control type="group">
+				<visible>!VideoPlayer.IsFullscreen + $PARAM[visible]</visible>
+				<include content="VisibleHidden_Background_Fade_Delayed_Animation" />
+				<include content="WindowOpenClose_Fade_Delayed_Animation">
+					<param name="fadein_condition" value="$PARAM[fadein_animation_condition]" />
+					<param name="fadeout_condition" value="$PARAM[fadeout_animation_condition]" />
+				</include>
+				<control type="multiimage">
+					<imagepath>$PARAM[texture_path]</imagepath>
+					<colordiffuse>$PARAM[colordiffuse]</colordiffuse>
+					<aspectratio>scale</aspectratio>
+					<fadetime>$PARAM[fadetime]</fadetime>
+					<timeperimage>$PARAM[time]</timeperimage>
+					<randomize>true</randomize>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Background_Multiart_Global">
+		<param name="visible" default="true" />
+		<param name="texture_path" default="$VAR[Background_Global_Texture]" />
+		<param name="colordiffuse" default="$VAR[Home_Artwork_Diffuse]" />
+		<param name="fadein_animation_condition" default="true" />
+		<param name="fadeout_animation_condition" default="true" />
+		<definition>
+			<control type="image">
+				<include content="Background_Ellipsis_Animation" />
+				<texture colordiffuse="$VAR[Background_Ellipsis_Color]">views/ellipse.png</texture>
+				<width>100%</width>
+				<aspectratio>keep</aspectratio>
+				<right>-600</right>
+				<top>-500</top>
+			</control>
+			<control type="group">
+				<visible>!VideoPlayer.IsFullscreen + !$EXP[globalsearch_IsVisible] + $PARAM[visible]</visible>
+				<include content="VisibleHidden_Background_Fade_Delayed_Animation" />
+				<include content="Background_Multiart">
+					<param name="include_list" value="false" />
+					<param name="include_label" value="false" />
+					<param name="colordiffuse" value="$PARAM[colordiffuse]" />
+					<param name="texture_path" value="$PARAM[texture_path]" />
+					<param name="fadetime" value="0" />
+					<param name="fadein_animation_condition" value="$PARAM[fadein_animation_condition]" />
+					<param name="fadeout_animation_condition" value="$PARAM[fadeout_animation_condition]" />
+				</include>
+				<include content="Background_Multiart">
+					<param name="colordiffuse" value="$PARAM[colordiffuse]" />
+					<param name="texture_path" value="$PARAM[texture_path]" />
+					<param name="fadetime" value="Nickel_Background_Fade" />
+					<param name="fadein_animation_condition" value="$PARAM[fadein_animation_condition]" />
+					<param name="fadeout_animation_condition" value="$PARAM[fadeout_animation_condition]" />
+				</include>
+				<include content="Embedded_VideoPlayer">
+					<param name="visible" value="VideoPlayer.Content(livetv)" />
+					<param name="mask_visible" value="VideoPlayer.Content(livetv)" />
+				</include>
+				<nested />
+			</control>
+		</definition>
+	</include>
+
+	<include name="Background_Multiart_Settings">
+		<include content="Background_Multiart_Global" condition="$EXP[Library_Has_Content]">
+			<param name="fadein_animation_condition" value="!$EXP[Background_FadeIn_Exceptions]" />
+			<param name="fadeout_animation_condition" value="!$EXP[Background_FadeOut_Exceptions]" />
+		</include>
+	</include>
+
+	<include name="Background_Multiart_Home">
+		<include content="Background_Multiart">
+			<param name="visible" value="$PARAM[visible]" />
+			<param name="content_source" value="Background_Home_Content" />
+			<param name="fadein_animation_condition" value="!$EXP[Background_FadeIn_Exceptions_home]" />
+			<param name="fadeout_animation_condition" value="!$EXP[Background_FadeOut_Exceptions_home]" />
+			<param name="colordiffuse" value="$VAR[Home_Artwork_Diffuse]" />
+			<param name="texture_path" value="$VAR[Background_Home_Texture]" />
+			<param name="fadetime" value="Nickel_Background_Fade" />
+			<param name="time" value="$PARAM[time]" />
+		</include>
+	</include>
+
+	<include name="Background_Home">
+		<param name="visible" default="!VideoPlayer.Content(livetv)" />
+		<definition>
+			<control type="image">
+				<animation effect="fade" start="0" end="100" time="Default_Transition_1x" delay="Default_Transition_5x" tween="sine" easing="inout" reversible="true">Visible</animation>
+				<texture colordiffuse="$VAR[Dark_Color]">views/white_100.png</texture>
+			</control>
+			<!-- Nickel : une minute au minimum (les intervalles plus courts de Copacetic valent une minute) -->
+			<include content="Background_Multiart_Home" condition="!Skin.String(Background_Interval,300) + !Skin.String(Background_Interval,600) + !Skin.String(Background_Interval,900) + !Skin.String(Background_Interval,1800)">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="time" value="60000" />
+			</include>
+			<include content="Background_Multiart_Home" condition="Skin.String(Background_Interval,300)">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="time" value="300000" />
+			</include>
+			<include content="Background_Multiart_Home" condition="Skin.String(Background_Interval,600)">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="time" value="600000" />
+			</include>
+			<include content="Background_Multiart_Home" condition="Skin.String(Background_Interval,900)">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="time" value="900000" />
+			</include>
+			<include content="Background_Multiart_Home" condition="Skin.String(Background_Interval,1800)">
+				<param name="visible" value="$PARAM[visible]" />
+				<param name="time" value="1800000" />
+			</include>
+		</definition>
+	</include>
+
+	<include name="VideoPlayer_Mask">
+		<control type="image">
+			<texture colordiffuse="$VAR[OSD_Background_Mask]">views/white_100.png</texture>
+			<visible>$EXP[TransparentDialog_IsVisible] | $PARAM[visible]</visible>
+			<include content="VideoPlayer_Mask_Fade_Animation" />
+		</control>
+	</include>
+
+	<include name="Embedded_VideoPlayer">
+		<param name="mask_visible" default="false" />
+		<definition>
+			<control type="group">
+				<visible>$PARAM[visible]</visible>
+				<include content="Visible_Fade_Animation" />
+				<control type="videowindow" />
+				<include content="VideoPlayer_Mask" condition="Window.Is(home) | $EXP[Settings_Window_IsVisible] | $EXP[PVR_IsVisible]">
+					<param name="visible" value="$PARAM[mask_visible]" />
+				</include>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Visualisation">
+		<control type="visualisation" id="2">
+			<visible>Skin.TimerIsRunning(music_visualisation) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(music_visualisation),1)</visible>
+			<visible>Player.HasAudio + !Window.IsVisible(shutdownmenu)</visible>
+		</control>
+	</include>
+
+</includes>

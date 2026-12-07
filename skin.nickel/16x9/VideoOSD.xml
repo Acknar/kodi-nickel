@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : lecteur (maquette v3 09). Titre et infos en haut, heure et heure de fin à droite ;
+	en bas : temps écoulé, chapitre, temps restant, barre de progression avec marques de chapitres,
+	transport à icônes centré (−10 s, lecture/pause, +30 s), options à droite
+	(audio et sous-titres, chapitres, vitesse, plus de réglages).
+	En télévision, les mêmes commandes pilotent les chaînes et le différé.
+-->
+<window>
+	<onload condition="!String.IsEmpty(window(videoosd).property(VideoOSD_Controls))">ClearProperty(VideoOSD_Controls,videoosd)</onload>
+	<onunload condition="!String.IsEmpty(window(videoosd).property(VideoOSD_Controls))">ClearProperty(VideoOSD_Controls,videoosd)</onunload>
+	<onload condition="!Skin.TimerIsRunning(video_playback_label_interruptor)">Skin.TimerStart(video_playback_label_interruptor)</onload>
+	<onload>RunScript(script.nickel.helper,action=nickel_streams)</onload>
+	<defaultcontrol always="true">9302</defaultcontrol>
+	<zorder>3</zorder>
+	<controls>
+		<include content="Nickel_OSD" />
+	</controls>
+</window>

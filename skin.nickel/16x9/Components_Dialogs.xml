@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+	<!-- Nickel : les fenêtres et dialogues hérités de Copacetic prennent un fond plein écran opaque (comme les
+	     écrans Nickel) ; full=false garde un cadre sombre pour ce qui se superpose à la vidéo (curseur, infos). -->
+	<include name="Transparent_Dialog_Panel">
+		<param name="visible" default="true" />
+		<param name="left" default="60" />
+		<param name="right" default="60" />
+		<param name="top" default="180" />
+		<param name="bottom" default="180" />
+		<param name="colordiffuse" />
+		<param name="full" default="true" />
+		<definition>
+			<control type="image">
+				<nested />
+				<visible>$PARAM[visible] + $PARAM[full]</visible>
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+			</control>
+			<control type="image">
+				<nested />
+				<visible>$PARAM[visible] + !$PARAM[full]</visible>
+				<left>$PARAM[left]</left>
+				<right>$PARAM[right]</right>
+				<top>$PARAM[top]</top>
+				<bottom>$PARAM[bottom]</bottom>
+				<texture colordiffuse="F00C0C0B">nickel/white.png</texture>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Dialog_Divider">
+		<param name="visible" default="true" />
+		<param name="left" default="360" />
+		<param name="height" default="540" />
+		<definition>
+			<control type="image">
+				<nested />
+				<visible>$PARAM[visible]</visible>
+				<left>$PARAM[left]</left>
+				<width>1</width>
+				<centertop>50%</centertop>
+				<height>$PARAM[height]</height>
+				<aspectratio>scale</aspectratio>
+				<texture colordiffuse="$VAR[Unfocused_Color]">views/white_100.png</texture>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Dialog_Divider_With_Scrollbar">
+		<param name="visible" default="true" />
+		<param name="dividervisible" default="true" />
+		<param name="scrollbarvisible" default="false" />
+		<param name="id" default="60" />
+		<param name="height" default="630" />
+		<param name="left" default="960" />
+		<param name="scrollbaralignleft" default="false" />
+		<param name="onleft" default="0" />
+		<param name="onright" default="0" />
+		<definition>
+			<control type="group">
+				<visible>$PARAM[visible]</visible>
+				<nested />
+				<left>$PARAM[left]</left>
+				<centertop>50%</centertop>
+				<height>$PARAM[height]</height>
+				<control type="image">
+					<visible>$PARAM[dividervisible]</visible>
+					<width>1</width>
+					<aspectratio>scale</aspectratio>
+					<texture colordiffuse="$VAR[Unfocused_Color]">views/white_100.png</texture>
+				</control>
+				<control type="scrollbar" id="$PARAM[id]">
+					<visible>$PARAM[scrollbarvisible]</visible>
+					<animation effect="slide" end="-4" time="0" reversible="false" condition="$PARAM[scrollbaralignleft]">Conditional</animation>
+					<left>$PARAM[scrollbarleft]</left>
+					<width>5</width>
+					<onleft>$PARAM[onleft]</onleft>
+					<onright>$PARAM[onright]</onright>
+					<centertop>50%</centertop>
+					<height>$PARAM[height]</height>
+					<showonepage>false</showonepage>
+					<orientation>vertical</orientation>
+					<texturesliderbackground></texturesliderbackground>
+					<texturesliderbar colordiffuse="$VAR[Unfocused_Color]">views/white_100.png</texturesliderbar>
+					<texturesliderbarfocus colordiffuse="$VAR[Light_Color]">views/white_100.png</texturesliderbarfocus>
+					<textureslidernib></textureslidernib>
+					<textureslidernibfocus></textureslidernibfocus>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- contextmenu -->
+
+	<!-- playerprocessinfo -->
+	<include name="playerprocessinfo_Grouplist">
+		<param name="bottom" default="150" />
+		<param name="height" default="400" />
+		<param name="align" default="center" />
+		<definition>
+			<control type="grouplist">
+				<description>$PARAM[description]</description>
+				<visible>$PARAM[visible]</visible>
+				<include content="Visible_Fade_Animation" />
+				<width>1200</width>
+				<centerleft>50%</centerleft>
+				<bottom>$PARAM[bottom]</bottom>
+				<height>$PARAM[height]</height>
+				<itemgap>0</itemgap>
+				<align>$PARAM[align]</align>
+				<pagecontrol>60</pagecontrol>
+				<nested />
+			</control>
+		</definition>
+	</include>
+
+	<include name="playerprocessinfo_Button">
+		<textoffsetx>0</textoffsetx>
+		<height>50</height>
+		<textcolor>$VAR[Light_Color]</textcolor>
+		<texturefocus />
+	</include>
+
+</includes>

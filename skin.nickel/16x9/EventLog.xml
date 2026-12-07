@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : journal des évènements de Kodi (notifications, erreurs d'extensions), absent de Copacetic.
+	Fichier généré par tools/gen_dialogs.py : modifier le générateur, pas ce fichier.
+-->
+<window>
+	<views>50</views>
+	<backgroundcolor>nickel_bg</backgroundcolor>
+	<defaultcontrol always="true">50</defaultcontrol>
+	<animation effect="fade" start="0" end="100" time="180">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>48</top>
+			<width>1500</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>Nickel_Bar_Title</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>Journal des évènements</label>
+		</control>
+		<control type="label">
+			<right>80</right>
+			<top>48</top>
+			<width>240</width>
+			<height>64</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>Nickel_Clock</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$INFO[System.Time]</label>
+			<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+		</control>
+		<control type="list" id="50">
+			<viewtype label="Liste">list</viewtype>
+			<left>80</left>
+			<top>150</top>
+			<width>1760</width>
+			<height>756</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<ondown>9001</ondown>
+			<itemlayout width="1760" height="108">
+					<control type="label">
+						<width>1500</width>
+						<height>58</height>
+						<aligny>bottom</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<top>64</top>
+						<width>1500</width>
+						<height>32</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_faint</textcolor>
+						<label>$INFO[ListItem.Label2]$INFO[ListItem.Property(Event.Description), / ]</label>
+					</control>
+			</itemlayout>
+			<focusedlayout width="1760" height="108">
+					<control type="label">
+						<width>1500</width>
+						<height>58</height>
+						<aligny>bottom</aligny>
+						<font>Nickel_List_Focused</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>Control.HasFocus(50)</visible>
+					</control>
+					<control type="label">
+						<width>1500</width>
+						<height>58</height>
+						<aligny>bottom</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(50)</visible>
+					</control>
+					<control type="label">
+						<top>64</top>
+						<width>1500</width>
+						<height>32</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_text3</textcolor>
+						<label>$INFO[ListItem.Label2]$INFO[ListItem.Property(Event.Description), / ]</label>
+					</control>
+			</focusedlayout>
+		</control>
+		<control type="image">
+			<left>936</left>
+			<top>102</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>Container(50).HasPrevious</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image">
+			<left>936</left>
+			<top>910</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>Container(50).HasNext</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>180</top>
+			<width>1500</width>
+			<height>60</height>
+			<font>Nickel_List</font>
+			<textcolor>nickel_dim</textcolor>
+			<label>Aucun évènement.</label>
+			<visible>Integer.IsEqual(Container(50).NumItems,0)</visible>
+		</control>
+		<control type="grouplist" id="9001">
+			<left>80</left>
+			<top>960</top>
+			<width>1760</width>
+			<height>70</height>
+			<orientation>horizontal</orientation>
+			<itemgap>0</itemgap>
+			<usecontrolcoords>true</usecontrolcoords>
+			<onup>50</onup>
+			<control type="button" id="10">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<label>Tout effacer</label>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<disabledcolor>nickel_track</disabledcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+			</control>
+			<control type="button" id="11">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<disabledcolor>nickel_track</disabledcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+				<visible>false</visible>
+			</control>
+		</control>
+	</controls>
+</window>

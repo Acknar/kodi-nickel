@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nickel : curseur de l'air mouse (Copacetic le masquait) : flèche du thème Twilight-cursors de l'ordinateur de l'auteur
+     (64 px, point actif 8,8 : affichée en 48 px, décalée de -6). 1 normal, 2 clic, 3 glisser, 4 survol. -->
+<window>
+	<!-- pointer -->
+	<controls>
+		<control type="image" id="1">
+			<left>-6</left>
+			<top>-6</top>
+			<width>48</width>
+			<height>48</height>
+			<texture>nickel/pointer.png</texture>
+		</control>
+		<control type="image" id="2">
+			<left>-6</left>
+			<top>-6</top>
+			<width>48</width>
+			<height>48</height>
+			<texture>nickel/pointer_click.png</texture>
+		</control>
+		<control type="image" id="3">
+			<left>-6</left>
+			<top>-6</top>
+			<width>48</width>
+			<height>48</height>
+			<texture>nickel/pointer.png</texture>
+		</control>
+		<control type="image" id="4">
+			<left>-6</left>
+			<top>-6</top>
+			<width>48</width>
+			<height>48</height>
+			<texture>nickel/pointer.png</texture>
+		</control>
+	</controls>
+</window>

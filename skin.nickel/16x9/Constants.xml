@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+	<!-- Default Transitions -->
+	<constant name="Default_Transition_0.5x">180</constant>
+	<constant name="Default_Transition_1x">360</constant>
+	<!-- Nickel : fondu lent des images de fond (accueil, diaporama) -->
+	<constant name="Nickel_Background_Fade">2500</constant>
+	<constant name="Default_Transition_1.5x">540</constant>
+	<constant name="Default_Transition_2x">720</constant>
+	<constant name="Default_Transition_5x">1800</constant>
+	<constant name="Default_Transition_6x">2160</constant>
+
+	<!-- Quick Transitions -->
+
+	<!-- Défilement automatique des descriptions : réglé en chiffres dans chaque <autoscroll> par
+	     tools/calibre_defilement.py (lecture lente, 180 mots/min) ; Kodi n'y remplace pas les noms de constantes -->
+
+	<!-- Now playing bars animation-->
+
+	<!-- DO NOT CHANGE -->
+	
+</includes>

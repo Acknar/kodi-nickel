@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : boîtes de confirmation de Kodi (oui / non, OK, progression), au style Nickel.
+	Fichier généré par tools/gen_dialogs.py : modifier le générateur, pas ce fichier.
+-->
+<window>
+	<onunload condition="String.IsEmpty(Window(Home).Property(SkinInitStarted))">ReplaceWindow(Startup.xml)</onunload>
+	<zorder>3</zorder>
+	<defaultcontrol always="true">9001</defaultcontrol>
+	<animation effect="fade" start="0" end="100" time="180">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+	<controls>
+		<control type="group">
+			<visible>!Window.Is(progressdialog) | [!Window.IsVisible(shutdownmenu) + !Window.IsVisible(selectdialog) + ![Window.Is(progressdialog) + [Window.IsActive(yesnodialog) | Window.IsActive(okdialog)]]]</visible>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="EC0C0C0B">nickel/white.png</texture>
+			</control>
+			<control type="grouplist">
+				<left>80</left>
+				<top>300</top>
+				<width>1500</width>
+				<height>560</height>
+				<orientation>vertical</orientation>
+				<itemgap>20</itemgap>
+				<control type="textbox" id="1">
+					<width>1500</width>
+					<height max="200">auto</height>
+					<font>Nickel_OSD_Title</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>$INFO[Control.GetLabel(1)]$INFO[System.Progressbar,  ,%]</label>
+				</control>
+				<control type="textbox" id="9">
+					<width>1500</width>
+					<height max="320">auto</height>
+					<font>Nickel_List</font>
+					<textcolor>nickel_text2</textcolor>
+				</control>
+			</control>
+			<control type="progress" id="20">
+				<left>80</left>
+				<top>880</top>
+				<width>800</width>
+				<height>10</height>
+				<texturebg border="5" colordiffuse="nickel_disabled">nickel/flat_bar.png</texturebg>
+				<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+			</control>
+			<control type="grouplist" id="9001">
+				<left>80</left>
+				<top>930</top>
+				<width>1760</width>
+				<height>70</height>
+				<orientation>horizontal</orientation>
+				<itemgap>0</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+			<control type="button" id="10">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<disabledcolor>nickel_track</disabledcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+			</control>
+			<control type="image" id="9091">
+				<width>110</width>
+				<height>44</height>
+				<top>13</top>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$VAR[Accent_Color]">$VAR[Nickel_Slash_Texture]</texture>
+				<visible>Control.IsVisible(10) + [Control.IsVisible(11) | Control.IsVisible(12)]</visible>
+			</control>
+			<control type="button" id="11">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<disabledcolor>nickel_track</disabledcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+			</control>
+			<control type="image" id="9092">
+				<width>110</width>
+				<height>44</height>
+				<top>13</top>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$VAR[Accent_Color]">$VAR[Nickel_Slash_Texture]</texture>
+				<visible>Control.IsVisible(11) + Control.IsVisible(12)</visible>
+			</control>
+			<control type="button" id="12">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<disabledcolor>nickel_track</disabledcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+			</control>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+
+	<include name="Background_Home_Content">
+		<content sortby="random" limit="40" browse="never">$VAR[Background_Home_Path]</content>
+	</include>
+
+	<include name="Background_Global_Content">
+		<content sortby="random" browse="never">$VAR[Background_Global_Path]</content>
+	</include>
+
+	<variable name="Background_Home_Path">
+		<!-- Global override - script.nickel.helper -->
+		<!-- Item override -->
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(backgroundType),playlist)">$INFO[Container(3000).ListItem.Property(backgroundPath)]</value>
+		<!-- playlists, xml library paths e.g. inprogress or sets, video and music db:// -->
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),.xsp)">$INFO[Container(3000).ListItem.Property(path)]</value>
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),.xml)">$INFO[Container(3000).ListItem.Property(path)]</value>
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),db://)">$INFO[Container(3000).ListItem.Property(path)]</value>
+		<!-- music paths -->
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),recentlyaddedalbums)">musicdb://recentlyaddedalbums/</value>
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),recentlyplayedalbums)">musicdb://recentlyplayedalbums/</value>
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),musicplaylists)">musicdb://artists/?albumartistsonly=true</value>
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),musicdb)">musicdb://artists/?albumartistsonly=true</value>
+		<!-- video paths -->
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),recentlyaddedepisodes)">videodb://recentlyaddedepisodes/</value>
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),inprogresstvshows)">videodb://inprogresstvshows</value>
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),tvshows)">videodb://tvshows/titles/</value>
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),recentlyaddedmovies)">videodb://recentlyaddedmovies/</value>
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),sets)">videodb://movies/sets/</value>
+		<!-- Nickel : films hors documentaires (beaucoup n'ont pas d'image de fond : le fond deviendrait noir) -->
+		<value condition="String.Contains(Container(3000).ListItem.Property(path),movies)">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22doesnotcontain%22%2C%22value%22%3A%5B%22Documentaire%22%2C%22Documentary%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+		<!-- fallbacks -->
+		<value condition="Library.HasContent(Movies)">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22doesnotcontain%22%2C%22value%22%3A%5B%22Documentaire%22%2C%22Documentary%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+		<value condition="Library.HasContent(TVShows)">videodb://tvshows/titles/</value>
+		<value condition="Library.HasContent(Music)">musicdb://artists/?albumartistsonly=true</value>
+	</variable>
+
+	<variable name="Background_Global_Path">
+	</variable>
+
+</includes>

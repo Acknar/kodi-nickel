@@ -1,0 +1,101 @@
+--- a/resources/lib/monitor.py
++++ b/resources/lib/monitor.py
+@@ -3,7 +3,7 @@
+ 
+ from copy import deepcopy
+ from traceback import format_exc
+-from xbmc import Monitor
++from xbmc import Monitor, getInfoLabel
+ from api import Api
+ from playbackmanager import PlaybackManager
+ from player import UpNextPlayer
+@@ -131,7 +131,12 @@
+                 # A bad skip_segments payload must not stop the service or the popup
+                 self.log('Skip button failed:\n%s' % format_exc(), 0)
+             notification_time = self.api.notification_time(total_time=total_time)
+-            if total_time - play_time > notification_time:
++            # Certains fichiers ont un chapitre de fin sans horodatage fourni par l'extension.
++            chapter = getInfoLabel('Player.ChapterName').strip().casefold()
++            end_chapter = play_time > total_time / 2 and chapter in {
++                'credits', 'end credits', 'closing credits', 'end titles', 'générique de fin',
++            }
++            if total_time - play_time > notification_time and not end_chapter:
+                 # Media hasn't reach notification time yet, waiting a bit longer...
+                 continue
+ 
+--- a/resources/lib/upnext.py
++++ b/resources/lib/upnext.py
+@@ -85,7 +85,9 @@
+             super().onClick(controlId)
+ 
+     def onAction(self, action):  # pylint: disable=invalid-name
+-        if action == ACTION_SHOW_OSD:
++        if action in (79, 229):  # Lecture ou Lecture/Pause sur la télécommande
++            self.onClick(3012)
++        elif action == ACTION_SHOW_OSD:
+             self.open_playback_controls()
+         elif self.playback_control is not None and get_setting_bool('seekWithArrows'):
+             neutral = self.getFocusId() == self.playback_control.getId()
+--- a/resources/lib/api.py
++++ b/resources/lib/api.py
+@@ -17,6 +17,9 @@
+ def credits_autoplay_deadline(data, play_time, total_time):
+     """Return an opt-in playback deadline only when a credits offset is known."""
+     delay = get_setting_int('autoPlayCreditsTime')
++    if data.get('id') == 'script.nickel.helper_play_action':
++        # La résolution de la source doit commencer pendant la lecture de l'épisode courant.
++        return min(play_time + (delay or 15), max(play_time, total_time - 6))
+     if delay <= 0 and binge_mode():
+         delay = BINGE_CREDITS_DELAY
+     if delay <= 0:
+--- a/resources/lib/playbackmanager.py
++++ b/resources/lib/playbackmanager.py
+@@ -40,6 +40,7 @@
+         self._watched_checks = []  # episodes Up Next moved on from, to check once Kodi saved them
+         self._pending_resume = None  # partly watched next episode, to resume once it plays
+         self._kodi_stopping = False  # Kodi asked the add-on to stop while the popup was open
++        self._stopped_early = False  # Nickel : the viewer stopped playback while the popup was open
+ 
+     def log(self, msg, level=2):
+         ulog(msg, name=self.__class__.__name__, level=level)
+@@ -133,6 +134,10 @@
+         if getattr(self, '_kodi_stopping', False):
+             # Leave the video and the playlist to Kodi while it shuts down
+             return False, True
++        if getattr(self, '_stopped_early', False):
++            # Nickel : Stop pressed while the popup was open is a refusal, never play the next episode
++            self._stopped_early = False
++            return False, True
+         if not self.state.track:
+             self.log('exit launch_popup early due to disabled tracking', 2)
+             # play_next = False
+@@ -226,6 +231,7 @@
+             self.log('exit early because player is no longer running', 2)
+             return False, False
+         self._popup_wake_pending = False
++        self._stopped_early = False
+         progress_step_size = calculate_progress_steps(total_time - play_time)
+         credits_deadline = (credits_autoplay_deadline(self.api.has_addon_data(), play_time, total_time)
+                             if self._popup_play_mode == 0 else None)
+@@ -262,6 +268,7 @@
+             position = self._playback_position(playing_file)
+             if position is None:
+                 self.log('Playback stopped or changed while the popup was open, closing it', 2)
++                self._stopped_early = True
+                 showing_next_up_page = showing_still_watching_page = self._close_popup(
+                     next_up_page if showing_next_up_page else still_watching_page if showing_still_watching_page else None)
+                 break
+@@ -289,6 +296,13 @@
+                 showing_next_up_page = showing_still_watching_page = self._close_popup(
+                     next_up_page if showing_next_up_page else still_watching_page if showing_still_watching_page else None)
+                 break
++        if (not self.player.isPlaying() and total_time - play_time > 3 and not next_up_page.is_watch_now()
++                and not next_up_page.is_auto_advance() and not still_watching_page.is_still_watching()):
++            # Nickel : playback stopped by the viewer before the end of the episode: no next episode
++            self.log('Playback stopped while the popup was open: next episode not played', 2)
++            self._stopped_early = True
++            showing_next_up_page = showing_still_watching_page = self._close_popup(
++                next_up_page if showing_next_up_page else still_watching_page if showing_still_watching_page else None)
+         return showing_next_up_page, showing_still_watching_page
+ 
+     @staticmethod

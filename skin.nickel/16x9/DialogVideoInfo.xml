@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : fiche d'un film, d'une série ou d'un épisode (maquette v3 04).
+	Logo (ou titre), infos, réalisation, accroche, résumé, puis « Lire / Reprendre / Bande-annonce / Vu / Plus tard /
+	Favori / Plus… ».
+	« Plus… » affiche la distribution (liste 50, remplie par Kodi).
+	Contrôles natifs utilisés : 8 lire, 9 reprendre, 11 bande-annonce, 50 distribution.
+	La fiche Copacetic d'origine reste dans l'historique git (amont).
+-->
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<onload>ClearProperty(Infoscreen_Transition,home)</onload>
+	<onload>ClearProperty(nickel_more,movieinformation)</onload>
+	<onload condition="Integer.IsGreater(ListItem.DBID,0) + $EXP[Nickel_Info_Resume]">SetFocus(9)</onload>
+	<onload>ClearProperty(nickel_resume_time,movieinformation)</onload>
+	<onload>ClearProperty(nickel_resume_show,movieinformation)</onload>
+	<onload>ClearProperty(nickel_seen,movieinformation)</onload>
+	<onload>ClearProperty(nickel_cast,movieinformation)</onload>
+	<onload>ClearProperty(nickel_premiere,movieinformation)</onload>
+	<onload>ClearProperty(nickel_unavailable,movieinformation)</onload>
+	<onload condition="$EXP[Nickel_Stream_Movie]">SetFocus(9020)</onload>
+	<onload condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.Property(nickel_season),1)">SetFocus(9022)</onload>
+	<!-- compléments du helper en un seul script (nickel_info_open) : état des boutons « Plus tard » et « Favori »
+	     (nickel_later / nickel_fav), reprise, épisode à reprendre, distribution et date, disponibilité d'un film -->
+	<onload>RunScript(script.nickel.helper,action=nickel_info_open,resume=$VAR[Nickel_Info_Open_Resume],show=$VAR[Nickel_Info_Open_Show],details=$VAR[Nickel_Info_Open_Details],availability=$VAR[Nickel_Info_Open_Availability])</onload>
+	<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	<controls>
+		<!-- fond : image de fond à pleine intensité, assombrie à gauche et en bas pour le texte -->
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>300</fadetime>
+			<texture background="true" colordiffuse="C8FFFFFF">$VAR[Nickel_Info_Fanart]</texture>
+		</control>
+		<control type="image">
+			<width>1700</width>
+			<height>1080</height>
+			<texture colordiffuse="nickel_bg">nickel/gradient_left.png</texture>
+		</control>
+		<control type="image">
+			<width>1100</width>
+			<height>1080</height>
+			<texture colordiffuse="C00C0C0B">nickel/gradient_left.png</texture>
+		</control>
+		<control type="image">
+			<top>640</top>
+			<width>1920</width>
+			<height>440</height>
+			<texture colordiffuse="E60C0C0B">nickel/gradient_bottom.png</texture>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>216</height>
+			<texture colordiffuse="A00C0C0B">nickel/gradient_top.png</texture>
+		</control>
+		<control type="label">
+			<right>80</right>
+			<top>48</top>
+			<width>240</width>
+			<height>60</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>Nickel_Clock</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$INFO[System.Time]</label>
+				<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+		</control>
+
+		<!-- bloc texte (remonte quand la distribution est affichée) -->
+		<control type="group">
+			<animation effect="slide" end="0,-300" time="300" tween="cubic" easing="out" condition="!String.IsEmpty(Window(movieinformation).Property(nickel_more))">Conditional</animation>
+			<control type="image">
+				<left>80</left>
+				<top>100</top>
+				<width>620</width>
+				<height>290</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<animation effect="fade" start="100" end="0" time="200" condition="!String.IsEmpty(Window(movieinformation).Property(nickel_more))">Conditional</animation>
+				<texture background="true">$VAR[Nickel_Info_Logo]</texture>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>150</top>
+				<width>1100</width>
+				<height>240</height>
+				<aligny>bottom</aligny>
+				<wrapmultiline>true</wrapmultiline>
+				<animation effect="fade" start="100" end="0" time="200" condition="!String.IsEmpty(Window(movieinformation).Property(nickel_more))">Conditional</animation>
+				<font>Nickel_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[ListItem.Title]</label>
+				<visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
+			</control>
+			<control type="grouplist">
+				<left>80</left>
+				<top>412</top>
+				<width>1100</width>
+				<height>50</height>
+				<orientation>horizontal</orientation>
+				<itemgap>28</itemgap>
+				<control type="label">
+					<width>auto</width>
+					<height>50</height>
+					<aligny>center</aligny>
+					<font>Nickel_Heading</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>[UPPERCASE]$VAR[Nickel_Info_Meta][/UPPERCASE]</label>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>50</height>
+					<aligny>center</aligny>
+					<font>Nickel_Heading</font>
+					<textcolor>$VAR[Accent_Color]</textcolor>
+					<label>$INFO[ListItem.Rating,★ ]</label>
+				</control>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>466</top>
+				<width>1100</width>
+				<height>40</height>
+				<font>Nickel_Row</font>
+				<textcolor>nickel_faint</textcolor>
+				<label>$VAR[Nickel_Info_Credit]</label>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>520</top>
+				<width>1000</width>
+				<height>44</height>
+				<font>Nickel_Heading</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$VAR[Nickel_Info_Tagline]</label>
+			</control>
+			<control type="textbox">
+				<left>80</left>
+				<top>572</top>
+				<width>860</width>
+				<height>204</height>
+				<font>Nickel_Body</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>$INFO[ListItem.Plot]</label>
+				<autoscroll delay="21000" time="3500" repeat="10000">true</autoscroll>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>786</top>
+				<width>1480</width>
+				<height>44</height>
+				<font>Nickel_Row</font>
+				<textcolor>nickel_faint</textcolor>
+				<scroll>true</scroll>
+				<label>$VAR[Nickel_Info_Cast]</label>
+			</control>
+		</control>
+
+		<!-- rangée de boutons (style des boutons de l'en-tête, Nickel_Bar_Button_Style) séparés par des « / » ; au focus : texte blanc, agrandi (110 %, comme l'en-tête) -->
+		<control type="grouplist" id="9000">
+			<left>80</left>
+			<top>850</top>
+			<width>1760</width>
+			<height>80</height>
+			<orientation>horizontal</orientation>
+			<itemgap>0</itemgap>
+			<usecontrolcoords>true</usecontrolcoords>
+			<animation effect="slide" end="0,-300" time="300" tween="cubic" easing="out" condition="!String.IsEmpty(Window(movieinformation).Property(nickel_more))">Conditional</animation>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="9022" />
+				<param name="label" value="$VAR[Nickel_Series_Play_Label]" />
+				<param name="visible" value="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.Property(nickel_season),1)" />
+				<onclick>RunScript(script.nickel.helper,action=nickel_series_episodes)</onclick>
+				<onright>9023</onright>
+			</include>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="9020" />
+				<param name="label" value="Lire" />
+				<param name="visible" value="$EXP[Nickel_Stream_Movie]" />
+				<enable>!String.IsEqual(Window(movieinformation).Property(nickel_unavailable),ListItem.FileNameAndPath)</enable>
+				<disabledcolor>nickel_disabled</disabledcolor>
+				<onclick>RunScript(script.nickel.helper,action=nickel_movie_sources)</onclick>
+				<onright condition="$EXP[Nickel_Info_Resume]">9</onright>
+				<onright condition="!$EXP[Nickel_Info_Resume] + !String.IsEmpty(ListItem.Trailer)">11</onright>
+				<onright condition="!$EXP[Nickel_Info_Resume] + String.IsEmpty(ListItem.Trailer) + $EXP[Nickel_Info_Watchable]">9011</onright>
+				<onright condition="!$EXP[Nickel_Info_Resume] + String.IsEmpty(ListItem.Trailer) + !$EXP[Nickel_Info_Watchable]">9012</onright>
+			</include>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="8" />
+				<param name="visible" value="!$EXP[Nickel_Stream_Info] + !String.IsEqual(ListItem.DBType,tvshow)" />
+				<param name="label" value="$VAR[Nickel_Info_Play_Label]" />
+				<onleft condition="String.IsEqual(ListItem.DBType,tvshow)">9023</onleft>
+				<onright condition="$EXP[Nickel_Info_Resume]">9</onright>
+				<onright condition="$EXP[Nickel_Info_Episode_Parent] + !$EXP[Nickel_Info_Resume]">9023</onright>
+				<onright condition="!$EXP[Nickel_Info_Resume] + !String.IsEmpty(ListItem.Trailer)">11</onright>
+				<onright condition="!$EXP[Nickel_Info_Resume] + String.IsEmpty(ListItem.Trailer) + $EXP[Nickel_Info_Watchable]">9011</onright>
+				<onright condition="!$EXP[Nickel_Info_Resume] + String.IsEmpty(ListItem.Trailer) + !$EXP[Nickel_Info_Watchable]">9012</onright>
+			</include>
+			<include content="Nickel_Info_Slash">
+				<param name="id" value="9091" />
+				<param name="visible" value="$EXP[Nickel_Info_Resume]" />
+				<onleft condition="$EXP[Nickel_Stream_Show] | String.IsEqual(ListItem.DBType,tvshow)">9023</onleft>
+				<onleft condition="$EXP[Nickel_Stream_Movie]">9020</onleft>
+				<onleft condition="!$EXP[Nickel_Stream_Info]">8</onleft>
+				<onright condition="!String.IsEmpty(ListItem.Trailer)">11</onright>
+				<onright condition="String.IsEmpty(ListItem.Trailer) + $EXP[Nickel_Info_Watchable]">9011</onright>
+				<onright condition="String.IsEmpty(ListItem.Trailer) + !$EXP[Nickel_Info_Watchable]">9012</onright>
+			</include>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="9" />
+				<param name="label" value="Reprendre$INFO[Window(movieinformation).Property(nickel_resume_time), · ]" />
+				<param name="visible" value="$EXP[Nickel_Info_Resume]" />
+				<onleft condition="$EXP[Nickel_Stream_Show] | String.IsEqual(ListItem.DBType,tvshow)">9023</onleft>
+				<onleft condition="$EXP[Nickel_Stream_Movie]">9020</onleft>
+				<onleft condition="!$EXP[Nickel_Stream_Info]">8</onleft>
+				<onright condition="$EXP[Nickel_Info_Episode_Parent]">9023</onright>
+				<onright condition="!String.IsEmpty(ListItem.Trailer)">11</onright>
+				<onright condition="String.IsEmpty(ListItem.Trailer) + $EXP[Nickel_Info_Watchable]">9011</onright>
+				<onright condition="String.IsEmpty(ListItem.Trailer) + !$EXP[Nickel_Info_Watchable]">9012</onright>
+			</include>
+			<include content="Nickel_Info_Slash">
+				<param name="id" value="9098" />
+				<param name="visible" value="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.Property(nickel_season),1) | $EXP[Nickel_Info_Episode_Parent]" />
+			</include>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="9023" />
+				<param name="label" value="Épisodes" />
+				<param name="visible" value="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.Property(nickel_season),1) | $EXP[Nickel_Info_Episode_Parent]" />
+				<onclick>RunScript(script.nickel.helper,action=nickel_series_episodes,browse=1)</onclick>
+				<onleft condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.Property(nickel_season),1)">9022</onleft>
+				<onleft condition="$EXP[Nickel_Info_Episode_Parent] + $EXP[Nickel_Info_Resume]">9</onleft>
+				<onleft condition="$EXP[Nickel_Info_Episode_Parent] + !$EXP[Nickel_Info_Resume]">8</onleft>
+				<onright condition="!String.IsEmpty(ListItem.Trailer)">11</onright>
+				<onright condition="String.IsEmpty(ListItem.Trailer) + $EXP[Nickel_Info_Watchable]">9011</onright>
+				<onright condition="String.IsEmpty(ListItem.Trailer) + !$EXP[Nickel_Info_Watchable]">9012</onright>
+			</include>
+			<include content="Nickel_Info_Slash">
+				<param name="id" value="9092" />
+				<param name="visible" value="!String.IsEmpty(ListItem.Trailer)" />
+				<onleft condition="$EXP[Nickel_Info_Resume]">9</onleft>
+				<onleft condition="!$EXP[Nickel_Info_Resume] + [$EXP[Nickel_Stream_Show] | String.IsEqual(ListItem.DBType,tvshow)]">9023</onleft>
+				<onleft condition="!$EXP[Nickel_Info_Resume] + $EXP[Nickel_Stream_Movie]">9020</onleft>
+				<onleft condition="!$EXP[Nickel_Info_Resume] + !$EXP[Nickel_Stream_Info]">8</onleft>
+				<onright condition="$EXP[Nickel_Info_Watchable]">9011</onright>
+				<onright condition="!$EXP[Nickel_Info_Watchable]">9012</onright>
+			</include>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="11" />
+				<param name="label" value="Bande-annonce" />
+				<param name="visible" value="!String.IsEmpty(ListItem.Trailer)" />
+				<onleft condition="$EXP[Nickel_Info_Episode_Parent]">9023</onleft>
+				<onleft condition="$EXP[Nickel_Info_Resume]">9</onleft>
+				<onleft condition="!$EXP[Nickel_Info_Resume] + [$EXP[Nickel_Stream_Show] | String.IsEqual(ListItem.DBType,tvshow)]">9023</onleft>
+				<onleft condition="!$EXP[Nickel_Info_Resume] + $EXP[Nickel_Stream_Movie]">9020</onleft>
+				<onleft condition="!$EXP[Nickel_Info_Resume] + !$EXP[Nickel_Stream_Info]">8</onleft>
+				<onright condition="$EXP[Nickel_Info_Watchable]">9011</onright>
+				<onright condition="!$EXP[Nickel_Info_Watchable]">9012</onright>
+			</include>
+			<include content="Nickel_Info_Slash">
+				<param name="id" value="9094" />
+				<param name="texture" value="$VAR[Nickel_Sep_Watched]" />
+				<param name="color" value="$VAR[Nickel_Sep_Watched_Color]" />
+				<param name="visible" value="$EXP[Nickel_Info_Watchable]" />
+			</include>
+			<!-- marquer comme vu / non vu (bibliothèque et Streaming) -->
+			<include content="Nickel_Info_Button">
+				<param name="id" value="9011" />
+				<param name="label" value="$VAR[Nickel_Info_Watched_Label]" />
+				<param name="visible" value="$EXP[Nickel_Info_Watchable]" />
+				<onleft condition="String.IsEmpty(ListItem.Trailer) + $EXP[Nickel_Info_Episode_Parent]">9023</onleft>
+				<onleft condition="!String.IsEmpty(ListItem.Trailer)">11</onleft>
+				<onleft condition="String.IsEmpty(ListItem.Trailer) + $EXP[Nickel_Info_Resume]">9</onleft>
+				<onleft condition="String.IsEmpty(ListItem.Trailer) + !$EXP[Nickel_Info_Resume] + [$EXP[Nickel_Stream_Show] | String.IsEqual(ListItem.DBType,tvshow)]">9023</onleft>
+				<onleft condition="String.IsEmpty(ListItem.Trailer) + !$EXP[Nickel_Info_Resume] + $EXP[Nickel_Stream_Movie]">9020</onleft>
+				<onleft condition="String.IsEmpty(ListItem.Trailer) + !$EXP[Nickel_Info_Resume] + !$EXP[Nickel_Stream_Info]">8</onleft>
+				<onright>9012</onright>
+				<onclick>RunScript(script.nickel.helper,action=nickel_toggle_watched,dbid=$INFO[ListItem.DBID],dbtype=$INFO[ListItem.DBType])</onclick>
+			</include>
+			<include content="Nickel_Info_Slash">
+				<param name="id" value="9093" />
+				<param name="texture" value="$VAR[Nickel_Sep_Later]" />
+			</include>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="9012" />
+				<param name="label" value="Plus tard" />
+				<onleft condition="$EXP[Nickel_Info_Watchable]">9011</onleft>
+				<onleft condition="!$EXP[Nickel_Info_Watchable] + !String.IsEmpty(ListItem.Trailer)">11</onleft>
+				<onleft condition="!$EXP[Nickel_Info_Watchable] + String.IsEmpty(ListItem.Trailer) + $EXP[Nickel_Info_Resume]">9</onleft>
+				<onleft condition="!$EXP[Nickel_Info_Watchable] + String.IsEmpty(ListItem.Trailer) + !$EXP[Nickel_Info_Resume] + $EXP[Nickel_Stream_Info]">9020</onleft>
+				<onleft condition="!$EXP[Nickel_Info_Watchable] + String.IsEmpty(ListItem.Trailer) + !$EXP[Nickel_Info_Resume] + !$EXP[Nickel_Stream_Info]">8</onleft>
+				<onright>9013</onright>
+				<onclick>RunScript(script.nickel.helper,action=nickel_toggle_later)</onclick>
+			</include>
+			<include content="Nickel_Info_Slash">
+				<param name="id" value="9095" />
+				<param name="texture" value="$VAR[Nickel_Sep_Fav]" />
+			</include>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="9013" />
+				<param name="label" value="Favori" />
+				<onleft>9012</onleft>
+				<onright>9010</onright>
+				<onclick>RunScript(script.nickel.helper,action=nickel_toggle_favourite)</onclick>
+			</include>
+			<include content="Nickel_Info_Slash">
+				<param name="id" value="9096" />
+			</include>
+			<include content="Nickel_Info_Button">
+				<param name="id" value="9010" />
+				<param name="label" value="Plus…" />
+				<onleft>9013</onleft>
+				<onclick condition="String.IsEmpty(Window(movieinformation).Property(nickel_more))">SetProperty(nickel_more,1,movieinformation)</onclick>
+				<onclick condition="!String.IsEmpty(Window(movieinformation).Property(nickel_more))">ClearProperty(nickel_more,movieinformation)</onclick>
+				<ondown condition="!String.IsEmpty(Window(movieinformation).Property(nickel_more))">50</ondown>
+			</include>
+		</control>
+
+		<!-- « Plus… » : distribution -->
+		<control type="group">
+			<visible>!String.IsEmpty(Window(movieinformation).Property(nickel_more))</visible>
+			<animation effect="fade" start="0" end="100" time="250" delay="100">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+			<control type="label">
+				<left>80</left>
+				<top>640</top>
+				<width>800</width>
+				<height>44</height>
+				<font>Nickel_Heading</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>Distribution</label>
+			</control>
+			<control type="list" id="50">
+				<left>80</left>
+				<top>700</top>
+				<width>1840</width>
+				<height>360</height>
+				<orientation>horizontal</orientation>
+				<onup>9000</onup>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<itemlayout width="220" height="360">
+					<control type="image">
+						<width>180</width>
+						<height>270</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true" colordiffuse="C8FFFFFF">$INFO[ListItem.Art(thumb)]</texture>
+					</control>
+					<control type="label">
+						<top>280</top>
+						<width>180</width>
+						<height>34</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_text2</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<top>314</top>
+						<width>180</width>
+						<height>34</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_faint</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="220" height="360">
+					<control type="image">
+						<width>180</width>
+						<height>270</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+					</control>
+					<control type="label">
+						<top>280</top>
+						<width>180</width>
+						<height>34</height>
+						<font>Nickel_Row</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<scroll>true</scroll>
+					</control>
+					<control type="label">
+						<top>314</top>
+						<width>180</width>
+						<height>34</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_text3</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+						<scroll>true</scroll>
+					</control>
+				</focusedlayout>
+			</control>
+		</control>
+	</controls>
+</window>

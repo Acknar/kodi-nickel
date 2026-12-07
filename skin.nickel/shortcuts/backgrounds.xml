@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fonds par entrée de menu (bouton 310 du dialogue de gestion). Lus par le skin via backgroundPath / backgroundType. -->
+<backgrounds>
+	<background name="custom-image" label="$LOCALIZE[20015]" type="browse">
+		<source label="$LOCALIZE[20015]">browse</source>
+	</background>
+	<background name="custom-folder" label="$LOCALIZE[31426]" type="multi">
+		<source label="$LOCALIZE[20015]">browse</source>
+	</background>
+	<background name="playlist" label="$LOCALIZE[136]" type="playlist">
+		<source label="$LOCALIZE[14236]">special://profile/playlists/video/</source>
+		<source label="Nickel">special://skin/extras/playlists/</source>
+	</background>
+</backgrounds>

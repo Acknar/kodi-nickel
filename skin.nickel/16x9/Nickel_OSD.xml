@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : lecteur vidéo (maquette v3 09) et barre de progression seule (avance rapide, pause sans OSD).
+	Utilisé par VideoOSD.xml et DialogSeekBar.xml.
+-->
+<includes>
+
+	<variable name="Nickel_OSD_Title">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
+		<value>$INFO[VideoPlayer.Title]</value>
+	</variable>
+	<variable name="Nickel_OSD_Duration">
+		<value condition="Integer.IsGreater(Player.Duration(h),0)">$INFO[Player.Duration(h)] H $INFO[Player.Duration(mm)]</value>
+		<value>$INFO[Player.Duration(mins),, MIN]</value>
+	</variable>
+	<variable name="Nickel_OSD_Meta">
+		<value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.ChannelNumberLabel,, ]$INFO[VideoPlayer.ChannelName]$INFO[VideoPlayer.Genre, / ]</value>
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S, / ]$INFO[VideoPlayer.Episode,É, / ]$INFO[VideoPlayer.Title]$INFO[Window(home).Property(nickel_audio_current), / ]$INFO[Window(home).Property(nickel_sub_current), / ]</value>
+		<value condition="!String.IsEmpty(VideoPlayer.Year)">$INFO[VideoPlayer.Year] / $VAR[Nickel_OSD_Duration]$INFO[Window(home).Property(nickel_audio_current), / ]$INFO[Window(home).Property(nickel_sub_current), / ]</value>
+		<value>$VAR[Nickel_OSD_Duration]$INFO[Window(home).Property(nickel_audio_current), / ]$INFO[Window(home).Property(nickel_sub_current), / ]</value>
+	</variable>
+	<variable name="Nickel_OSD_Chapter">
+		<value condition="[String.StartsWith(Player.ChapterName,Chapter) | String.IsEmpty(Player.ChapterName)] + String.IsEqual(Player.Chapter,01) + Integer.IsGreater(Player.ChapterCount,1)">Chapitre 1</value>
+		<value condition="[String.StartsWith(Player.ChapterName,Chapter) | String.IsEmpty(Player.ChapterName)] + String.IsEqual(Player.Chapter,02) + Integer.IsGreater(Player.ChapterCount,1)">Chapitre 2</value>
+		<value condition="[String.StartsWith(Player.ChapterName,Chapter) | String.IsEmpty(Player.ChapterName)] + String.IsEqual(Player.Chapter,03) + Integer.IsGreater(Player.ChapterCount,1)">Chapitre 3</value>
+		<value condition="[String.StartsWith(Player.ChapterName,Chapter) | String.IsEmpty(Player.ChapterName)] + String.IsEqual(Player.Chapter,04) + Integer.IsGreater(Player.ChapterCount,1)">Chapitre 4</value>
+		<value condition="[String.StartsWith(Player.ChapterName,Chapter) | String.IsEmpty(Player.ChapterName)] + String.IsEqual(Player.Chapter,05) + Integer.IsGreater(Player.ChapterCount,1)">Chapitre 5</value>
+		<value condition="[String.StartsWith(Player.ChapterName,Chapter) | String.IsEmpty(Player.ChapterName)] + String.IsEqual(Player.Chapter,06) + Integer.IsGreater(Player.ChapterCount,1)">Chapitre 6</value>
+		<value condition="[String.StartsWith(Player.ChapterName,Chapter) | String.IsEmpty(Player.ChapterName)] + String.IsEqual(Player.Chapter,07) + Integer.IsGreater(Player.ChapterCount,1)">Chapitre 7</value>
+		<value condition="[String.StartsWith(Player.ChapterName,Chapter) | String.IsEmpty(Player.ChapterName)] + String.IsEqual(Player.Chapter,08) + Integer.IsGreater(Player.ChapterCount,1)">Chapitre 8</value>
+		<value condition="[String.StartsWith(Player.ChapterName,Chapter) | String.IsEmpty(Player.ChapterName)] + String.IsEqual(Player.Chapter,09) + Integer.IsGreater(Player.ChapterCount,1)">Chapitre 9</value>
+		<value condition="String.StartsWith(Player.ChapterName,Chapter) | [String.IsEmpty(Player.ChapterName) + Integer.IsGreater(Player.ChapterCount,1)]">Chapitre $INFO[Player.Chapter]</value>
+		<value condition="!String.IsEmpty(Player.ChapterName)">$INFO[Player.ChapterName]</value>
+	</variable>
+
+	<!-- Piste visible même si le lecteur ne fournit pas encore de pourcentage. -->
+	<include name="Nickel_Timeline_Track">
+		<control type="image">
+			<left>80</left>
+			<top>899</top>
+			<width>1760</width>
+			<height>12</height>
+			<texture border="5" colordiffuse="DC202124">nickel/flat_bar.png</texture>
+		</control>
+		<control type="image">
+			<left>80</left>
+			<top>901</top>
+			<width>1760</width>
+			<height>8</height>
+			<texture border="4" colordiffuse="FF77797B">nickel/flat_bar.png</texture>
+		</control>
+	</include>
+
+	<!-- Barre : temps écoulé / chapitre / temps restant, puis la barre (cache, progression, chapitres) -->
+	<include name="Nickel_OSD_Bar">
+		<param name="slider" default="false" />
+		<definition>
+			<control type="label">
+				<left>80</left>
+				<top>836</top>
+				<width>400</width>
+				<height>50</height>
+				<aligny>center</aligny>
+				<font>Nickel_OSD_Time</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[Player.Time]</label>
+			</control>
+			<control type="label">
+				<left>560</left>
+				<top>836</top>
+				<width>800</width>
+				<height>50</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>Nickel_Filter</font>
+				<textcolor>nickel_text3</textcolor>
+				<label>$VAR[Nickel_OSD_Chapter]</label>
+			</control>
+			<control type="label">
+				<right>80</right>
+				<top>836</top>
+				<width>400</width>
+				<height>50</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>Nickel_OSD_Time</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[Player.TimeRemaining,-]</label>
+			</control>
+			<include content="Nickel_Timeline_Track" />
+			<control type="progress">
+				<left>80</left>
+				<top>900</top>
+				<width>1760</width>
+				<height>10</height>
+				<info>Player.ProgressCache</info>
+				<texturebg border="5" colordiffuse="00FFFFFF">nickel/flat_bar.png</texturebg>
+				<midtexture border="5" colordiffuse="nickel_disabled">nickel/flat_bar.png</midtexture>
+			</control>
+			<control type="progress">
+				<left>80</left>
+				<top>900</top>
+				<width>1760</width>
+				<height>10</height>
+				<info>Player.Progress</info>
+				<!-- fond transparent de même hauteur que le remplissage : sinon Kodi décale le remplissage vers le bas -->
+				<texturebg border="5" colordiffuse="00FFFFFF">nickel/flat_bar.png</texturebg>
+				<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+			</control>
+			<control type="ranges">
+				<left>80</left>
+				<top>900</top>
+				<width>1760</width>
+				<height>10</height>
+				<texturebg />
+				<righttexture>nickel/chapter_tick.png</righttexture>
+				<info>Player.Chapters</info>
+				<visible>Integer.IsGreater(Player.ChapterCount,1)</visible>
+			</control>
+			<control type="slider" id="9300">
+				<left>66</left>
+				<top>891</top>
+				<width>1788</width>
+				<height>28</height>
+				<visible allowhiddenfocus="true">$PARAM[slider]</visible>
+				<texturesliderbar>nickel/slider_bar.png</texturesliderbar>
+				<textureslidernib colordiffuse="$VAR[Accent_Color]">nickel/slider_nib.png</textureslidernib>
+				<textureslidernibfocus colordiffuse="$VAR[Light_Color]">nickel/slider_nib.png</textureslidernibfocus>
+				<info>Player.Progress</info>
+				<action>seek</action>
+				<orientation>horizontal</orientation>
+				<ondown>9302</ondown>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Icône du lecteur : bouton invisible + icône (grise au repos ; blanche, grasse et agrandie au focus) -->
+	<include name="Nickel_OSD_Icon">
+		<param name="id" />
+		<param name="left" />
+		<param name="size" default="56" />
+		<param name="icon" />
+		<param name="visible" default="true" />
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<left>$PARAM[left]</left>
+				<centertop>982</centertop>
+				<width>$PARAM[size]</width>
+				<height>$PARAM[size]</height>
+				<texturefocus />
+				<texturenofocus />
+				<visible>$PARAM[visible]</visible>
+				<onup>9300</onup>
+				<nested />
+			</control>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<centertop>982</centertop>
+				<width>$PARAM[size]</width>
+				<height>$PARAM[size]</height>
+				<texture colordiffuse="nickel_text2">nickel/icons/$PARAM[icon].png</texture>
+				<visible>!Control.HasFocus($PARAM[id]) + [$PARAM[visible]]</visible>
+			</control>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<centertop>982</centertop>
+				<width>$PARAM[size]</width>
+				<height>$PARAM[size]</height>
+				<texture colordiffuse="$VAR[Light_Color]">nickel/icons/$PARAM[icon]_bold.png</texture>
+				<animation effect="zoom" start="100" end="128" center="auto" time="120">Visible</animation>
+				<visible>Control.HasFocus($PARAM[id]) + [$PARAM[visible]]</visible>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Nickel_OSD">
+		<control type="group">
+			<visible>!$EXP[Nickel_Playback_Dialog]</visible>
+			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+			<!-- assombrissement haut et bas -->
+			<control type="image">
+				<width>1920</width>
+				<height>300</height>
+				<texture colordiffuse="E60C0C0B">nickel/gradient_top.png</texture>
+			</control>
+			<control type="image">
+				<top>640</top>
+				<width>1920</width>
+				<height>440</height>
+				<texture colordiffuse="F00C0C0B">nickel/gradient_bottom.png</texture>
+			</control>
+			<!-- haut : titre et infos, heure et fin -->
+			<control type="label">
+				<left>80</left>
+				<top>46</top>
+				<width>1400</width>
+				<height>64</height>
+				<aligny>center</aligny>
+				<font>Nickel_OSD_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$VAR[Nickel_OSD_Title]</label>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>106</top>
+				<width>1400</width>
+				<height>40</height>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>[UPPERCASE]$VAR[Nickel_OSD_Meta][/UPPERCASE]</label>
+			</control>
+			<control type="label">
+				<right>80</right>
+				<top>46</top>
+				<width>300</width>
+				<height>64</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>Nickel_OSD_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[System.Time]</label>
+				<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+			</control>
+			<control type="label">
+				<right>80</right>
+				<top>106</top>
+				<width>400</width>
+				<height>40</height>
+				<align>right</align>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<visible>!PVR.IsPlayingTV</visible>
+				<label>FIN À $INFO[Player.FinishTime]</label>
+			</control>
+			<!-- bas : barre et icônes -->
+			<include content="Nickel_OSD_TV_Bar" condition="PVR.IsPlayingTV">
+				<param name="slider" value="true" />
+			</include>
+			<include content="Nickel_OSD_Bar" condition="!PVR.IsPlayingTV">
+				<param name="slider" value="true" />
+			</include>
+			<include content="Nickel_OSD_Icon">
+				<param name="id" value="9305" />
+				<param name="left" value="636" />
+				<param name="icon" value="osd_previous_episode" />
+				<param name="visible" value="PVR.IsPlayingTV | String.IsEqual(Window(home).Property(nickel_has_previous),1)" />
+				<description>Épisode précédent</description>
+				<onleft>9305</onleft><onright condition="Control.IsVisible(9301)">9301</onright>
+				<onright condition="!Control.IsVisible(9301)">9302</onright>
+				<onclick condition="PVR.IsPlayingTV">Action(ChannelDown)</onclick>
+				<onclick condition="!PVR.IsPlayingTV">RunScript(script.nickel.helper,action=nickel_next_episode,direction=previous)</onclick>
+			</include>
+			<include content="Nickel_OSD_Icon">
+				<param name="id" value="9301" />
+				<param name="left" value="782" />
+				<param name="icon" value="osd_rewind10" />
+				<param name="visible" value="!PVR.IsPlayingTV | Player.SeekEnabled" />
+				<onclick>Seek(-10)</onclick>
+				<onleft condition="Control.IsVisible(9305)">9305</onleft>
+				<onleft condition="!Control.IsVisible(9305)">9301</onleft>
+				<onright>9302</onright>
+			</include>
+			<control type="button" id="9302">
+				<description>Lecture / pause</description>
+				<left>924</left>
+				<centertop>982</centertop>
+				<width>72</width>
+				<height>72</height>
+				<texturefocus />
+				<texturenofocus />
+				<onclick>PlayerControl(Play)</onclick>
+				<onleft condition="Control.IsVisible(9301)">9301</onleft>
+				<onleft condition="!Control.IsVisible(9301)">9305</onleft>
+				<onright condition="!PVR.IsPlayingTV">9303</onright>
+				<onright condition="PVR.IsPlayingTV">9315</onright>
+				<onup>9300</onup>
+			</control>
+			<control type="image">
+				<left>924</left>
+				<centertop>982</centertop>
+				<width>72</width>
+				<height>72</height>
+				<texture colordiffuse="$VAR[Light_Color]">$VAR[Nickel_OSD_PlayPause_Icon]</texture>
+				<animation effect="zoom" start="100" end="122" center="auto" time="120" condition="Control.HasFocus(9302)">Conditional</animation>
+			</control>
+			<include content="Nickel_OSD_Icon">
+				<param name="id" value="9315" />
+				<param name="left" value="1082" />
+				<param name="icon" value="osd_live" />
+				<param name="visible" value="PVR.IsPlayingTV" />
+				<description>Rejoindre le direct</description>
+				<onclick condition="$EXP[Nickel_TV_Differe] + Player.SeekEnabled">PlayerControl(SeekPercentage(100))</onclick>
+				<onclick condition="Player.Paused + Player.SeekEnabled">PlayerControl(Play)</onclick>
+				<onleft>9302</onleft>
+				<onright>9304</onright>
+			</include>
+			<control type="image">
+				<left>1105</left>
+				<centertop>982</centertop>
+				<width>10</width>
+				<height>10</height>
+				<texture colordiffuse="nickel_live">nickel/flat_disc.png</texture>
+				<visible>PVR.IsPlayingTV + !$EXP[Nickel_TV_Differe]</visible>
+				<animation effect="zoom" start="100" end="142" center="auto" time="120" condition="Control.HasFocus(9315)">Conditional</animation>
+			</control>
+			<include content="Nickel_OSD_Icon">
+				<param name="id" value="9303" />
+				<param name="left" value="1082" />
+				<param name="icon" value="osd_forward30" />
+				<param name="visible" value="!PVR.IsPlayingTV" />
+				<onclick>Seek(30)</onclick>
+				<onleft>9302</onleft>
+				<onright condition="Control.IsVisible(9304)">9304</onright>
+				<onright condition="!Control.IsVisible(9304)">9311</onright>
+			</include>
+			<include content="Nickel_OSD_Icon">
+				<param name="id" value="9304" />
+				<param name="left" value="1228" />
+				<param name="icon" value="osd_next_episode" />
+				<param name="visible" value="PVR.IsPlayingTV | String.IsEqual(Window(home).Property(nickel_has_next),1)" />
+				<description>Épisode suivant</description>
+				<onleft condition="!PVR.IsPlayingTV">9303</onleft>
+				<onleft condition="PVR.IsPlayingTV">9315</onleft><onright>9311</onright>
+				<onclick condition="PVR.IsPlayingTV">Action(ChannelUp)</onclick>
+				<onclick condition="!PVR.IsPlayingTV">RunScript(script.nickel.helper,action=nickel_next_episode,direction=next)</onclick>
+			</include>
+			<include content="Nickel_OSD_Icon">
+				<param name="id" value="9311" />
+				<param name="left" value="1480" />
+				<param name="size" value="48" />
+				<param name="icon" value="osd_subtitles" />
+				<onclick>ActivateWindow(1196)</onclick>
+				<onleft condition="Control.IsVisible(9304)">9304</onleft>
+				<onleft condition="!Control.IsVisible(9304)">9303</onleft>
+				<onright condition="!PVR.IsPlayingTV + Integer.IsGreater(Player.ChapterCount,1)">9312</onright>
+				<onright condition="PVR.IsPlayingTV">9314</onright>
+				<onright condition="!PVR.IsPlayingTV + !Integer.IsGreater(Player.ChapterCount,1)">9313</onright>
+			</include>
+			<include content="Nickel_OSD_Icon">
+				<param name="id" value="9312" />
+				<param name="left" value="1584" />
+				<param name="size" value="48" />
+				<param name="icon" value="osd_chapters" />
+				<param name="visible" value="!PVR.IsPlayingTV + Integer.IsGreater(Player.ChapterCount,1)" />
+				<onclick>ActivateWindow(videobookmarks)</onclick>
+				<onleft>9311</onleft>
+				<onright>9313</onright>
+			</include>
+			<include content="Nickel_OSD_Icon">
+				<param name="id" value="9313" />
+				<param name="left" value="1688" />
+				<param name="size" value="48" />
+				<param name="icon" value="osd_speed" />
+				<param name="visible" value="!PVR.IsPlayingTV" />
+				<onclick>RunScript(script.nickel.helper,action=nickel_speed)</onclick>
+				<onleft condition="Integer.IsGreater(Player.ChapterCount,1)">9312</onleft>
+				<onleft condition="!Integer.IsGreater(Player.ChapterCount,1)">9311</onleft>
+				<onright>9314</onright>
+			</include>
+			<include content="Nickel_OSD_Icon">
+				<param name="id" value="9314" />
+				<param name="left" value="1792" />
+				<param name="size" value="48" />
+				<param name="icon" value="osd_more" />
+				<onclick>ActivateWindow(osdvideosettings)</onclick>
+				<onleft condition="!PVR.IsPlayingTV">9313</onleft>
+				<onleft condition="PVR.IsPlayingTV">9311</onleft>
+				<onright>9314</onright>
+			</include>
+			<!-- vitesse différente de 1 : affichée à côté de l'icône -->
+			<control type="label">
+				<left>1660</left>
+				<top>1010</top>
+				<width>104</width>
+				<height>30</height>
+				<align>center</align>
+				<font>Nickel_Row</font>
+				<textcolor>nickel_text3</textcolor>
+				<label>$INFO[Player.PlaySpeed,, ×]</label>
+				<visible>!String.IsEqual(Player.PlaySpeed,1.00) + !String.IsEmpty(Player.PlaySpeed) + !Player.Paused + !String.IsEqual(Player.PlaySpeed,0.00)</visible>
+			</control>
+		</control>
+	</include>
+
+	<variable name="Nickel_Volume_Label">
+		<value condition="Player.Muted">Muet</value>
+		<value>Volume</value>
+	</variable>
+
+	<variable name="Nickel_OSD_PlayPause_Icon">
+		<value condition="Player.Paused + Control.HasFocus(9302)">nickel/icons/osd_play_bold.png</value>
+		<value condition="Player.Paused">nickel/icons/osd_play.png</value>
+		<value condition="Control.HasFocus(9302)">nickel/icons/osd_pause_bold.png</value>
+		<value>nickel/icons/osd_pause.png</value>
+	</variable>
+
+	<!-- Info plein écran (touche Info pendant un film ou un épisode) : le haut de l'OSD et la barre, sans boutons -->
+	<include name="Nickel_Video_Info">
+		<control type="group">
+			<visible>!$EXP[Nickel_Playback_Dialog] + !Window.IsVisible(videoosd)</visible>
+			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<control type="image">
+				<width>1920</width>
+				<height>300</height>
+				<texture colordiffuse="E60C0C0B">nickel/gradient_top.png</texture>
+			</control>
+			<control type="image">
+				<top>640</top>
+				<width>1920</width>
+				<height>440</height>
+				<texture colordiffuse="F00C0C0B">nickel/gradient_bottom.png</texture>
+			</control>
+			<!-- haut : titre et infos, heure et fin -->
+			<control type="label">
+				<left>80</left>
+				<top>46</top>
+				<width>1400</width>
+				<height>64</height>
+				<aligny>center</aligny>
+				<font>Nickel_OSD_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$VAR[Nickel_OSD_Title]</label>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>106</top>
+				<width>1400</width>
+				<height>40</height>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>[UPPERCASE]$VAR[Nickel_OSD_Meta][/UPPERCASE]</label>
+			</control>
+			<control type="label">
+				<right>80</right>
+				<top>46</top>
+				<width>300</width>
+				<height>64</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>Nickel_OSD_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[System.Time]</label>
+				<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+			</control>
+			<control type="label">
+				<right>80</right>
+				<top>106</top>
+				<width>400</width>
+				<height>40</height>
+				<align>right</align>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<visible>!PVR.IsPlayingTV</visible>
+				<label>FIN À $INFO[Player.FinishTime]</label>
+			</control>
+			<include content="Nickel_OSD_TV_Bar" condition="PVR.IsPlayingTV" />
+			<include content="Nickel_OSD_Bar" condition="!PVR.IsPlayingTV" />
+		</control>
+	</include>
+
+	<expression name="Nickel_TV_Differe">PVR.IsPlayingTV + [Player.Paused | Integer.IsGreater(PVR.TimeShiftOffset(secs),2)]</expression>
+
+	<!-- Barre seule (DialogSeekBar.xml) : pendant un saut, une avance ou un recul rapides, sans panneau ni focus ; chaque
+	     Gauche / Droite saute. TV : barre du différé. -->
+	<include name="Nickel_SeekBar">
+		<control type="group">
+			<visible>!Window.IsVisible(videoosd) + !$EXP[Nickel_Playback_Dialog] + [Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding]</visible>
+			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+			<control type="image">
+				<top>760</top>
+				<width>1920</width>
+				<height>320</height>
+				<texture colordiffuse="E60C0C0B">nickel/gradient_bottom.png</texture>
+			</control>
+			<control type="group">
+				<visible>!VideoPlayer.Content(livetv)</visible>
+				<include content="Nickel_OSD_Bar" />
+			</control>
+			<control type="group">
+				<visible>VideoPlayer.Content(livetv)</visible>
+				<include content="Nickel_OSD_TV_Bar" />
+			</control>
+		</control>
+	</include>
+
+	<include name="Nickel_OSD_TV_Bar">
+		<param name="slider" default="false" />
+		<definition>
+			<!-- barre du différé : début et fin de l'échelle de PVR.TimeshiftProgress (programme et tampon réunis) -->
+			<control type="label">
+				<left>80</left>
+				<top>836</top>
+				<width>400</width>
+				<height>50</height>
+				<aligny>center</aligny>
+				<font>Nickel_OSD_Time</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[PVR.TimeshiftProgressStartTime]</label>
+			</control>
+			<control type="label">
+				<left>480</left>
+				<top>836</top>
+				<width>960</width>
+				<height>50</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>Nickel_Filter</font>
+				<textcolor>nickel_text3</textcolor>
+				<label>$INFO[VideoPlayer.NextStartTime,Ensuite  ,  ]$INFO[VideoPlayer.NextTitle]</label>
+			</control>
+			<control type="label">
+				<right>80</right>
+				<top>836</top>
+				<width>400</width>
+				<height>50</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>Nickel_OSD_Time</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$INFO[PVR.TimeshiftProgressEndTime]</label>
+			</control>
+			<include content="Nickel_Timeline_Track" />
+			<control type="progress">
+				<left>80</left>
+				<top>900</top>
+				<width>1760</width>
+				<height>10</height>
+				<info>PVR.TimeshiftProgressPlayPos</info>
+				<texturebg border="5" colordiffuse="00FFFFFF">nickel/flat_bar.png</texturebg>
+				<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+			</control>
+			
+			<control type="slider" id="9300">
+				<left>66</left>
+				<top>891</top>
+				<width>1788</width>
+				<height>28</height>
+				<visible>$PARAM[slider] + Player.SeekEnabled</visible>
+				<texturesliderbar>nickel/slider_bar.png</texturesliderbar>
+				<textureslidernib colordiffuse="$VAR[Accent_Color]">nickel/slider_nib.png</textureslidernib>
+				<textureslidernibfocus colordiffuse="$VAR[Light_Color]">nickel/slider_nib.png</textureslidernibfocus>
+				<info>PVR.TimeshiftProgressPlayPos</info>
+				<action>pvr.seek</action>
+				<orientation>horizontal</orientation>
+				<ondown>9302</ondown>
+			</control>
+
+			<!-- Le direct est la fin du tampon, qui peut tomber au milieu du programme. -->
+			<control type="slider" id="9320">
+				<description>Position du direct sur la même échelle que la lecture</description>
+				<left>66</left>
+				<top>891</top>
+				<width>1788</width>
+				<height>28</height>
+				<enable>false</enable>
+				<texturesliderbar>nickel/slider_bar.png</texturesliderbar>
+				<textureslidernib colordiffuse="nickel_live">nickel/slider_nib.png</textureslidernib>
+				<texturesliderbardisabled>nickel/slider_bar.png</texturesliderbardisabled>
+				<textureslidernibdisabled colordiffuse="nickel_live">nickel/slider_nib.png</textureslidernibdisabled>
+				<orientation>horizontal</orientation>
+				<info>PVR.TimeshiftProgressBufferEnd</info>
+				<visible>$EXP[Nickel_TV_Differe]</visible>
+			</control>
+		</definition>
+	</include>
+
+	<!-- dialogues ouverts pendant la lecture : la barre seule et l'OSD s'effacent derrière eux -->
+	<expression name="Nickel_Playback_Dialog">Window.IsVisible(1196) | Window.IsVisible(1197) | Window.IsVisible(1198) | Window.IsVisible(videobookmarks) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(selectdialog) | Window.IsVisible(contextmenu) | Window.IsVisible(addonsettings) | Window.IsVisible(yesnodialog) | Window.IsVisible(okdialog) | Window.IsVisible(virtualkeyboard) | Window.IsVisible(subtitlesearch) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(pvrchannelguide)</expression>
+
+</includes>

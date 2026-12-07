@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nickel : info plein écran (touche Info pendant la lecture) : bandeau du programme pour la TV en direct,
+     haut de l'OSD et barre pour les films et épisodes. -->
+<window>
+	<onload condition="!Skin.TimerIsRunning(video_playback_label_interruptor)">Skin.TimerStart(video_playback_label_interruptor)</onload>
+	<zorder>2</zorder>
+	<controls>
+		<include content="Nickel_Video_Info" />
+	</controls>
+</window>

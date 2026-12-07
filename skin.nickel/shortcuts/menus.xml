@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : configuration Skin Shortcuts v3 (script.skinshortcuts 3.x, MikeSiLVO).
+	Remplace overrides.xml / *.DATA.xml de Copacetic (format v2, refusé par la v3).
+	Menu principal de l'accueil : liste 3000 de Home.xml (include skinshortcuts-mainmenu).
+-->
+<menus>
+	<!-- Entrées configurables (maquette v3 21) : libellé et visibilité réglés dans Paramètres → Menu principal ; le clic
+	     passe par le helper (nickel_menu), qui pose la question au premier usage (bibliothèque, fournisseur et replay,
+	     application) puis ouvre l'entrée. Films, Séries, Streaming s'ouvrent sans « return » (avec, Kodi reprend la
+	     fenêtre là où on l'avait quittée) ; Retour depuis la racine renvoie à l'accueil (Timers.xml). -->
+	<menu name="mainmenu" container="3000">
+		<allow widgets="false" backgrounds="true" submenus="false" />
+
+		<item name="films" required="true">
+			<label>$VAR[Nickel_Menu_Label_films]</label>
+			<visible>!Skin.HasSetting(Nickel_Menu_Hide_films)</visible>
+			<action>RunScript(script.nickel.helper,action=nickel_menu,name=films)</action>
+			<icon>DefaultMovies.png</icon>
+		</item>
+		<item name="series">
+			<label>$VAR[Nickel_Menu_Label_series]</label>
+			<visible>!Skin.HasSetting(Nickel_Menu_Hide_series)</visible>
+			<action>RunScript(script.nickel.helper,action=nickel_menu,name=series)</action>
+			<icon>DefaultTVShows.png</icon>
+		</item>
+		<item name="tv">
+			<label>$VAR[Nickel_Menu_Label_tv]</label>
+			<visible>!Skin.HasSetting(Nickel_Menu_Hide_tv)</visible>
+			<action>RunScript(script.nickel.helper,action=nickel_menu,name=tv)</action>
+			<icon>DefaultPVRChannels.png</icon>
+		</item>
+		<item name="streaming">
+			<label>$VAR[Nickel_Menu_Label_streaming]</label>
+			<visible>!Skin.HasSetting(Nickel_Menu_Hide_streaming)</visible>
+			<action>RunScript(script.nickel.helper,action=nickel_menu,name=streaming)</action>
+			<icon>DefaultAddonVideo.png</icon>
+		</item>
+		<item name="youtube">
+			<label>$VAR[Nickel_Menu_Label_youtube]</label>
+			<visible>!Skin.HasSetting(Nickel_Menu_Hide_youtube)</visible>
+			<action>RunScript(script.nickel.helper,action=nickel_menu,name=youtube)</action>
+			<icon>DefaultAddonVideo.png</icon>
+		</item>
+		<item name="web">
+			<label>$VAR[Nickel_Menu_Label_web]</label>
+			<visible>!Skin.HasSetting(Nickel_Menu_Hide_web)</visible>
+			<action>RunScript(script.nickel.helper,action=nickel_menu,name=web)</action>
+			<icon>DefaultNetwork.png</icon>
+		</item>
+		<item name="apps">
+			<label>$VAR[Nickel_Menu_Label_apps]</label>
+			<visible>!Skin.HasSetting(Nickel_Menu_Hide_apps)</visible>
+			<action>ActivateWindow(1192)</action>
+			<icon>DefaultAddon.png</icon>
+		</item>
+	</menu>
+
+	<groupings>
+		<group name="common" label="$LOCALIZE[31417]" icon="DefaultFolder.png">
+			<shortcut name="movies" label="$LOCALIZE[342]" icon="DefaultMovies.png" visible="Library.HasContent(movies)">
+				<action>ActivateWindow(Videos,videodb://movies/titles/,return)</action>
+			</shortcut>
+			<shortcut name="sets" label="$LOCALIZE[20434]" icon="DefaultSets.png" visible="Library.HasContent(moviesets)">
+				<action>ActivateWindow(Videos,videodb://movies/sets/,return)</action>
+			</shortcut>
+			<shortcut name="tvshows" label="$LOCALIZE[20343]" icon="DefaultTVShows.png" visible="Library.HasContent(tvshows)">
+				<action>ActivateWindow(Videos,videodb://tvshows/titles/,return)</action>
+			</shortcut>
+			<shortcut name="videos" label="$LOCALIZE[3]" icon="DefaultVideo.png">
+				<action>ActivateWindow(Videos,library://video/,return)</action>
+			</shortcut>
+			<shortcut name="music" label="$LOCALIZE[2]" icon="DefaultMusicAlbums.png" visible="Library.HasContent(music)">
+				<action>ActivateWindow(Music,library://music/,return)</action>
+			</shortcut>
+			<shortcut name="pictures" label="$LOCALIZE[1]" icon="DefaultPicture.png">
+				<action>ActivateWindow(Pictures)</action>
+			</shortcut>
+			<shortcut name="favourites" label="$LOCALIZE[1036]" icon="DefaultFavourites.png">
+				<action>ActivateWindow(FavouritesBrowser)</action>
+			</shortcut>
+			<shortcut name="settings" label="$LOCALIZE[5]" icon="DefaultAddonService.png">
+				<action>ActivateWindow(Settings)</action>
+			</shortcut>
+		</group>
+		<group name="tv" label="$LOCALIZE[19020]" icon="DefaultPVRChannels.png" visible="PVR.HasTVChannels">
+			<shortcut name="tv-channels" label="$LOCALIZE[19023]" icon="DefaultPVRChannels.png">
+				<action>ActivateWindow(TVChannels)</action>
+			</shortcut>
+			<shortcut name="tv-guide" label="$LOCALIZE[19069]" icon="DefaultPVRGuide.png">
+				<action>ActivateWindow(TVGuide)</action>
+			</shortcut>
+			<content source="pvr" target="tv" folder="$LOCALIZE[19023]" />
+		</group>
+		<group name="library" label="$LOCALIZE[14022]" icon="DefaultVideo.png">
+			<content source="nodes" target="video" folder="$LOCALIZE[14236]" />
+		</group>
+		<group name="playlists" label="$LOCALIZE[136]" icon="DefaultPlaylist.png">
+			<content source="playlists" target="video" folder="$LOCALIZE[14236]" />
+		</group>
+		<group name="addons" label="$LOCALIZE[24001]" icon="DefaultAddon.png">
+			<content source="addons" target="video" folder="$LOCALIZE[1037]" />
+			<content source="addons" target="programs" folder="$LOCALIZE[10001]" />
+		</group>
+		<group name="sources" label="$LOCALIZE[20094]" icon="DefaultFolder.png">
+			<content source="sources" target="video" folder="$LOCALIZE[3]" />
+		</group>
+		<group name="favourites" label="$LOCALIZE[1036]" icon="DefaultFavourites.png">
+			<content source="favourites" />
+		</group>
+		<group name="commands" label="$ADDON[script.skinshortcuts 32057]" icon="DefaultAddonNone.png">
+			<content source="commands" />
+		</group>
+	</groupings>
+
+	<icons>
+		<source label="$LOCALIZE[20015]">browse</source>
+	</icons>
+
+	<overrides>
+		<action replace="ActivateWindow(favourites)">ActivateWindow(favouritesbrowser)</action>
+	</overrides>
+
+	<contextmenu>true</contextmenu>
+</menus>

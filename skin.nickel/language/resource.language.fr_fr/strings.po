@@ -1,0 +1,986 @@
+# Kodi Media Center language file
+# Addon Name: Nickel
+# Addon id: skin.nickel
+# Addon Provider: Acknar, d'après Copacetic de realcopacetic
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"PO-Revision-Date: 2024-07-21 11:47+0000\n"
+"Last-Translator: Christian Gade <gade@kodi.tv>\n"
+"Language-Team: French (France) <https://kodi.weblate.cloud/projects/kodi-add-ons-skins/skin-copacetic/fr_fr/>\n"
+"Language: fr_fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.6.2\n"
+
+msgctxt "#31001"
+msgid "Billboard"
+msgstr "Affiche"
+
+# Common
+
+msgctxt "#31002"
+msgid "Showcase"
+msgstr "Vitrine"
+
+# Common
+
+msgctxt "#31003"
+msgid "Strip"
+msgstr "Bandeau"
+
+# Common
+
+msgctxt "#31004"
+msgid "Grid"
+msgstr "Grille"
+
+# Common
+
+msgctxt "#31005"
+msgid "Layout"
+msgstr "Mise en page"
+
+# Common
+
+msgctxt "#31006"
+msgid "Posters"
+msgstr "Affiches"
+
+# Common
+
+msgctxt "#31007"
+msgid "Fanart"
+msgstr "Fanart"
+
+# Common
+
+msgctxt "#31008"
+msgid "Square"
+msgstr "Carré"
+
+# Common
+
+msgctxt "#31031"
+msgid "Spotlight"
+msgstr ""
+
+# Common
+
+msgctxt "#31009"
+msgid "Like song"
+msgstr "Aimer la chanson"
+
+# /16x9/Templates_Dialogs.xml, /16x9/Notifications.xml
+
+msgctxt "#31010"
+msgid "Unlike song"
+msgstr "Ne plus aimer la chanson"
+
+# /16x9/Templates_Dialogs.xml, /16x9/Content_Infoscreens.xml
+
+msgctxt "#31011"
+msgid "Create radio station"
+msgstr "Créer une station"
+
+# /16x9/Content_Viewtype_Options.xml
+
+msgctxt "#31013"
+msgid "Order"
+msgstr "Ordre"
+
+# /16x9/Content_Viewtype_Options.xml
+
+msgctxt "#31100"
+msgid "Ends"
+msgstr "Prend fin"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31102"
+msgid "Credit"
+msgstr "Générique de fin"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31105"
+msgid "8K"
+msgstr "8K"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31106"
+msgid "4K"
+msgstr "4K"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31107"
+msgid "Dolby Vision"
+msgstr "Dolby Vision"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31108"
+msgid "HDR"
+msgstr "HDR"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31109"
+msgid "Ultra HD"
+msgstr "Ultra HD"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31110"
+msgid "Full HD"
+msgstr "Full HD"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31111"
+msgid "HD"
+msgstr "HD"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31112"
+msgid "SD"
+msgstr "SD"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31113"
+msgid "HLG"
+msgstr "HLG"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31114"
+msgid "mins"
+msgstr "mins"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31115"
+msgid "pics"
+msgstr "images"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31116"
+msgid "pic"
+msgstr "image"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31200"
+msgid "Continue watching"
+msgstr "Continuer à regarder"
+
+# /16x9/Components_Settings.xml
+# /16x9/Templates_Widgets.xml
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31201"
+msgid "Next up"
+msgstr "A suivre"
+
+# /16x9/Components_Settings.xml
+# /16x9/Templates_Widgets.xml
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31202"
+msgid "Latest movies"
+msgstr "Derniers films"
+
+# /16x9/Components_Settings.xml
+# /16x9/Templates_Widgets.xml
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31203"
+msgid "Latest TV shows"
+msgstr "Dernières séries TV"
+
+# /16x9/Components_Settings.xml
+# /16x9/Templates_Widgets.xml
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31204"
+msgid "Random movies"
+msgstr "Films aléatoires"
+
+# /16x9/Components_Settings.xml
+# /16x9/Templates_Widgets.xml
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31205"
+msgid "Random TV shows"
+msgstr "Séries TV au hasard"
+
+# /16x9/Components_Settings.xml
+# /16x9/Templates_Widgets.xml
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31206"
+msgid "Latest albums"
+msgstr "Derniers albums"
+
+# /16x9/Components_Settings.xml
+# /16x9/Templates_Widgets.xml
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31207"
+msgid "Recently played albums"
+msgstr "Albums joués récemment"
+
+# /16x9/Components_Settings.xml
+# /16x9/Templates_Widgets.xml
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31208"
+msgid "Random albums"
+msgstr "Albums aléatoires"
+
+# /16x9/Components_Settings.xml
+# /16x9/Templates_Widgets.xml
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31209"
+msgid "Liked songs"
+msgstr "Chansons favorites"
+
+# /16x9/Components_Settings.xml, 16x9/Content_Settings.xml
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31210"
+msgid "Custom"
+msgstr "Sur mesure"
+
+# /16x9/Templates_Widgets.xml
+
+msgctxt "#31211"
+msgid "More"
+msgstr "Plus"
+
+# /16x9/Templates_Widgets.xml
+
+msgctxt "#31212"
+msgid "Most played"
+msgstr "Les plus joués"
+
+# /16x9/Templates_Widgets.xml
+
+msgctxt "#31214"
+msgid "Similar artists"
+msgstr "Artistes similaires"
+
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31215"
+msgid "Similar songs"
+msgstr "Chansons similaires"
+
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31219"
+msgid "More from"
+msgstr "Plus de"
+
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31220"
+msgid "More soundtracks"
+msgstr "Plus de pistes audios"
+
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31221"
+msgid "Similar albums"
+msgstr "Albums similaires"
+
+# /16x9/Variables_Labels_Widgets.xml
+
+msgctxt "#31301"
+msgid "Stop"
+msgstr "Arrêter"
+
+# /16x9/Content_OSD.xml
+
+msgctxt "#31302"
+msgid "Rewind"
+msgstr "Retour rapide"
+
+# /16x9/Content_OSD.xml
+
+msgctxt "#31303"
+msgid "Forward"
+msgstr "Avance"
+
+# /16x9/Content_OSD.xml
+
+msgctxt "#31304"
+msgid "Rating"
+msgstr "Classement"
+
+# /16x9/Content_OSD.xml
+
+msgctxt "#31305"
+msgid "Playlist"
+msgstr "Liste de lecture"
+
+# /16x9/Notifications.xml
+
+msgctxt "#31306"
+msgid "Fullscreen"
+msgstr "Plein écran"
+
+# /16x9/Templates_MyPVR.xml
+
+msgctxt "#31308"
+msgid "Timeshift"
+msgstr ""
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31309"
+msgid "Jump to"
+msgstr ""
+
+# ########################################################################################################
+# ########################################################################################################
+# /16x9/Content_Settings.xml
+
+msgctxt "#31502"
+msgid "Build out your home screen with up to nine fully customisable widgets."
+msgstr "Construisez votre écran d'accueil avec neuf widgets personnalisables."
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31410"
+msgid "Choose accent colour"
+msgstr "Choix de la couleur contraste"
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31412"
+msgid "Recommended Kodi settings for Nickel"
+msgstr "Configuration Kodi recommandée pour Nickel"
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31413"
+msgid "Nickel recommends changing the following Kodi settings for optimal user experience. Disable settings if you wish to keep their current value. Faded settings are disabled and show the current value."
+msgstr "Nickel recommande de modifier les paramètres Kodi suivants pour une expérience utilisateur optimale. Désactivez les paramètres si vous souhaitez conserver leur valeur actuelle. Les paramètres estompés sont désactivés et affichent la valeur actuelle."
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31414"
+msgid "These will not be changed."
+msgstr "Ceux-ci ne seront pas modifiés."
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31417"
+msgid "Home menu"
+msgstr "Menu d'accueil"
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31426"
+msgid "Limit background slideshow artwork to..."
+msgstr "Limiter les illustrations du diaporama d'arrière-plan à..."
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31445"
+msgid "Widget"
+msgstr "Widget"
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31489"
+msgid "Configure widgets"
+msgstr "Configurer les widgets"
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31701"
+msgid "Movement"
+msgstr ""
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31496"
+msgid "Spotlight content with auto scroll"
+msgstr ""
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31596"
+msgid "Widget will move forward one place every 10 seconds while system is idle. When combined with trailer autoplay option below to allow for each item's trailer to be played automatically as soon as the previous trailer is finished while system is idle."
+msgstr ""
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31467"
+msgid "Automatically play trailers for movies or tv shows in this widget"
+msgstr ""
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31567"
+msgid "Trailers will be played back automatically from any widgets showing movies or tv shows. Enable 'Spotlight content with auto scroll' option above to create a dynamic playlist of trailers for all items in the widget. Set delay in seconds before trailer playback starts under Extras > Trailer autoplay"
+msgstr ""
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31476"
+msgid "Enable clearlogos"
+msgstr ""
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31498"
+msgid "Prefer keyart for poster views"
+msgstr ""
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31598"
+msgid "Remember 'keyart' is a custom art type. To ensure it is fetched locally or remotely by scrapers, make sure 'keyart' is included in your art type whitelists for movies and / or tv shows. You can do this by choosing 'Recommended Kodi Settings' under Nickel > General, or by navigating to Settings > Media > Videos > Artwork."
+msgstr ""
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31499"
+msgid "Prefer landscape art for fanart views"
+msgstr ""
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31599"
+msgid "Remember 'landscape' is a custom art type. To ensure it is fetched locally or remotely by scrapers, make sure 'landscape' is included in your art type whitelists for movies and / or tv shows. You can do this by choosing 'Recommended Kodi Settings' under Nickel > General, or by navigating to Settings > Media > Videos > Artwork."
+msgstr ""
+
+# /16x9/Content_Settings.xml
+
+msgctxt "#31477"
+msgid "Prefer thumbnails for episodes instead of tv show fanart"
+msgstr ""
+
+# Views
+# /16x9/Content_Settings.xml
+
+msgctxt "#31472"
+msgid "Nickel"
+msgstr "Nickel"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31473"
+msgid "Pause"
+msgstr "Pause"
+
+# /16x9/Variables_Labels_Media.xml
+
+msgctxt "#31474"
+msgid "Auto-update"
+msgstr "Mise à jour automatique"
+
+# ########################################################################################################
+# ########################################################################################################
+# /16x9/Content.xml
+
+msgctxt "#31600"
+msgid "Match"
+msgstr "Correspondance"
+
+# /16x9/Content.xml
+
+msgctxt "#31601"
+msgid "Limit"
+msgstr "Limite"
+
+# /16x9/Content.xml
+
+msgctxt "#31602"
+msgid "Sort"
+msgstr "Tri"
+
+# /16x9/Content.xml
+
+msgctxt "#31603"
+msgid "Direction"
+msgstr "Direction"
+
+# /16x9/Content.xml
+
+msgctxt "#31604"
+msgid "System"
+msgstr "Système"
+
+# /16x9/Content.xml
+
+msgctxt "#31605"
+msgid "Video codec"
+msgstr "Codec vidéo"
+
+# /16x9/Content.xml
+
+msgctxt "#31606"
+msgid "Video resolution"
+msgstr "Résolution vidéo"
+
+# /16x9/Content.xml
+
+msgctxt "#31607"
+msgid "Video aspect ratio"
+msgstr "Ratio vidéo"
+
+# /16x9/Content.xml
+
+msgctxt "#31608"
+msgid "Audio codec"
+msgstr "Codec audio"
+
+# /16x9/Content.xml
+
+msgctxt "#31609"
+msgid "Audio channels"
+msgstr "Chaînes audio"
+
+# /16x9/Content.xml
+
+msgctxt "#31610"
+msgid "Audio bitrate"
+msgstr "Débit Audio"
+
+# /16x9/Content.xml
+
+msgctxt "#31611"
+msgid "Memory"
+msgstr "Mémoire"
+
+# /16x9/Content.xml
+
+msgctxt "#31612"
+msgid "CPU"
+msgstr "CPU"
+
+# /16x9/Content.xml
+
+msgctxt "#31613"
+msgid "Video decoder"
+msgstr "Décodeur vidéo"
+
+# /16x9/Content.xml
+
+msgctxt "#31614"
+msgid "Pixel format"
+msgstr "Format de pixel"
+
+# /16x9/Content.xml
+
+msgctxt "#31615"
+msgid "Screen resolution"
+msgstr "Résolution de l'écran"
+
+# /16x9/Content.xml
+
+msgctxt "#31616"
+msgid "System rendering speed"
+msgstr "Vitesse de rendu système"
+
+# /16x9/Content.xml
+
+msgctxt "#31617"
+msgid "System memory usage"
+msgstr "Mémoire système utilisée"
+
+# /16x9/Content.xml
+
+msgctxt "#31618"
+msgid "System CPU usage"
+msgstr "Usage CPU du système"
+
+# /16x9/DialogPlayerProcessInfo.xml
+
+msgctxt "#31619"
+msgid "PVR"
+msgstr "PVR"
+
+# /16x9/DialogPlayerProcessInfo.xml
+
+msgctxt "#31620"
+msgid "Media"
+msgstr "Médias"
+
+# /16x9/DialogPlayerProcessInfo.xml
+
+msgctxt "#31621"
+msgid "Player"
+msgstr "Lecteur"
+
+# /16x9/DialogPlayerProcessInfo.xml
+
+msgctxt "#31637"
+msgid "channels in"
+msgstr ""
+
+# /16x9/MyPVRChannels.xml
+
+msgctxt "#31622"
+msgid "items"
+msgstr "éléments"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31623"
+msgid "item"
+msgstr "Objet"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31625"
+msgid "No items"
+msgstr "Aucun élément"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31626"
+msgid "songs"
+msgstr "chansons"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31627"
+msgid "song"
+msgstr "chanson"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31628"
+msgid "No songs added"
+msgstr "Acune chanson ajoutée"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31630"
+msgid "On first entry"
+msgstr "A la première entrée"
+
+# /16x9/VideoOSDBookmarks.xml
+
+msgctxt "#31900"
+msgid "Who's watching?"
+msgstr "Qui regarde ?"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31901"
+msgid "Good evening"
+msgstr "Bonsoir à tous"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31902"
+msgid "Good afternoon"
+msgstr "Bonjour à tous"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31903"
+msgid "Good morning"
+msgstr "Bonjour à tous"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31904"
+msgid "Happy New Year"
+msgstr "Bonne année"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31905"
+msgid "Happy National Popcorn Day"
+msgstr "Bonne fête du pop-corn"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31906"
+msgid "Happy Global Movie Day"
+msgstr "Bonne journée mondiale du cinéma"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31907"
+msgid "Happy Baftas Day"
+msgstr "Joyeuse journée des Baftas"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31908"
+msgid "Happy International Women's Day"
+msgstr "Joyeuse journée internationale de la femme"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31909"
+msgid "Happy Razzies Day"
+msgstr "Joyeuse journée des Razzies"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31910"
+msgid "Happy Oscars Day"
+msgstr "Joyeuse journée des Oscars"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31911"
+msgid "Happy Xmas"
+msgstr "Joyeux Noël"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31912"
+msgid "Ramadan Mubarak"
+msgstr "Bon Ramadan"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31913"
+msgid "Eid Mubarak"
+msgstr "Bonne fête de l'Aïd"
+
+# /16x9/Variables_Labels_Windows.xml
+
+msgctxt "#31914"
+msgid "Happy Earth Day"
+msgstr "Bonne journée de la Terre"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31487"
+#~ msgid "Background panel opacity (%)"
+#~ msgstr "Opacité du panneau d'arrière-plan (%)"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31420"
+#~ msgid "Background service"
+#~ msgstr "Service d'arrière-plan"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31524"
+#~ msgid "Adjust the amount of contrast required between the background and the flag colour. Raising the bottom threshold means only lighter colours will be accepted on dark backgrounds. Lowering the top threshold means only darker colours can be used on light backgrounds. Avoids dark flags on dark backgrounds or light flags on light backgrounds. Default range: 65 - 460."
+#~ msgstr "Ajustez le niveau de contraste requis entre l'arrière-plan et la couleur du drapeau. En augmentant le seuil inférieur, seules les couleurs claires seront acceptées sur les fonds sombres. En abaissant le seuil supérieur, seules les couleurs plus foncées peuvent être utilisées sur des fonds clairs. Cela permet d'éviter les drapeaux sombres sur les fonds sombres ou les drapeaux clairs sur les fonds clairs. Plage par défaut : 65 - 460."
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31427"
+#~ msgid "Background slideshow speed (seconds)"
+#~ msgstr "Vitesse du diaporama d'arrière-plan (secondes)"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31428"
+#~ msgid "Prefer keyart for poster views"
+#~ msgstr "Préférer le visuel promotionnel pour la vue affiche"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31528"
+#~ msgid "Keyart is a custom art type. To ensure it is fetched locally or remotely by scrapers, make sure 'keyart' is included in your art type whitelists for movies and / or tv shows. You can do this by choosing 'Recommended Kodi Settings' at the top of this menu, or by navigating to Settings > Media > Videos > Artwork."
+#~ msgstr "Le visuel promotionnel est un type de presentation personnalisé. Pour s'assurer qu'il est récupéré localement ou à distance par les collecteurs, assurez-vous que \"keyart\" est inclus dans vos listes blanches de types d'art pour les films et / ou les émissions de télévision. Vous pouvez le faire en choisissant \"Paramètres Kodi recommandés\" en haut de ce menu, ou en naviguant vers Paramètres > Médias > Vidéos > Artwork."
+
+# Home
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31429"
+#~ msgid "Enable home screen widgets"
+#~ msgstr "Activer le widgets de l'écran d'accueil"
+
+# /16x9/Variables_Labels_Media.xml
+#~ msgctxt "#31476"
+#~ msgid "Enable clearlogos for home screen widgets"
+#~ msgstr "Activer les clearlogos sur le widget de l'écran d'accueil"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31440"
+#~ msgid "Set brightness of background artwork (%)"
+#~ msgstr "Régler la luminosité de l'arrière-plan (%)"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31444"
+#~ msgid "Hide clock"
+#~ msgstr "Caher l'horloge"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31545"
+#~ msgid "Click on a widget to expand it, use the arrows to reposition it, or select the cross to remove it. Empty widgets can be reset to skin defaults by clicking the reset button."
+#~ msgstr "Cliquez sur un widget pour le développer, utilisez les flèches pour le repositionner ou sélectionnez la croix pour le supprimer. Les widgets vides peuvent être réinitialisés aux valeurs par défaut de l'habillage en cliquant sur le bouton de réinitialisation."
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31477"
+#~ msgid "Prefer thumbnails for episodes instead of show fanart"
+#~ msgstr "Préférer les vignettes d'épisodes aux fanarts"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31482"
+#~ msgid "Small"
+#~ msgstr "Petit"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31483"
+#~ msgid "Large"
+#~ msgstr "Grand"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31467"
+#~ msgid "Play trailers for home widget movies and tv shows"
+#~ msgstr "Lire les bandes-annonces de films et d'émissions de TV sur le widget d'acceuil"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31567"
+#~ msgid "Trailers will be played back automatically from any widgets showing movies or tv shows. Trailers cannot be played back from episodes currently."
+#~ msgstr "Les bandes-annonces seront lues automatiquement à partir de n'importe quel widget présentant des films ou des émissions de télévision. Les bandes-annonces ne peuvent pas être lues à partir d'épisodes pour le moment."
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31468"
+#~ msgid "Play trailers for movies in video library"
+#~ msgstr "Lire les bandes-annonces des films de la vidéothèque"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31568"
+#~ msgid "Trailer autoplay can be quickly toggled on/off from the options menu within the video library."
+#~ msgstr "La lecture automatique des bandes-annonces peut être activée/désactivée rapidement à partir du menu d'options de la vidéothèque."
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31469"
+#~ msgid "Play trailers for tv shows in video library"
+#~ msgstr "Lire les bandes-annonces des émissions télévisées dans la vidéothèque"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31471"
+#~ msgid "Enable fanart display for Grid view in pictures window"
+#~ msgstr "Activation de l'affichage des fanarts pour la vue grille dans la fenêtre images"
+
+# ########################################################################################################
+# ########################################################################################################
+# /16x9/Content_Settings.xml
+# /16x9/Variables_Labels_Windows.xml
+#~ msgctxt "#31701"
+#~ msgid "BBFC (UK)"
+#~ msgstr "BBFC (UK)"
+
+# /16x9/Content_Settings.xml
+# /16x9/Variables_Labels_Windows.xml
+#~ msgctxt "#31702"
+#~ msgid "MPAA / TV-PG (US / others)"
+#~ msgstr "MPAA / TV-PG (USA)"
+
+# /16x9/Content_Settings.xml
+# /16x9/Variables_Labels_Windows.xml
+#~ msgctxt "#31703"
+#~ msgid "ACB (Australia)"
+#~ msgstr "ACB (Australie)"
+
+# /16x9/Content_Settings.xml
+# /16x9/Variables_Labels_Windows.xml
+#~ msgctxt "#31704"
+#~ msgid "CHVRS / CBSC (Canada)"
+#~ msgstr "CHVRS / CBSC (Canada)"
+
+# /16x9/Content_Settings.xml
+# /16x9/Variables_Labels_Windows.xml
+#~ msgctxt "#31705"
+#~ msgid "DJCTQ (Brazil)"
+#~ msgstr "DJCTQ (Brézil)"
+
+# /16x9/Content_Settings.xml
+# /16x9/Variables_Labels_Windows.xml
+#~ msgctxt "#31706"
+#~ msgid "EIRIN (Japan)"
+#~ msgstr "EIRIN (Japon)"
+
+# /16x9/Content_Settings.xml
+# /16x9/Variables_Labels_Windows.xml
+#~ msgctxt "#31707"
+#~ msgid "FSK (Austria / Germany / Switzerland)"
+#~ msgstr "FSK (Autriche / Allemagne / Suisse)"
+
+# /16x9/Content_Settings.xml
+# /16x9/Variables_Labels_Windows.xml
+#~ msgctxt "#31708"
+#~ msgid "IFCO (Ireland)"
+#~ msgstr "IFCO (Ireland)"
+
+# /16x9/Content_Settings.xml
+# /16x9/Variables_Labels_Windows.xml
+#~ msgctxt "#31709"
+#~ msgid "KIJKWIJZER (Luxembourg / Netherlands)"
+#~ msgstr "KIJKWIJZER (Luxembourg / Holland)"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31449"
+#~ msgid "Dim artwork for watched items"
+#~ msgstr "Atténuer les visuels des éléments visionnés"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31450"
+#~ msgid "Checkmarks for watched items"
+#~ msgstr "Cochez les éléments visionnés"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31441"
+#~ msgid "Add movement"
+#~ msgstr "Ajouter du mouvement"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31500"
+#~ msgid "Configure your Copacetic theme, menus and the background art service."
+#~ msgstr "Configurez votre thème Copacetic, vos menus et le service d'art d'arrière-plan."
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31525"
+#~ msgid "Fanarts are fetched from your library and displayed in a slideshow by Copacetic as a background service. The service only runs when the slideshow is visible. Disable to improve performance."
+#~ msgstr "Les fanarts sont extraits de votre bibliothèque et affichés dans un diaporama par Copacetic en tant que service d'arrière-plan. Le service ne fonctionne que lorsque le diaporama est visible. Désactivez-le pour améliorer les performances."
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31526"
+#~ msgid "Choose to include only fanarts from the selected sections of your library in the background slideshow."
+#~ msgstr "Choisissez de n'inclure dans le diaporama d'arrière-plan que les fanarts des sections sélectionnées de votre bibliothèque."
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31535"
+#~ msgid "Choose from one of the slideshows run by Copacetic as a background service, or select your own custom path/playlist."
+#~ msgstr "Choisissez l'un des diaporamas gérés par Copacetic en arrière-plan, ou sélectionnez votre propre chemin/liste de lecture."
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31487"
+#~ msgid "Background panel opacity"
+#~ msgstr "Opacité du panneau d'arrière-plan"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31412"
+#~ msgid "Recommended Kodi settings"
+#~ msgstr "Réglage Kodi recommandés"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31425"
+#~ msgid "Enable background slideshows"
+#~ msgstr "Activer le diaporama d'arrière-plan"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31433"
+#~ msgid "Override home menu backgrounds"
+#~ msgstr "Remplacer les arrière-plans de l'écran d'accueil"
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31533"
+#~ msgid "Set a global override for all default home menu shortcut slideshows or any backgrounds you configured for individual shortcuts in 'Home menu' settings under General > Menus. Choose from the preselected or custom global overrides below."
+#~ msgstr "Définissez une priorité globale pour tous les diaporamas par défaut des raccourcis du menu d'accueil ou pour tous les arrière-plans que vous avez configurés pour les raccourcis individuels dans les paramètres du \"Menu d'accueil\" sous Général > Menus. Choisissez parmi les options globales présélectionnées ou personnalisées ci-dessous."
+
+# /16x9/Content_Settings.xml
+#~ msgctxt "#31534"
+#~ msgid "Make sure to enable background slideshows in General > Background Service for more slideshow options to choose from, or select your own custom path/playlist below."
+#~ msgstr "Veillez à activer les diaporamas en arrière-plan dans Général > Service d'arrière-plan pour disposer d'un plus grand choix de diaporamas, ou sélectionnez votre propre chemin/liste de lecture ci-dessous."

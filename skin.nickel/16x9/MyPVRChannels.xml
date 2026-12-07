@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nickel : chaînes TV (liste, aperçu en direct, programme en cours et suivant), vue 524. -->
+<window>
+	<!-- tvchannels / radiochannels -->
+	<defaultcontrol always="true">524</defaultcontrol>
+	<backgroundcolor>nickel_bg</backgroundcolor>
+	<views>524</views>
+	<onload>ClearProperty(nickel_tv_tried,home)</onload>
+	<!-- logos à texte noir : copies en blanc préparées par le helper (Nickel_TV.xml, Nickel_TV_Logo_White) -->
+	<onload>RunScript(script.nickel.helper,action=nickel_tv_logos)</onload>
+	<!-- l'aperçu en direct s'arrête quand on quitte l'onglet TV (sauf vers le plein écran ou le guide) -->
+	<onunload condition="Pvr.IsPlayingTv + !Window.Next(fullscreenvideo) + !Window.Next(tvguide) + !Window.Next(videoosd) + !Window.Next(pvrguideinfo)">PlayerControl(Stop)</onunload>
+	<controls>
+		<include content="Nickel_TV_View" />
+	</controls>
+</window>

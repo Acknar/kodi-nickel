@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+	<include name="Simple_ListIcon">
+		<param name="id" default="6300" />
+		<param name="visible" default="true" />
+		<param name="left" default="0" />
+		<param name="top" default="0" />
+		<param name="width" default="100%" />
+		<param name="height" default="100%" />
+		<param name="texture" default="$INFO[ListItem.Art(thumb)]" />
+		<param name="fallback" default="flags/blank.png" />
+		<param name="fade_diffuse_override" default="false" />
+		<param name="align" default="center" />
+		<param name="aligny" default="center" />
+		<param name="aspectratio" default="scale" />
+		<param name="fadetime" default="0" />
+		<param name="colordiffuse" default="ffffffff" />
+		<definition>
+			<control type="image" id="$PARAM[id]">
+				<nested />
+				<visible>$PARAM[visible]</visible>
+				<include content="Dialog_Over_Artwork_Fadediffuse_Animation" condition="!$PARAM[fade_diffuse_override]" />
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<aspectratio align="$PARAM[align]" aligny="$PARAM[aligny]">$PARAM[aspectratio]</aspectratio>
+				<texture colordiffuse="$PARAM[colordiffuse]" fallback="$PARAM[fallback]" background="true">$PARAM[texture]</texture>
+				<fadetime>$PARAM[fadetime]</fadetime>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Artwork -->	
+
+	<!-- Components-->
+
+</includes>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+	<!-- Values -->
+
+	<variable name="Nickel_Divider_Bold">
+		<value>[B][COLOR $VAR[Accent_Color]]/[/COLOR][/B]</value>
+	</variable>
+
+	<variable name="Nickel_Divider_Bold_Dominant">
+		<value>[B][COLOR $VAR[Accent_Color]]/[/COLOR][/B]</value>
+	</variable>
+
+	<!-- Containers -->
+	<variable name="6_ListItem_Label_Divider">
+		<value condition="!String.IsEmpty(Container(6).ListItem.Label)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="6_ListItem_Label2_Divider">
+		<value condition="!String.IsEmpty(Container(6).ListItem.Label2)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+
+	<variable name="3100_NumItems_Divider_Bold">
+		<value condition="!String.IsEmpty(Container(3100).NumItems)">$VAR[Nickel_Divider_Bold_Dominant]</value>
+	</variable>
+
+	<!-- Addons -->
+	<variable name="ListItem_AddonCreator_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.AddonCreator)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_AddonVersion_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.AddonVersion)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	
+	<!-- ListItems -->
+	<variable name="ListItem_Album_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.Album)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_Appearances_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.Appearances)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_Artist_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.Artist)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_Duration_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.Duration)">$VAR[Nickel_Divider_Bold_Dominant]</value>
+	</variable>
+	<variable name="ListItem_Endtime_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.Endtime)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_Label2_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.Label2)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_PictureByline_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.PictureByline)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_PictureResolution_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.PictureResolution)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_Premiered_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.Premiered)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_Season_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.Season)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_Size_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.Size)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_SortLetter_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.SortLetter)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+	<variable name="ListItem_Year_Divider_Bold">
+		<value condition="!String.IsEmpty(ListItem.Year)">$VAR[Nickel_Divider_Bold_Dominant]</value>
+	</variable>
+
+	<!-- PVR -->
+
+	<!-- Player -->
+
+	<!-- Window Properties -->
+	<variable name="Window_Property_Season_Divider_Bold">
+		<value condition="!String.IsEmpty(Window.Property(season))">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+
+	<!-- Viewtypes -->
+
+	<!-- Resolution / Codec details -->
+
+	<variable name="Resolution_Label_50_Divider_Bold">
+		<value condition="!String.IsEmpty(Container(50).ListItem.VideoResolution) | String.Contains(Container(50).ListItem.FileNameAndPath,4320p) | String.Contains(Container(50).ListItem.FileNameAndPath,2160p) | String.Contains(Container(50).ListItem.FileNameAndPath,1080p) | String.Contains(Container(50).ListItem.FileNameAndPath,720p)">$VAR[Nickel_Divider_Bold]</value>
+	</variable>
+
+	<variable name="AudioCodec_Label_50_Divider_Bold">
+		<value condition="!String.IsEmpty(Container(50).ListItem.AudioCodec)">$VAR[Nickel_Divider_Bold]</value>
+	</variable> 
+
+</includes>

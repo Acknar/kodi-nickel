@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : accueil (maquettes v3 01, 01b, 01d).
+	- Fond = dernier titre vu (1er élément de la rangée « Reprendre », 4600), sinon diaporama Copacetic.
+	- Accueil minimal : menu centré (3000) sur une bande sombre, chevron bas, icônes en haut à droite (Haut).
+	- Bas : le menu remonte en haut à gauche, infos du titre + rangée « Reprendre » (4600).
+	- Bas encore : action de l'entrée de menu sélectionnée (bibliothèque).
+-->
+<includes>
+
+	<variable name="Nickel_Row_Thumb">
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value>$INFO[ListItem.Art(poster)]</value>
+	</variable>
+	<variable name="Nickel_Row_Label">
+		<value condition="!String.IsEmpty(ListItem.Property(nickel_nolabel))"></value>
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>
+		<value>$INFO[ListItem.Title]</value>
+	</variable>
+	<variable name="Nickel_Row_Label2">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S, / ]$INFO[ListItem.Episode,É]</value>
+		<value>$INFO[ListItem.Year]</value>
+	</variable>
+
+	<!-- menu principal : libellé choisi par l'utilisateur (Paramètres → Menu principal), sinon le nom d'origine -->
+	<variable name="Nickel_Menu_Label_films">
+		<value condition="!String.IsEmpty(Skin.String(Nickel_Menu_Label_films))">$INFO[Skin.String(Nickel_Menu_Label_films)]</value>
+		<value>Films</value>
+	</variable>
+	<variable name="Nickel_Menu_Label_series">
+		<value condition="!String.IsEmpty(Skin.String(Nickel_Menu_Label_series))">$INFO[Skin.String(Nickel_Menu_Label_series)]</value>
+		<value>Séries</value>
+	</variable>
+	<variable name="Nickel_Menu_Label_tv">
+		<value condition="!String.IsEmpty(Skin.String(Nickel_Menu_Label_tv))">$INFO[Skin.String(Nickel_Menu_Label_tv)]</value>
+		<value>TV</value>
+	</variable>
+	<variable name="Nickel_Menu_Label_streaming">
+		<value condition="!String.IsEmpty(Skin.String(Nickel_Menu_Label_streaming))">$INFO[Skin.String(Nickel_Menu_Label_streaming)]</value>
+		<value>Streaming</value>
+	</variable>
+	<variable name="Nickel_Menu_Label_youtube">
+		<value condition="!String.IsEmpty(Skin.String(Nickel_Menu_Label_youtube))">$INFO[Skin.String(Nickel_Menu_Label_youtube)]</value>
+		<value>YouTube</value>
+	</variable>
+	<variable name="Nickel_Menu_Label_web">
+		<value condition="!String.IsEmpty(Skin.String(Nickel_Menu_Label_web))">$INFO[Skin.String(Nickel_Menu_Label_web)]</value>
+		<value>Web</value>
+	</variable>
+	<variable name="Nickel_Menu_Label_apps">
+		<value condition="!String.IsEmpty(Skin.String(Nickel_Menu_Label_apps))">$INFO[Skin.String(Nickel_Menu_Label_apps)]</value>
+		<value>Apps</value>
+	</variable>
+	<variable name="Nickel_Menu_State_films">
+		<value condition="Skin.HasSetting(Nickel_Menu_Hide_films)">Masqué</value>
+		<value>Affiché</value>
+	</variable>
+	<variable name="Nickel_Menu_State_series">
+		<value condition="Skin.HasSetting(Nickel_Menu_Hide_series)">Masqué</value>
+		<value>Affiché</value>
+	</variable>
+	<variable name="Nickel_Menu_State_tv">
+		<value condition="Skin.HasSetting(Nickel_Menu_Hide_tv)">Masqué</value>
+		<value>Affiché</value>
+	</variable>
+	<variable name="Nickel_Menu_State_streaming">
+		<value condition="Skin.HasSetting(Nickel_Menu_Hide_streaming)">Masqué</value>
+		<value>Affiché</value>
+	</variable>
+	<variable name="Nickel_Menu_State_youtube">
+		<value condition="Skin.HasSetting(Nickel_Menu_Hide_youtube)">Masqué</value>
+		<value>Affiché</value>
+	</variable>
+	<variable name="Nickel_Menu_State_web">
+		<value condition="Skin.HasSetting(Nickel_Menu_Hide_web)">Masqué</value>
+		<value>Affiché</value>
+	</variable>
+	<variable name="Nickel_Menu_State_apps">
+		<value condition="Skin.HasSetting(Nickel_Menu_Hide_apps)">Masqué</value>
+		<value>Affiché</value>
+	</variable>
+	<!-- fond photo de l'accueil : dès qu'une rangée de l'accès rapide (hors Récent, des logos de chaînes) a un élément -->
+	<expression name="Nickel_Has_Resume">Integer.IsGreater(Container(4600).NumItems,0) | Integer.IsGreater(Container(4601).NumItems,0) | Integer.IsGreater(Container(4602).NumItems,0)</expression>
+	<expression name="Nickel_Home_Minimal">[Control.HasFocus(4412) | Control.HasFocus(4409) | Control.HasFocus(3000) | Control.HasFocus(4201) | Control.HasFocus(4410) | Control.HasFocus(4411)]</expression>
+
+	<!-- Fond : dernier titre vu, net et assombri ; masque le diaporama Copacetic s'il y a un titre en cours -->
+	<include name="Nickel_Home_Background">
+		<control type="group">
+			<visible>$EXP[Nickel_Has_Resume] + !$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible]</visible>
+			<animation effect="fade" start="0" end="100" time="400">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="300">Hidden</animation>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>Nickel_Background_Fade</fadetime>
+				<texture background="true">$VAR[Nickel_Home_Background]</texture>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="59000000">nickel/white.png</texture>
+			</control>
+			<!-- dégradés gauche et bas, seulement dans « Reprendre » (lisibilité des infos et de la rangée) -->
+			<control type="group">
+				<visible>$EXP[Nickel_Home_Rows_Focus]</visible>
+				<animation effect="fade" start="0" end="100" time="400">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="300">Hidden</animation>
+				<control type="image">
+					<width>1350</width>
+					<height>1080</height>
+					<texture colordiffuse="F50C0C0B">nickel/gradient_left.png</texture>
+				</control>
+				<control type="image">
+					<top>430</top>
+					<width>1920</width>
+					<height>650</height>
+					<texture colordiffuse="FA0C0C0B">nickel/gradient_bottom.png</texture>
+				</control>
+			</control>
+		</control>
+		<!-- dégradé haut : horloge et icônes lisibles sur une image claire -->
+		<control type="image">
+			<width>1920</width>
+			<height>216</height>
+			<texture colordiffuse="D20C0C0B">nickel/gradient_top.png</texture>
+		</control>
+	</include>
+
+	<!-- Bande sombre douce derrière le menu centré -->
+	<include name="Nickel_Home_Band">
+		<control type="image">
+			<centertop>50%</centertop>
+			<width>1920</width>
+			<height>300</height>
+			<texture colordiffuse="BE0C0C0B">nickel/band.png</texture>
+			<visible>$EXP[Nickel_Home_Minimal]</visible>
+			<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+		</control>
+	</include>
+
+	<!-- Horloge simple + icônes recherche / paramètres / marche-arrêt (Haut depuis le menu) -->
+	<include name="Nickel_Home_Top">
+		<control type="label">
+			<right>80</right>
+			<top>48</top>
+			<width>240</width>
+			<height>64</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>Nickel_Clock</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$INFO[System.Time]</label>
+			<visible>!$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible] + !Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+		</control>
+		<control type="group">
+			<!-- accueil minimal et accès rapide (maquette v3 22) : loupe, paramètres, arrêt à côté de l'horloge -->
+			<visible>[$EXP[Nickel_Home_Minimal] | $EXP[Nickel_Home_Rows_Focus]] + !$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible] + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+			<animation effect="fade" start="0" end="100" time="300">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+			<control type="button" id="4409">
+				<description>Recherche</description>
+				<left>1464</left>
+				<top>57</top>
+				<width>46</width>
+				<height>46</height>
+				<texturenofocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_search.png</texturenofocus>
+				<texturefocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_search_bold.png</texturefocus>
+				<animation effect="zoom" start="100" end="130" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="130" end="100" center="auto" time="150">Unfocus</animation>
+				<onclick>SetProperty(globalsearch_focusing,true,home)</onclick>
+				<onclick>RunScript(script.nickel.helper,action=globalsearch_input,mode=)</onclick>
+				<onclick>SetFocus(3000)</onclick>
+				<onright>4410</onright>
+				<!-- plus rien au-dessus : Haut met en veille (écran de veille de Kodi, Paramètres → Écran de veille) -->
+				<onup>RunScript(script.nickel.helper,action=nickel_screensaver)</onup>
+				<ondown>3000</ondown>
+			</control>
+			<control type="button" id="4410">
+				<description>Paramètres</description>
+				<left>1550</left>
+				<top>57</top>
+				<width>46</width>
+				<height>46</height>
+				<texturenofocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_settings.png</texturenofocus>
+				<texturefocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_settings_bold.png</texturefocus>
+				<animation effect="zoom" start="100" end="130" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="130" end="100" center="auto" time="150">Unfocus</animation>
+				<onclick>ActivateWindow(1197)</onclick>
+				<onleft>4409</onleft>
+				<onright>4411</onright>
+				<!-- plus rien au-dessus : Haut met en veille (écran de veille de Kodi, Paramètres → Écran de veille) -->
+				<onup>RunScript(script.nickel.helper,action=nickel_screensaver)</onup>
+				<ondown>3000</ondown>
+			</control>
+			<control type="button" id="4411">
+				<description>Marche / arrêt</description>
+				<left>1636</left>
+				<top>57</top>
+				<width>46</width>
+				<height>46</height>
+				<texturenofocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_power.png</texturenofocus>
+				<texturefocus colordiffuse="$VAR[Light_Color]">nickel/icons/osd_power_bold.png</texturefocus>
+				<animation effect="zoom" start="100" end="130" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="130" end="100" center="auto" time="150">Unfocus</animation>
+				<onclick>ActivateWindow(1195)</onclick>
+				<onleft>4410</onleft>
+				<!-- plus rien au-dessus : Haut met en veille (écran de veille de Kodi, Paramètres → Écran de veille) -->
+				<onup>RunScript(script.nickel.helper,action=nickel_screensaver)</onup>
+				<ondown>3000</ondown>
+			</control>
+		</control>
+	</include>
+
+
+</includes>

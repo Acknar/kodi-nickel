@@ -1,0 +1,1334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Généré par tools/gen_dialogs.py (library_rows) : ne pas modifier à la main. -->
+<includes>
+	<!-- 526 : rangées (vue de base de Films, Séries, Docus ; maquette v3 18) -->
+	<include name="Nickel_View_Rows">
+		<!-- rangées : le bloc glisse d'un seul tenant pour amener la rangée au focus en haut -->
+		<control type="group">
+			<left>80</left>
+			<top>478</top>
+			<animation effect="slide" end="0,-364" time="180" tween="linear" condition="$EXP[Nickel_Rows_No_Main] + !Control.HasFocus(5301) + !Control.HasFocus(5303) + !Control.HasFocus(5304) + !Control.HasFocus(5302) + !Control.HasFocus(5311) + !Control.HasFocus(5312) + !Control.HasFocus(5313) + !Control.HasFocus(5314) + !Control.HasFocus(5315) + !Control.HasFocus(5316) + !Control.HasFocus(5317) + !Control.HasFocus(5318)">Conditional</animation>
+			<animation effect="slide" end="0,-364" time="180" tween="linear" condition="Control.HasFocus(5301)">Conditional</animation>
+			<animation effect="slide" end="0,-728" time="180" tween="linear" condition="Control.HasFocus(5303)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5303) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,-1092" time="180" tween="linear" condition="Control.HasFocus(5304)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5304) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5304) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,-1456" time="180" tween="linear" condition="Control.HasFocus(5302)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5302) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5302) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5302) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,-1820" time="180" tween="linear" condition="Control.HasFocus(5311)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5311) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5311) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5311) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5311) + !Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,-2184" time="180" tween="linear" condition="Control.HasFocus(5312)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5312) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5312) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5312) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5312) + !Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5312) + !Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,-2548" time="180" tween="linear" condition="Control.HasFocus(5313)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5313) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5313) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5313) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5313) + !Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5313) + !Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5313) + !Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,-2912" time="180" tween="linear" condition="Control.HasFocus(5314)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5314) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5314) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5314) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5314) + !Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5314) + !Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5314) + !Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5314) + !Integer.IsGreater(Container(5313).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,-3276" time="180" tween="linear" condition="Control.HasFocus(5315)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5315) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5315) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5315) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5315) + !Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5315) + !Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5315) + !Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5315) + !Integer.IsGreater(Container(5313).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5315) + !Integer.IsGreater(Container(5314).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,-3640" time="180" tween="linear" condition="Control.HasFocus(5316)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5316) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5316) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5316) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5316) + !Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5316) + !Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5316) + !Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5316) + !Integer.IsGreater(Container(5313).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5316) + !Integer.IsGreater(Container(5314).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5316) + !Integer.IsGreater(Container(5315).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,-4004" time="180" tween="linear" condition="Control.HasFocus(5317)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5317) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5317) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5317) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5317) + !Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5317) + !Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5317) + !Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5317) + !Integer.IsGreater(Container(5313).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5317) + !Integer.IsGreater(Container(5314).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5317) + !Integer.IsGreater(Container(5315).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5317) + !Integer.IsGreater(Container(5316).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,-4368" time="180" tween="linear" condition="Control.HasFocus(5318)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5318) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5318) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5318) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5318) + !Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5318) + !Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5318) + !Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5318) + !Integer.IsGreater(Container(5313).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5318) + !Integer.IsGreater(Container(5314).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5318) + !Integer.IsGreater(Container(5315).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5318) + !Integer.IsGreater(Container(5316).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,364" time="180" tween="linear" condition="Control.HasFocus(5318) + !Integer.IsGreater(Container(5317).NumItems,0)">Conditional</animation>
+			<control type="group">
+				<top>0</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_526]</label>
+					<visible>!$EXP[Nickel_Rows_No_Main]</visible>
+				</control>
+				<control type="list" id="526">
+					<include>Nickel_Back_View</include>
+					<viewtype label="Rangées">list</viewtype>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<visible>[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !$EXP[Nickel_Replay]</visible>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock))">4500</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + Integer.IsGreater(Container(5302).NumItems,0)">5302</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">5311</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">5312</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">5313</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">5314</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">5315</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">5316</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">5317</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+				</control>
+			</control>
+			<control type="group">
+				<top>364</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5301]</label>
+					<visible>[Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]</visible>
+				</control>
+				<control type="list" id="5301">
+					<include>Nickel_Back_View</include>
+					<visible>!$EXP[Nickel_Rows_Quick_Hidden]</visible>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + Integer.IsGreater(Container(5302).NumItems,0)">5302</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">5311</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">5312</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">5313</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">5314</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">5315</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">5316</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">5317</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30" sortby="lastplayed" sortorder="descending">$VAR[Nickel_Rows_Content_5301]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>728</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5303]</label>
+					<visible>[Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]</visible>
+				</control>
+				<control type="list" id="5303">
+					<include>Nickel_Back_View</include>
+					<visible>!$EXP[Nickel_Rows_Quick_Hidden]</visible>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + Integer.IsGreater(Container(5302).NumItems,0)">5302</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">5311</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">5312</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">5313</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">5314</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">5315</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">5316</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">5317</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30">$VAR[Nickel_Rows_Content_5303]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>1092</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5304]</label>
+					<visible>[Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]</visible>
+				</control>
+				<control type="list" id="5304">
+					<include>Nickel_Back_View</include>
+					<visible>!$EXP[Nickel_Rows_Quick_Hidden]</visible>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5302).NumItems,0)">5302</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">5311</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">5312</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">5313</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">5314</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">5315</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">5316</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">5317</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30">$VAR[Nickel_Rows_Content_5304]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>1456</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5302]</label>
+					<visible>Integer.IsGreater(Container(5302).NumItems,0)</visible>
+				</control>
+				<control type="list" id="5302">
+					<include>Nickel_Back_View</include>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5311).NumItems,0)">5311</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">5312</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">5313</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">5314</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">5315</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">5316</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">5317</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30" sortby="dateadded" sortorder="descending">$VAR[Nickel_Rows_Content_5302]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>1820</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5311]</label>
+					<visible>Integer.IsGreater(Container(5311).NumItems,0)</visible>
+				</control>
+				<control type="list" id="5311">
+					<include>Nickel_Back_View</include>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5302).NumItems,0)">5302</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5312).NumItems,0)">5312</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">5313</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">5314</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">5315</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">5316</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">5317</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30">$VAR[Nickel_Rows_Content_5311]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>2184</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5312]</label>
+					<visible>Integer.IsGreater(Container(5312).NumItems,0)</visible>
+				</control>
+				<control type="list" id="5312">
+					<include>Nickel_Back_View</include>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5311).NumItems,0)">5311</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + Integer.IsGreater(Container(5302).NumItems,0)">5302</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5313).NumItems,0)">5313</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">5314</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">5315</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">5316</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">5317</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30">$VAR[Nickel_Rows_Content_5312]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>2548</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5313]</label>
+					<visible>Integer.IsGreater(Container(5313).NumItems,0)</visible>
+				</control>
+				<control type="list" id="5313">
+					<include>Nickel_Back_View</include>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5312).NumItems,0)">5312</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">5311</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5302).NumItems,0)">5302</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5314).NumItems,0)">5314</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">5315</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">5316</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">5317</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30">$VAR[Nickel_Rows_Content_5313]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>2912</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5313).NumItems,0)">Conditional</animation>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5314]</label>
+					<visible>Integer.IsGreater(Container(5314).NumItems,0)</visible>
+				</control>
+				<control type="list" id="5314">
+					<include>Nickel_Back_View</include>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5313).NumItems,0)">5313</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">5312</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">5311</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5302).NumItems,0)">5302</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5315).NumItems,0)">5315</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">5316</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">5317</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30">$VAR[Nickel_Rows_Content_5314]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>3276</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5313).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5314).NumItems,0)">Conditional</animation>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5315]</label>
+					<visible>Integer.IsGreater(Container(5315).NumItems,0)</visible>
+				</control>
+				<control type="list" id="5315">
+					<include>Nickel_Back_View</include>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5314).NumItems,0)">5314</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">5313</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">5312</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">5311</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5302).NumItems,0)">5302</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5316).NumItems,0)">5316</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">5317</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30">$VAR[Nickel_Rows_Content_5315]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>3640</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5313).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5314).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5315).NumItems,0)">Conditional</animation>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5316]</label>
+					<visible>Integer.IsGreater(Container(5316).NumItems,0)</visible>
+				</control>
+				<control type="list" id="5316">
+					<include>Nickel_Back_View</include>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5315).NumItems,0)">5315</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">5314</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">5313</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">5312</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">5311</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5302).NumItems,0)">5302</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5317).NumItems,0)">5317</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30">$VAR[Nickel_Rows_Content_5316]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>4004</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5313).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5314).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5315).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5316).NumItems,0)">Conditional</animation>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5317]</label>
+					<visible>Integer.IsGreater(Container(5317).NumItems,0)</visible>
+				</control>
+				<control type="list" id="5317">
+					<include>Nickel_Back_View</include>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5316).NumItems,0)">5316</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">5315</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">5314</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">5313</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">5312</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">5311</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5302).NumItems,0)">5302</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5318).NumItems,0)">5318</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30">$VAR[Nickel_Rows_Content_5317]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>4368</top>
+				<height>364</height>
+				<!-- la liste reste visible même vide : Kodi ne charge pas le contenu d'une liste cachée -->
+				<visible>Control.IsVisible(526)</visible>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5302).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5311).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5312).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5313).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5314).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5315).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5316).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-364" time="0" condition="!Integer.IsGreater(Container(5317).NumItems,0)">Conditional</animation>
+				<control type="label">
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>$VAR[Nickel_Rows_Title_5318]</label>
+					<visible>Integer.IsGreater(Container(5318).NumItems,0)</visible>
+				</control>
+				<control type="list" id="5318">
+					<include>Nickel_Back_View</include>
+					<top>52</top>
+					<width>1840</width>
+					<height>300</height>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_Stream_Row</include>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + Integer.IsGreater(Container(5317).NumItems,0)">5317</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">5316</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">5315</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">5314</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">5313</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">5312</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">5311</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5302).NumItems,0)">5302</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5304</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5303</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">5301</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + $EXP[Nickel_Rows_No_Main]">ActivateWindow(home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + !$EXP[Nickel_Rows_No_Main]">526</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+				<itemlayout width="202" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="0" />
+						<param name="top" value="15" />
+						<param name="width" value="180" />
+						<param name="height" value="270" />
+						<param name="corner" value="26" />
+						<param name="corner_left" value="154" />
+					</include>
+				</itemlayout>
+				<focusedlayout width="244" height="300">
+					<include content="Nickel_Poster_Art">
+						<param name="left" value="22" />
+						<param name="top" value="0" />
+						<param name="width" value="200" />
+						<param name="height" value="300" />
+						<param name="corner" value="29" />
+						<param name="corner_left" value="193" />
+					</include>
+				</focusedlayout>
+					<content target="videos" limit="30">$VAR[Nickel_Rows_Content_5318]</content>
+				</control>
+			</control>
+		</control>
+		<!-- haut d'écran (élément au focus) dessiné par-dessus les rangées, comme dans Streaming -->
+		<control type="group">
+			<visible>Control.IsVisible(526)</visible>
+			<!-- repères de Timers.xml (nickel_rows_focus, où $EXP n'est pas résolu) : liste du dossier retirée ;
+			     rangées de l'accès rapide retirées -->
+			<control type="label" id="5399">
+				<width>1</width>
+				<height>1</height>
+				<label></label>
+				<visible>$EXP[Nickel_Rows_No_Main]</visible>
+			</control>
+			<control type="label" id="5398">
+				<width>1</width>
+				<height>1</height>
+				<label></label>
+				<visible>$EXP[Nickel_Rows_Quick_Hidden]</visible>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>470</height>
+				<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+			</control>
+			<control type="image">
+				<left>620</left>
+				<width>1300</width>
+				<height>470</height>
+				<aspectratio aligny="top">scale</aspectratio>
+				<fadetime>400</fadetime>
+				<texture background="true" colordiffuse="8CFFFFFF">$VAR[Nickel_Rows_Fanart]</texture>
+			</control>
+			<control type="image">
+				<width>1920</width>
+				<height>260</height>
+				<texture colordiffuse="F00C0C0B">nickel/gradient_top.png</texture>
+			</control>
+			<control type="image">
+				<left>620</left>
+				<width>800</width>
+				<height>470</height>
+				<texture colordiffuse="nickel_bg">nickel/gradient_left.png</texture>
+			</control>
+			<control type="image">
+				<top>300</top>
+				<width>1920</width>
+				<height>172</height>
+				<texture colordiffuse="nickel_bg">nickel/gradient_bottom.png</texture>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>150</top>
+				<width>1100</width>
+				<height>90</height>
+				<aligny>center</aligny>
+				<font>Nickel_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$VAR[Nickel_Rows_Title]</label>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>244</top>
+				<width>1100</width>
+				<height>40</height>
+				<font>Nickel_Meta</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>$VAR[Nickel_Rows_Meta]</label>
+			</control>
+			<control type="textbox">
+				<left>80</left>
+				<top>300</top>
+				<width>1000</width>
+				<height>139</height>
+				<aligny>top</aligny>
+				<font>Nickel_Body</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>$VAR[Nickel_Rows_Plot]</label>
+				<autoscroll delay="16000" time="4000" repeat="10000">true</autoscroll>
+			</control>
+		</control>
+	</include>
+
+	<expression name="Nickel_Rows_No_Main">[String.IsEqual(Container.FolderPath,videodb://movies/titles/) | String.IsEqual(Container.FolderPath,videodb://tvshows/titles/) | String.IsEqual(Container.FolderPath,plugin://script.nickel.helper/?nickel=all)] + !String.IsEqual(Control.GetLabel(10),$LOCALIZE[16101]) + !String.IsEqual(Control.GetLabel(10),$LOCALIZE[16102]) + [Integer.IsGreater(Container(5302).NumItems,0) | Integer.IsGreater(Container(5311).NumItems,0) | Integer.IsGreater(Container(5312).NumItems,0) | Integer.IsGreater(Container(5313).NumItems,0) | Integer.IsGreater(Container(5314).NumItems,0) | Integer.IsGreater(Container(5315).NumItems,0) | Integer.IsGreater(Container(5316).NumItems,0) | Integer.IsGreater(Container(5317).NumItems,0) | Integer.IsGreater(Container(5318).NumItems,0)]</expression>
+	<expression name="Nickel_Rows_Quick_Hidden">[String.IsEqual(Container.FolderPath,videodb://movies/titles/) | String.IsEqual(Container.FolderPath,videodb://tvshows/titles/) | String.IsEqual(Container.FolderPath,plugin://script.nickel.helper/?nickel=all)] + !String.IsEqual(Control.GetLabel(10),$LOCALIZE[16101]) + !String.IsEqual(Control.GetLabel(10),$LOCALIZE[16102]) + [Integer.IsGreater(Container(5302).NumItems,0) | Integer.IsGreater(Container(5311).NumItems,0) | Integer.IsGreater(Container(5312).NumItems,0) | Integer.IsGreater(Container(5313).NumItems,0) | Integer.IsGreater(Container(5314).NumItems,0) | Integer.IsGreater(Container(5315).NumItems,0) | Integer.IsGreater(Container(5316).NumItems,0) | Integer.IsGreater(Container(5317).NumItems,0) | Integer.IsGreater(Container(5318).NumItems,0)]</expression>
+	<variable name="Nickel_Rows_Title_526">
+		<value condition="String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list) + String.Contains(Container.FolderPath,kind=fav)">Favoris</value>
+		<value condition="String.StartsWith(Container.FolderPath,plugin://script.nickel.helper/?nickel=list)">Plus tard</value>
+		<value condition="$EXP[Nickel_Section_Stream]">$INFO[Window(home).Property(nickel_stream_title)]</value>
+		<value condition="$EXP[Nickel_Section_All]">Films et séries</value>
+		<value condition="$EXP[Nickel_Section_Shows]">Toutes les séries</value>
+		<value condition="$EXP[Nickel_Section_Docus]">Tous les documentaires</value>
+		<value>Tous les films</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5301">
+		<value condition="$EXP[Nickel_Section_Stream]">Reprendre</value>
+		<value condition="$EXP[Nickel_Section_All]">Reprendre</value>
+		<value condition="$EXP[Nickel_Section_Shows]">Reprendre</value>
+		<value condition="$EXP[Nickel_Section_Docus]">Reprendre</value>
+		<value>Reprendre</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5301">
+		<value condition="$EXP[Nickel_Section_Stream]">plugin://script.nickel.helper/?nickel=stream&amp;seen=progress&amp;row=state</value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=all&amp;seen=progress</value>
+		<value condition="$EXP[Nickel_Section_Shows]">videodb://inprogresstvshows/</value>
+		<value condition="$EXP[Nickel_Section_Docus]">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22or%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22Documentaire%22%2C%22Documentary%22%5D%7D%5D%7D%2C%7B%22field%22%3A%22inprogress%22%2C%22operator%22%3A%22true%22%2C%22value%22%3A%5B%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+		<value>videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22inprogress%22%2C%22operator%22%3A%22true%22%2C%22value%22%3A%5B%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5303">
+		<value condition="$EXP[Nickel_Section_Stream]">Plus tard</value>
+		<value condition="$EXP[Nickel_Section_All]">Plus tard</value>
+		<value condition="$EXP[Nickel_Section_Shows]">Plus tard</value>
+		<value condition="$EXP[Nickel_Section_Docus]">Plus tard</value>
+		<value>Plus tard</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5303">
+		<value condition="$EXP[Nickel_Section_Stream]">plugin://script.nickel.helper/?nickel=list&amp;kind=later&amp;type=streaming</value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=list&amp;kind=later&amp;type=all</value>
+		<value condition="$EXP[Nickel_Section_Shows]">plugin://script.nickel.helper/?nickel=list&amp;kind=later&amp;type=tvshow</value>
+		<value condition="$EXP[Nickel_Section_Docus]">plugin://script.nickel.helper/?nickel=list&amp;kind=later&amp;type=docu</value>
+		<value>plugin://script.nickel.helper/?nickel=list&amp;kind=later&amp;type=movie</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5304">
+		<value condition="$EXP[Nickel_Section_Stream]">Favoris</value>
+		<value condition="$EXP[Nickel_Section_All]">Favoris</value>
+		<value condition="$EXP[Nickel_Section_Shows]">Favoris</value>
+		<value condition="$EXP[Nickel_Section_Docus]">Favoris</value>
+		<value>Favoris</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5304">
+		<value condition="$EXP[Nickel_Section_Stream]">plugin://script.nickel.helper/?nickel=list&amp;kind=fav&amp;type=streaming</value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=list&amp;kind=fav&amp;type=all</value>
+		<value condition="$EXP[Nickel_Section_Shows]">plugin://script.nickel.helper/?nickel=list&amp;kind=fav&amp;type=tvshow</value>
+		<value condition="$EXP[Nickel_Section_Docus]">plugin://script.nickel.helper/?nickel=list&amp;kind=fav&amp;type=docu</value>
+		<value>plugin://script.nickel.helper/?nickel=list&amp;kind=fav&amp;type=movie</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5302">
+		<value condition="$EXP[Nickel_Section_Stream]">$INFO[Window(home).Property(nickel_stream_tv_title)]</value>
+		<value condition="$EXP[Nickel_Section_All]">Ajoutés récemment</value>
+		<value condition="$EXP[Nickel_Section_Shows]">Ajoutées récemment</value>
+		<value condition="$EXP[Nickel_Section_Docus]">Ajoutés récemment</value>
+		<value>Ajoutés récemment</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5302">
+		<value condition="$EXP[Nickel_Section_Stream]">plugin://script.nickel.helper/?nickel=stream&amp;row=tv$INFO[Window(home).Property(nickel_stream_query)]</value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=all&amp;order=dateadded</value>
+		<value condition="$EXP[Nickel_Section_Shows]">videodb://tvshows/titles/</value>
+		<value condition="$EXP[Nickel_Section_Docus]">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22Documentaire%22%2C%22Documentary%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</value>
+		<value>videodb://movies/titles/</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5311">
+		<value condition="$EXP[Nickel_Section_Stream]">Nouveautés au cinéma</value>
+		<value condition="$EXP[Nickel_Section_All]">$INFO[Container(5311).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Shows]">$INFO[Container(5311).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Docus]">$INFO[Container(5311).ListItem.Property(nickel_genre)]</value>
+		<value>$INFO[Container(5311).ListItem.Property(nickel_genre)]</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5311">
+		<value condition="$EXP[Nickel_Section_Stream]">plugin://script.nickel.helper/?nickel=stream&amp;row=now$INFO[Window(home).Property(nickel_stream_query)]</value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=genre&amp;type=all&amp;index=0</value>
+		<value condition="$EXP[Nickel_Section_Shows]">plugin://script.nickel.helper/?nickel=genre&amp;type=tvshow&amp;index=0</value>
+		<value condition="$EXP[Nickel_Section_Docus]">plugin://script.nickel.helper/?nickel=genre&amp;type=docu&amp;index=0</value>
+		<value>plugin://script.nickel.helper/?nickel=genre&amp;type=movie&amp;index=0</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5312">
+		<value condition="$EXP[Nickel_Section_Stream]">Les mieux notés</value>
+		<value condition="$EXP[Nickel_Section_All]">$INFO[Container(5312).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Shows]">$INFO[Container(5312).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Docus]">$INFO[Container(5312).ListItem.Property(nickel_genre)]</value>
+		<value>$INFO[Container(5312).ListItem.Property(nickel_genre)]</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5312">
+		<value condition="$EXP[Nickel_Section_Stream]">plugin://script.nickel.helper/?nickel=stream&amp;row=top$INFO[Window(home).Property(nickel_stream_query)]</value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=genre&amp;type=all&amp;index=1</value>
+		<value condition="$EXP[Nickel_Section_Shows]">plugin://script.nickel.helper/?nickel=genre&amp;type=tvshow&amp;index=1</value>
+		<value condition="$EXP[Nickel_Section_Docus]">plugin://script.nickel.helper/?nickel=genre&amp;type=docu&amp;index=1</value>
+		<value>plugin://script.nickel.helper/?nickel=genre&amp;type=movie&amp;index=1</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5313">
+		<value condition="$EXP[Nickel_Section_Stream]">Séries populaires</value>
+		<value condition="$EXP[Nickel_Section_All]">$INFO[Container(5313).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Shows]">$INFO[Container(5313).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Docus]">$INFO[Container(5313).ListItem.Property(nickel_genre)]</value>
+		<value>$INFO[Container(5313).ListItem.Property(nickel_genre)]</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5313">
+		<value condition="$EXP[Nickel_Section_Stream]">plugin://script.nickel.helper/?nickel=stream&amp;row=tvpop$INFO[Window(home).Property(nickel_stream_query)]</value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=genre&amp;type=all&amp;index=2</value>
+		<value condition="$EXP[Nickel_Section_Shows]">plugin://script.nickel.helper/?nickel=genre&amp;type=tvshow&amp;index=2</value>
+		<value condition="$EXP[Nickel_Section_Docus]">plugin://script.nickel.helper/?nickel=genre&amp;type=docu&amp;index=2</value>
+		<value>plugin://script.nickel.helper/?nickel=genre&amp;type=movie&amp;index=2</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5314">
+		<value condition="$EXP[Nickel_Section_Stream]"></value>
+		<value condition="$EXP[Nickel_Section_All]">$INFO[Container(5314).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Shows]">$INFO[Container(5314).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Docus]">$INFO[Container(5314).ListItem.Property(nickel_genre)]</value>
+		<value>$INFO[Container(5314).ListItem.Property(nickel_genre)]</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5314">
+		<value condition="$EXP[Nickel_Section_Stream]"></value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=genre&amp;type=all&amp;index=3</value>
+		<value condition="$EXP[Nickel_Section_Shows]">plugin://script.nickel.helper/?nickel=genre&amp;type=tvshow&amp;index=3</value>
+		<value condition="$EXP[Nickel_Section_Docus]">plugin://script.nickel.helper/?nickel=genre&amp;type=docu&amp;index=3</value>
+		<value>plugin://script.nickel.helper/?nickel=genre&amp;type=movie&amp;index=3</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5315">
+		<value condition="$EXP[Nickel_Section_Stream]"></value>
+		<value condition="$EXP[Nickel_Section_All]">$INFO[Container(5315).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Shows]">$INFO[Container(5315).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Docus]">$INFO[Container(5315).ListItem.Property(nickel_genre)]</value>
+		<value>$INFO[Container(5315).ListItem.Property(nickel_genre)]</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5315">
+		<value condition="$EXP[Nickel_Section_Stream]"></value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=genre&amp;type=all&amp;index=4</value>
+		<value condition="$EXP[Nickel_Section_Shows]">plugin://script.nickel.helper/?nickel=genre&amp;type=tvshow&amp;index=4</value>
+		<value condition="$EXP[Nickel_Section_Docus]">plugin://script.nickel.helper/?nickel=genre&amp;type=docu&amp;index=4</value>
+		<value>plugin://script.nickel.helper/?nickel=genre&amp;type=movie&amp;index=4</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5316">
+		<value condition="$EXP[Nickel_Section_Stream]"></value>
+		<value condition="$EXP[Nickel_Section_All]">$INFO[Container(5316).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Shows]">$INFO[Container(5316).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Docus]">$INFO[Container(5316).ListItem.Property(nickel_genre)]</value>
+		<value>$INFO[Container(5316).ListItem.Property(nickel_genre)]</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5316">
+		<value condition="$EXP[Nickel_Section_Stream]"></value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=genre&amp;type=all&amp;index=5</value>
+		<value condition="$EXP[Nickel_Section_Shows]">plugin://script.nickel.helper/?nickel=genre&amp;type=tvshow&amp;index=5</value>
+		<value condition="$EXP[Nickel_Section_Docus]">plugin://script.nickel.helper/?nickel=genre&amp;type=docu&amp;index=5</value>
+		<value>plugin://script.nickel.helper/?nickel=genre&amp;type=movie&amp;index=5</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5317">
+		<value condition="$EXP[Nickel_Section_Stream]"></value>
+		<value condition="$EXP[Nickel_Section_All]">$INFO[Container(5317).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Shows]">$INFO[Container(5317).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Docus]">$INFO[Container(5317).ListItem.Property(nickel_genre)]</value>
+		<value>$INFO[Container(5317).ListItem.Property(nickel_genre)]</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5317">
+		<value condition="$EXP[Nickel_Section_Stream]"></value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=genre&amp;type=all&amp;index=6</value>
+		<value condition="$EXP[Nickel_Section_Shows]">plugin://script.nickel.helper/?nickel=genre&amp;type=tvshow&amp;index=6</value>
+		<value condition="$EXP[Nickel_Section_Docus]">plugin://script.nickel.helper/?nickel=genre&amp;type=docu&amp;index=6</value>
+		<value>plugin://script.nickel.helper/?nickel=genre&amp;type=movie&amp;index=6</value>
+	</variable>
+	<variable name="Nickel_Rows_Title_5318">
+		<value condition="$EXP[Nickel_Section_Stream]"></value>
+		<value condition="$EXP[Nickel_Section_All]">$INFO[Container(5318).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Shows]">$INFO[Container(5318).ListItem.Property(nickel_genre)]</value>
+		<value condition="$EXP[Nickel_Section_Docus]">$INFO[Container(5318).ListItem.Property(nickel_genre)]</value>
+		<value>$INFO[Container(5318).ListItem.Property(nickel_genre)]</value>
+	</variable>
+	<variable name="Nickel_Rows_Content_5318">
+		<value condition="$EXP[Nickel_Section_Stream]"></value>
+		<value condition="$EXP[Nickel_Section_All]">plugin://script.nickel.helper/?nickel=genre&amp;type=all&amp;index=7</value>
+		<value condition="$EXP[Nickel_Section_Shows]">plugin://script.nickel.helper/?nickel=genre&amp;type=tvshow&amp;index=7</value>
+		<value condition="$EXP[Nickel_Section_Docus]">plugin://script.nickel.helper/?nickel=genre&amp;type=docu&amp;index=7</value>
+		<value>plugin://script.nickel.helper/?nickel=genre&amp;type=movie&amp;index=7</value>
+	</variable>
+	<variable name="Nickel_Rows_Fanart">
+		<value condition="Control.HasFocus(5301)">$INFO[Container(5301).ListItem.Art(fanart)]</value>
+		<value condition="Control.HasFocus(5303)">$INFO[Container(5303).ListItem.Art(fanart)]</value>
+		<value condition="Control.HasFocus(5304)">$INFO[Container(5304).ListItem.Art(fanart)]</value>
+		<value condition="Control.HasFocus(5302)">$INFO[Container(5302).ListItem.Art(fanart)]</value>
+		<value condition="Control.HasFocus(5311)">$INFO[Container(5311).ListItem.Art(fanart)]</value>
+		<value condition="Control.HasFocus(5312)">$INFO[Container(5312).ListItem.Art(fanart)]</value>
+		<value condition="Control.HasFocus(5313)">$INFO[Container(5313).ListItem.Art(fanart)]</value>
+		<value condition="Control.HasFocus(5314)">$INFO[Container(5314).ListItem.Art(fanart)]</value>
+		<value condition="Control.HasFocus(5315)">$INFO[Container(5315).ListItem.Art(fanart)]</value>
+		<value condition="Control.HasFocus(5316)">$INFO[Container(5316).ListItem.Art(fanart)]</value>
+		<value condition="Control.HasFocus(5317)">$INFO[Container(5317).ListItem.Art(fanart)]</value>
+		<value condition="Control.HasFocus(5318)">$INFO[Container(5318).ListItem.Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">$INFO[Container(5301).ListItem(0).Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">$INFO[Container(5303).ListItem(0).Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">$INFO[Container(5304).ListItem(0).Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + Integer.IsGreater(Container(5302).NumItems,0)">$INFO[Container(5302).ListItem(0).Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">$INFO[Container(5311).ListItem(0).Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">$INFO[Container(5312).ListItem(0).Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">$INFO[Container(5313).ListItem(0).Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">$INFO[Container(5314).ListItem(0).Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">$INFO[Container(5315).ListItem(0).Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">$INFO[Container(5316).ListItem(0).Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">$INFO[Container(5317).ListItem(0).Art(fanart)]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">$INFO[Container(5318).ListItem(0).Art(fanart)]</value>
+		<value>$INFO[Container(526).ListItem.Art(fanart)]</value>
+	</variable>
+	<variable name="Nickel_Rows_Title">
+		<value condition="Control.HasFocus(5301)">$INFO[Container(5301).ListItem.Label]</value>
+		<value condition="Control.HasFocus(5303)">$INFO[Container(5303).ListItem.Label]</value>
+		<value condition="Control.HasFocus(5304)">$INFO[Container(5304).ListItem.Label]</value>
+		<value condition="Control.HasFocus(5302)">$INFO[Container(5302).ListItem.Label]</value>
+		<value condition="Control.HasFocus(5311)">$INFO[Container(5311).ListItem.Label]</value>
+		<value condition="Control.HasFocus(5312)">$INFO[Container(5312).ListItem.Label]</value>
+		<value condition="Control.HasFocus(5313)">$INFO[Container(5313).ListItem.Label]</value>
+		<value condition="Control.HasFocus(5314)">$INFO[Container(5314).ListItem.Label]</value>
+		<value condition="Control.HasFocus(5315)">$INFO[Container(5315).ListItem.Label]</value>
+		<value condition="Control.HasFocus(5316)">$INFO[Container(5316).ListItem.Label]</value>
+		<value condition="Control.HasFocus(5317)">$INFO[Container(5317).ListItem.Label]</value>
+		<value condition="Control.HasFocus(5318)">$INFO[Container(5318).ListItem.Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">$INFO[Container(5301).ListItem(0).Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">$INFO[Container(5303).ListItem(0).Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">$INFO[Container(5304).ListItem(0).Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + Integer.IsGreater(Container(5302).NumItems,0)">$INFO[Container(5302).ListItem(0).Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">$INFO[Container(5311).ListItem(0).Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">$INFO[Container(5312).ListItem(0).Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">$INFO[Container(5313).ListItem(0).Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">$INFO[Container(5314).ListItem(0).Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">$INFO[Container(5315).ListItem(0).Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">$INFO[Container(5316).ListItem(0).Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">$INFO[Container(5317).ListItem(0).Label]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">$INFO[Container(5318).ListItem(0).Label]</value>
+		<value condition="Container(526).ListItem.IsParentFolder"></value>
+		<value>$INFO[Container(526).ListItem.Label]</value>
+	</variable>
+	<variable name="Nickel_Rows_Meta">
+		<value condition="Control.HasFocus(5301)">[UPPERCASE]$INFO[Container(5301).ListItem.Year]$INFO[Container(5301).ListItem.Duration(mins), / , MIN]$INFO[Container(5301).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5301).ListItem.Rating,   ★ ]</value>
+		<value condition="Control.HasFocus(5303)">[UPPERCASE]$INFO[Container(5303).ListItem.Year]$INFO[Container(5303).ListItem.Duration(mins), / , MIN]$INFO[Container(5303).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5303).ListItem.Rating,   ★ ]</value>
+		<value condition="Control.HasFocus(5304)">[UPPERCASE]$INFO[Container(5304).ListItem.Year]$INFO[Container(5304).ListItem.Duration(mins), / , MIN]$INFO[Container(5304).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5304).ListItem.Rating,   ★ ]</value>
+		<value condition="Control.HasFocus(5302)">[UPPERCASE]$INFO[Container(5302).ListItem.Year]$INFO[Container(5302).ListItem.Duration(mins), / , MIN]$INFO[Container(5302).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5302).ListItem.Rating,   ★ ]</value>
+		<value condition="Control.HasFocus(5311)">[UPPERCASE]$INFO[Container(5311).ListItem.Year]$INFO[Container(5311).ListItem.Duration(mins), / , MIN]$INFO[Container(5311).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5311).ListItem.Rating,   ★ ]</value>
+		<value condition="Control.HasFocus(5312)">[UPPERCASE]$INFO[Container(5312).ListItem.Year]$INFO[Container(5312).ListItem.Duration(mins), / , MIN]$INFO[Container(5312).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5312).ListItem.Rating,   ★ ]</value>
+		<value condition="Control.HasFocus(5313)">[UPPERCASE]$INFO[Container(5313).ListItem.Year]$INFO[Container(5313).ListItem.Duration(mins), / , MIN]$INFO[Container(5313).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5313).ListItem.Rating,   ★ ]</value>
+		<value condition="Control.HasFocus(5314)">[UPPERCASE]$INFO[Container(5314).ListItem.Year]$INFO[Container(5314).ListItem.Duration(mins), / , MIN]$INFO[Container(5314).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5314).ListItem.Rating,   ★ ]</value>
+		<value condition="Control.HasFocus(5315)">[UPPERCASE]$INFO[Container(5315).ListItem.Year]$INFO[Container(5315).ListItem.Duration(mins), / , MIN]$INFO[Container(5315).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5315).ListItem.Rating,   ★ ]</value>
+		<value condition="Control.HasFocus(5316)">[UPPERCASE]$INFO[Container(5316).ListItem.Year]$INFO[Container(5316).ListItem.Duration(mins), / , MIN]$INFO[Container(5316).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5316).ListItem.Rating,   ★ ]</value>
+		<value condition="Control.HasFocus(5317)">[UPPERCASE]$INFO[Container(5317).ListItem.Year]$INFO[Container(5317).ListItem.Duration(mins), / , MIN]$INFO[Container(5317).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5317).ListItem.Rating,   ★ ]</value>
+		<value condition="Control.HasFocus(5318)">[UPPERCASE]$INFO[Container(5318).ListItem.Year]$INFO[Container(5318).ListItem.Duration(mins), / , MIN]$INFO[Container(5318).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(5318).ListItem.Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">[UPPERCASE]$INFO[Container(5301).ListItem(0).Year]$INFO[Container(5301).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5301).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5301).ListItem(0).Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">[UPPERCASE]$INFO[Container(5303).ListItem(0).Year]$INFO[Container(5303).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5303).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5303).ListItem(0).Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">[UPPERCASE]$INFO[Container(5304).ListItem(0).Year]$INFO[Container(5304).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5304).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5304).ListItem(0).Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + Integer.IsGreater(Container(5302).NumItems,0)">[UPPERCASE]$INFO[Container(5302).ListItem(0).Year]$INFO[Container(5302).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5302).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5302).ListItem(0).Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">[UPPERCASE]$INFO[Container(5311).ListItem(0).Year]$INFO[Container(5311).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5311).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5311).ListItem(0).Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">[UPPERCASE]$INFO[Container(5312).ListItem(0).Year]$INFO[Container(5312).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5312).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5312).ListItem(0).Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">[UPPERCASE]$INFO[Container(5313).ListItem(0).Year]$INFO[Container(5313).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5313).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5313).ListItem(0).Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">[UPPERCASE]$INFO[Container(5314).ListItem(0).Year]$INFO[Container(5314).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5314).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5314).ListItem(0).Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">[UPPERCASE]$INFO[Container(5315).ListItem(0).Year]$INFO[Container(5315).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5315).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5315).ListItem(0).Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">[UPPERCASE]$INFO[Container(5316).ListItem(0).Year]$INFO[Container(5316).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5316).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5316).ListItem(0).Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">[UPPERCASE]$INFO[Container(5317).ListItem(0).Year]$INFO[Container(5317).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5317).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5317).ListItem(0).Rating,   ★ ]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">[UPPERCASE]$INFO[Container(5318).ListItem(0).Year]$INFO[Container(5318).ListItem(0).Duration(mins), / , MIN]$INFO[Container(5318).ListItem(0).Genre, / ][/UPPERCASE]$INFO[Container(5318).ListItem(0).Rating,   ★ ]</value>
+		<value>[UPPERCASE]$INFO[Container(526).ListItem.Year]$INFO[Container(526).ListItem.Duration(mins), / , MIN]$INFO[Container(526).ListItem.Genre, / ][/UPPERCASE]$INFO[Container(526).ListItem.Rating,   ★ ]</value>
+	</variable>
+	<variable name="Nickel_Rows_Plot">
+		<value condition="Control.HasFocus(5301)">$INFO[Container(5301).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(5303)">$INFO[Container(5303).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(5304)">$INFO[Container(5304).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(5302)">$INFO[Container(5302).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(5311)">$INFO[Container(5311).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(5312)">$INFO[Container(5312).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(5313)">$INFO[Container(5313).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(5314)">$INFO[Container(5314).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(5315)">$INFO[Container(5315).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(5316)">$INFO[Container(5316).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(5317)">$INFO[Container(5317).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(5318)">$INFO[Container(5318).ListItem.Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + [Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">$INFO[Container(5301).ListItem(0).Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">$INFO[Container(5303).ListItem(0).Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + [Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]]">$INFO[Container(5304).ListItem(0).Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + Integer.IsGreater(Container(5302).NumItems,0)">$INFO[Container(5302).ListItem(0).Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + Integer.IsGreater(Container(5311).NumItems,0)">$INFO[Container(5311).ListItem(0).Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + Integer.IsGreater(Container(5312).NumItems,0)">$INFO[Container(5312).ListItem(0).Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + Integer.IsGreater(Container(5313).NumItems,0)">$INFO[Container(5313).ListItem(0).Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + Integer.IsGreater(Container(5314).NumItems,0)">$INFO[Container(5314).ListItem(0).Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + Integer.IsGreater(Container(5315).NumItems,0)">$INFO[Container(5315).ListItem(0).Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + Integer.IsGreater(Container(5316).NumItems,0)">$INFO[Container(5316).ListItem(0).Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + Integer.IsGreater(Container(5317).NumItems,0)">$INFO[Container(5317).ListItem(0).Plot]</value>
+		<value condition="$EXP[Nickel_Rows_No_Main] + ![Integer.IsGreater(Container(5301).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5303).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + ![Integer.IsGreater(Container(5304).NumItems,0) + !$EXP[Nickel_Rows_Quick_Hidden]] + !Integer.IsGreater(Container(5302).NumItems,0) + !Integer.IsGreater(Container(5311).NumItems,0) + !Integer.IsGreater(Container(5312).NumItems,0) + !Integer.IsGreater(Container(5313).NumItems,0) + !Integer.IsGreater(Container(5314).NumItems,0) + !Integer.IsGreater(Container(5315).NumItems,0) + !Integer.IsGreater(Container(5316).NumItems,0) + !Integer.IsGreater(Container(5317).NumItems,0) + Integer.IsGreater(Container(5318).NumItems,0)">$INFO[Container(5318).ListItem(0).Plot]</value>
+		<value>$INFO[Container(526).ListItem.Plot]</value>
+	</variable>
+</includes>

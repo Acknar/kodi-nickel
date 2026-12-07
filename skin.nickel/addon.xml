@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : skin personnel dérivé de Copacetic 2.7.0 de realcopacetic
+	(https://github.com/realcopacetic/skin.copacetic, commit 6e9cad40693c17a959c3a87f692bd1220f8ba8d3).
+	Designs : Creative Commons BY-NC-SA 4.0 (attribution realcopacetic, usage non commercial, même licence).
+	Code : GPL-3.0. Voir LICENSE.txt et ../README.md.
+-->
+<addon id="skin.nickel" version="0.1.1" name="Nickel" provider-name="Acknar, d'après Copacetic de realcopacetic">
+	<requires>
+		<!-- Kodi 22 « Piers » fournit xbmc.gui 5.18.0, rétrocompatible jusqu'à 5.17.0 -->
+		<import addon="xbmc.gui" version="5.17.0" />
+		<!-- Fork local de script.copacetic.helper 1.1.6 (dossier script.nickel.helper du dépôt) -->
+		<import addon="script.nickel.helper" version="1.1.6" />
+		<!-- Skin Shortcuts v3 (réécriture de MikeSiLVO), seule version du dépôt Kodi 22 -->
+		<import addon="script.skinshortcuts" version="3.0.6" />
+		<import addon="service.upnext" version="1.4.1" />
+	</requires>
+	<extension point="xbmc.gui.skin" defaultthemename="Textures.xbt" effectslowdown="0.7" debugging="false">
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="16x9" />
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<license>CC-BY-NC-SA-4.0 (designs), GPL-3.0 (code)</license>
+		<source>https://github.com/realcopacetic/skin.copacetic</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+		<summary lang="en_GB">Personal skin for a living-room TV, derived from Copacetic by realcopacetic.</summary>
+		<summary lang="fr_FR">Skin personnel pour la TV du salon, dérivé de Copacetic de realcopacetic.</summary>
+		<description lang="en_GB">Nickel is a personal, non-commercial adaptation of Copacetic 2.7.0 by realcopacetic for Kodi 22: menus ported to Skin Shortcuts 3, reworked movie and episode screens, a shorter system menu and brushed-nickel accents. All credit for the original design goes to realcopacetic. Licensed CC BY-NC-SA 4.0 like the original.</description>
+		<description lang="fr_FR">Nickel est une adaptation personnelle et non commerciale de Copacetic 2.7.0 de realcopacetic pour Kodi 22 : menus portés vers Skin Shortcuts 3, écrans films et épisodes retravaillés, menu système raccourci et accents en nickel brossé. Le design d&apos;origine revient entièrement à realcopacetic. Sous licence CC BY-NC-SA 4.0 comme l&apos;original.</description>
+	</extension>
+</addon>

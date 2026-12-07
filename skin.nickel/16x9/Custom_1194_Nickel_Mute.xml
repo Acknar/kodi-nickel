@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : son coupé. Petite icône (haut-parleur barré) dans le coin supérieur gauche tant que le son est coupé ;
+	le bandeau « Muet » (DialogVolumeBar.xml) ne s'affiche qu'un instant. Kodi ouvre et ferme cette fenêtre selon la
+	condition <visible> ci-dessous (Kodi 22 ne charge plus DialogMuteBug.xml).
+-->
+<window type="dialog" id="1194">
+	<visible>Player.Muted</visible>
+	<zorder>3</zorder>
+	<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	<controls>
+		<!-- même taille et même couleur que les icônes d'en-tête (46 px), centrée sur la ligne de l'horloge -->
+		<control type="image">
+			<!-- dans la marge gauche (les titres commencent à 80) ; même hauteur et même ligne que l'horloge et les icônes -->
+			<left>6</left>
+			<top>51</top>
+			<width>58</width>
+			<height>58</height>
+			<aspectratio>keep</aspectratio>
+			<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_mute_bold.png</texture>
+		</control>
+	</controls>
+</window>

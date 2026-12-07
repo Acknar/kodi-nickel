@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : apparence (maquette v3 08) : couleur d'accent (préréglages ou couleur libre) et séparateurs.
+	Fichier généré par tools/gen_settings_dialogs.py : modifier le générateur, pas ce fichier.
+-->
+<window type="dialog" id="1198">
+	<defaultcontrol always="true">9510</defaultcontrol>
+	<zorder>1</zorder>
+	<onload condition="String.IsEqual(Window(home).Property(nickel_appearance_row),1)">SetFocus(9500,1,absolute)</onload>
+	<onload condition="String.IsEqual(Window(home).Property(nickel_appearance_row),2)">SetFocus(9500,2,absolute)</onload>
+	<onload condition="String.IsEqual(Window(home).Property(nickel_appearance_row),3)">SetFocus(9500,3,absolute)</onload>
+	<onload>ClearProperty(nickel_appearance_row,home)</onload>
+	<animation effect="fade" start="0" end="100" time="200" condition="String.IsEmpty(Window(home).Property(nickel_appearance_row))">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+		</control>
+		<!-- fond tournant des films (image tirée par le service du helper, comme sur l'accueil), voilé pour la lecture -->
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>800</fadetime>
+			<texture background="true">$INFO[Window(home).Property(background_global_fanart)]</texture>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="D20C0C0B">nickel/white.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>48</top>
+			<width>1300</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>Nickel_Bar_Title</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>Apparence</label>
+		</control>
+		<control type="label">
+			<right>80</right>
+			<top>48</top>
+			<width>240</width>
+			<height>64</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>Nickel_Clock</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$INFO[System.Time]</label>
+			<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+		</control>
+		<control type="group">
+			<left>80</left>
+			<top>150</top>
+			<control type="image">
+				<width>1760</width>
+				<height>280</height>
+				<texture colordiffuse="FF161615" border="10">nickel/badge.png</texture>
+			</control>
+			<control type="grouplist">
+				<left>60</left>
+				<top>40</top>
+				<width>1200</width>
+				<height>70</height>
+				<orientation>horizontal</orientation>
+				<itemgap>0</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="label">
+					<width>auto</width>
+					<height>70</height>
+					<aligny>center</aligny>
+					<font>Nickel_List_Focused</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>Lire</label>
+				</control>
+				<control type="image">
+					<width>110</width>
+					<height>46</height>
+					<top>12</top>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="$VAR[Nickel_Appearance_Preview_Color]">$VAR[Nickel_Slash_Texture]</texture>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>70</height>
+					<aligny>center</aligny>
+					<font>Nickel_List</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Reprendre</label>
+				</control>
+				<control type="image">
+					<width>110</width>
+					<height>46</height>
+					<top>12</top>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="$VAR[Nickel_Appearance_Preview_Color]">$VAR[Nickel_Slash_Texture]</texture>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>70</height>
+					<aligny>center</aligny>
+					<font>Nickel_List</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Bande-annonce</label>
+				</control>
+			</control>
+			<control type="label">
+				<left>1300</left>
+				<top>40</top>
+				<width>400</width>
+				<height>70</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>Nickel_List_Focused</font>
+				<textcolor>$VAR[Nickel_Appearance_Preview_Color]</textcolor>
+				<label>★ 7.4</label>
+			</control>
+			<control type="label">
+				<left>60</left>
+				<top>150</top>
+				<width>200</width>
+				<height>40</height>
+				<font>Nickel_OSD_Time</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>00:42:10</label>
+			</control>
+			<control type="label">
+				<left>1500</left>
+				<top>150</top>
+				<width>200</width>
+				<height>40</height>
+				<align>right</align>
+				<font>Nickel_OSD_Time</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>-01:12:05</label>
+			</control>
+			<control type="image">
+				<left>60</left>
+				<top>206</top>
+				<width>1640</width>
+				<height>10</height>
+				<texture border="5" colordiffuse="nickel_track">nickel/flat_bar.png</texture>
+			</control>
+			<control type="image">
+				<left>60</left>
+				<top>206</top>
+				<width>600</width>
+				<height>10</height>
+				<texture border="5" colordiffuse="$VAR[Nickel_Appearance_Preview_Color]">$VAR[Nickel_Bar_Texture]</texture>
+			</control>
+			<control type="image">
+				<left>846</left>
+				<top>232</top>
+				<width>68</width>
+				<height>39</height>
+				<texture colordiffuse="$VAR[Nickel_Appearance_Preview_Color]">$VAR[Nickel_Chevron_Texture]</texture>
+			</control>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>446</top>
+			<width>1200</width>
+			<height>44</height>
+			<font>Nickel_Heading</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>Couleur d'accent$INFO[Container(9510).ListItem.Label, : ]</label>
+		</control>
+		<control type="panel" id="9510">
+			<left>80</left>
+			<top>500</top>
+			<width>1760</width>
+			<height>120</height>
+			<orientation>vertical</orientation>
+			<ondown>9500</ondown>
+				<itemlayout width="110" height="120">
+					<control type="image">
+						<left>6</left>
+						<top>6</top>
+						<width>64</width>
+						<height>64</height>
+						<texture colordiffuse="$INFO[ListItem.Property(swatch)]">$VAR[Nickel_Disc_Texture]</texture>
+					</control>
+					<control type="image">
+						<left>22</left>
+						<top>22</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="FF141414">nickel/icons/osd_watched_done_bold.png</texture>
+						<visible>String.IsEqual(ListItem.Property(current),true)</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="110" height="120">
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>76</width>
+						<height>76</height>
+						<texture colordiffuse="$INFO[ListItem.Property(swatch)]">$VAR[Nickel_Disc_Texture]</texture>
+					</control>
+					<control type="image">
+						<left>22</left>
+						<top>22</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="FF141414">nickel/icons/osd_watched_done_bold.png</texture>
+						<visible>String.IsEqual(ListItem.Property(current),true)</visible>
+					</control>
+				</focusedlayout>
+			<content>
+					<item>
+						<label>Nickel</label>
+						<property name="swatch">ffdad4c6</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Nickel]</property>
+						<onclick>Skin.Reset(User_Defined_Accent_Color)</onclick>
+						<onclick>Skin.Reset(Accent_Color_Contrast)</onclick>
+					</item>
+					<item>
+						<label>Laiton</label>
+						<property name="swatch">ffc2a36b</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Laiton]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ffc2a36b)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ffc2a36b)</onclick>
+					</item>
+					<item>
+						<label>Cuivre</label>
+						<property name="swatch">ffc98a5e</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Cuivre]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ffc98a5e)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ffc98a5e)</onclick>
+					</item>
+					<item>
+						<label>Bronze</label>
+						<property name="swatch">ffa97142</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Bronze]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ffa97142)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ffa97142)</onclick>
+					</item>
+					<item>
+						<label>Or</label>
+						<property name="swatch">ffe8a13a</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Or]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ffe8a13a)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ffe8a13a)</onclick>
+					</item>
+					<item>
+						<label>Corail</label>
+						<property name="swatch">ffe57a5a</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Corail]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ffe57a5a)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ffe57a5a)</onclick>
+					</item>
+					<item>
+						<label>Rouge</label>
+						<property name="swatch">ffd9534f</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Rouge]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ffd9534f)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ffd9534f)</onclick>
+					</item>
+					<item>
+						<label>Framboise</label>
+						<property name="swatch">ffc94f7c</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Framboise]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ffc94f7c)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ffc94f7c)</onclick>
+					</item>
+					<item>
+						<label>Violet</label>
+						<property name="swatch">ff9a7fd1</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Violet]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ff9a7fd1)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ff9a7fd1)</onclick>
+					</item>
+					<item>
+						<label>Lavande</label>
+						<property name="swatch">ffb7a6e0</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Lavande]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ffb7a6e0)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ffb7a6e0)</onclick>
+					</item>
+					<item>
+						<label>Acier bleu</label>
+						<property name="swatch">ff86a8d6</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Acier_bleu]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ff86a8d6)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ff86a8d6)</onclick>
+					</item>
+					<item>
+						<label>Bleu</label>
+						<property name="swatch">ff4f8fd9</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Bleu]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ff4f8fd9)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ff4f8fd9)</onclick>
+					</item>
+					<item>
+						<label>Turquoise</label>
+						<property name="swatch">ff4fb3a6</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Turquoise]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ff4fb3a6)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ff4fb3a6)</onclick>
+					</item>
+					<item>
+						<label>Vert</label>
+						<property name="swatch">ff7fb069</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Vert]</property>
+						<onclick>Skin.SetString(User_Defined_Accent_Color,ff7fb069)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=ff7fb069)</onclick>
+					</item>
+			</content>
+		</control>
+		<control type="list" id="9500">
+			<left>80</left>
+			<top>640</top>
+			<width>1760</width>
+			<height>420</height>
+			<onup>9510</onup>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="1760" height="84">
+					<control type="image">
+						<top>22</top>
+						<width>40</width>
+						<height>40</height>
+						<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_watched_done_bold.png</texture>
+						<visible>String.IsEqual(ListItem.Property(current),true)</visible>
+					</control>
+					<control type="label">
+						<left>70</left>
+						<width>620</width>
+						<height>84</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>true</visible>
+					</control>
+					<control type="label">
+						<left>700</left>
+						<width>1060</width>
+						<height>84</height>
+						<aligny>center</aligny>
+						<font>Nickel_Body</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$VAR[Nickel_Accent_Sublabel]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="1760" height="84">
+					<control type="image">
+						<top>22</top>
+						<width>40</width>
+						<height>40</height>
+						<texture colordiffuse="$VAR[Light_Color]">nickel/icons/osd_watched_done_bold.png</texture>
+						<visible>String.IsEqual(ListItem.Property(current),true)</visible>
+					</control>
+					<control type="label">
+						<left>70</left>
+						<width>620</width>
+						<height>84</height>
+						<aligny>center</aligny>
+						<font>Nickel_List_Focused</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>Control.HasFocus(9500)</visible>
+					</control>
+					<control type="label">
+						<left>70</left>
+						<width>620</width>
+						<height>84</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(9500)</visible>
+					</control>
+					<control type="label">
+						<left>700</left>
+						<width>1060</width>
+						<height>84</height>
+						<aligny>center</aligny>
+						<font>Nickel_Body</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$VAR[Nickel_Accent_Sublabel]</label>
+					</control>
+				</focusedlayout>
+			<content>
+					<item>
+						<label>Couleur libre…</label>
+						<property name="color">ffebedee</property>
+						<property name="custom">true</property>
+						<property name="current">$VAR[Nickel_Accent_Current_Custom]</property>
+						<onclick>Skin.SetColor(User_Defined_Accent_Color,31410,dad4c6)</onclick>
+						<onclick>RunScript(script.nickel.helper,action=hex_contrast_check,hex=$INFO[Skin.String(User_Defined_Accent_Color)])</onclick>
+					</item>
+					<item>
+						<label>Séparateur</label>
+						<property name="kind">Nickel_Sep_Shape</property>
+						<property name="color">ffebedee</property>
+						<onclick condition="[String.IsEmpty(Skin.String(Nickel_Sep_Shape)) | String.IsEqual(Skin.String(Nickel_Sep_Shape),slash)]">Skin.SetString(Nickel_Sep_Shape,dash)</onclick>
+						<onclick condition="String.IsEqual(Skin.String(Nickel_Sep_Shape),dash)">Skin.SetString(Nickel_Sep_Shape,star)</onclick>
+						<onclick condition="String.IsEqual(Skin.String(Nickel_Sep_Shape),star)">Skin.SetString(Nickel_Sep_Shape,dot)</onclick>
+						<onclick condition="String.IsEqual(Skin.String(Nickel_Sep_Shape),dot)">Skin.SetString(Nickel_Sep_Shape,square)</onclick>
+						<onclick condition="String.IsEqual(Skin.String(Nickel_Sep_Shape),square)">Skin.SetString(Nickel_Sep_Shape,slash)</onclick>
+						<onclick condition="String.IsEmpty(Skin.String(Nickel_Sep_Weight))">Skin.SetString(Nickel_Sep_Weight,normal)</onclick>
+						<onclick condition="String.IsEmpty(Skin.String(Nickel_Sep_Size))">Skin.SetString(Nickel_Sep_Size,l)</onclick>
+						<onclick>SetProperty(nickel_appearance_row,1,home)</onclick>
+						<onclick>Dialog.Close(1198,true)</onclick>
+						<onclick>ActivateWindow(1198)</onclick>
+					</item>
+					<item>
+						<label>Épaisseur</label>
+						<property name="kind">Nickel_Sep_Weight</property>
+						<property name="color">ffebedee</property>
+						<onclick condition="[String.IsEmpty(Skin.String(Nickel_Sep_Weight)) | String.IsEqual(Skin.String(Nickel_Sep_Weight),normal)]">Skin.SetString(Nickel_Sep_Weight,bold)</onclick>
+						<onclick condition="String.IsEqual(Skin.String(Nickel_Sep_Weight),bold)">Skin.SetString(Nickel_Sep_Weight,fine)</onclick>
+						<onclick condition="String.IsEqual(Skin.String(Nickel_Sep_Weight),fine)">Skin.SetString(Nickel_Sep_Weight,normal)</onclick>
+						<onclick condition="String.IsEmpty(Skin.String(Nickel_Sep_Shape))">Skin.SetString(Nickel_Sep_Shape,slash)</onclick>
+						<onclick condition="String.IsEmpty(Skin.String(Nickel_Sep_Size))">Skin.SetString(Nickel_Sep_Size,l)</onclick>
+						<onclick>SetProperty(nickel_appearance_row,2,home)</onclick>
+						<onclick>Dialog.Close(1198,true)</onclick>
+						<onclick>ActivateWindow(1198)</onclick>
+					</item>
+					<item>
+						<label>Taille</label>
+						<property name="kind">Nickel_Sep_Size</property>
+						<property name="color">ffebedee</property>
+						<onclick condition="[String.IsEmpty(Skin.String(Nickel_Sep_Size)) | String.IsEqual(Skin.String(Nickel_Sep_Size),l)]">Skin.SetString(Nickel_Sep_Size,m)</onclick>
+						<onclick condition="String.IsEqual(Skin.String(Nickel_Sep_Size),m)">Skin.SetString(Nickel_Sep_Size,s)</onclick>
+						<onclick condition="String.IsEqual(Skin.String(Nickel_Sep_Size),s)">Skin.SetString(Nickel_Sep_Size,l)</onclick>
+						<onclick condition="String.IsEmpty(Skin.String(Nickel_Sep_Shape))">Skin.SetString(Nickel_Sep_Shape,slash)</onclick>
+						<onclick condition="String.IsEmpty(Skin.String(Nickel_Sep_Weight))">Skin.SetString(Nickel_Sep_Weight,normal)</onclick>
+						<onclick>SetProperty(nickel_appearance_row,3,home)</onclick>
+						<onclick>Dialog.Close(1198,true)</onclick>
+						<onclick>ActivateWindow(1198)</onclick>
+					</item>
+			</content>
+		</control>
+		<control type="image">
+			<left>936</left>
+			<top>596</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>Container(9500).HasPrevious</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image">
+			<left>936</left>
+			<top>1032</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>Container(9500).HasNext</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+	</controls>
+</window>

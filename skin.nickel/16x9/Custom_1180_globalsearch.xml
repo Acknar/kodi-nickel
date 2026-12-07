@@ -1,0 +1,1588 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : résultats de la recherche (loupe de l'accueil, des onglets et de Streaming) : rangées Films, Séries, Documentaires, Épisodes de la bibliothèque, ou Films et Séries de TMDb depuis Streaming ; taille des affiches adaptée au nombre de résultats (helper : globalsearch_input).
+	Fichier généré par tools/gen_dialogs.py : modifier le générateur, pas ce fichier.
+-->
+<window type="dialog" id="1180">
+	<!-- globalsearch -->
+	<backgroundcolor>nickel_bg</backgroundcolor>
+	<defaultcontrol always="true">9800</defaultcontrol>
+	<animation effect="fade" start="0" end="100" time="180">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>48</top>
+			<width>1500</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>Nickel_Bar_Title</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>Recherche : « $INFO[Skin.String(globalsearch)] »</label>
+		</control>
+		<control type="label">
+			<right>80</right>
+			<top>48</top>
+			<width>240</width>
+			<height>64</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>Nickel_Clock</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$INFO[System.Time]</label>
+			<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+		</control>
+		<control type="grouplist" id="9800">
+			<left>76</left>
+			<top>130</top>
+			<width>1800</width>
+			<height>820</height>
+			<orientation>vertical</orientation>
+			<itemgap>10</itemgap>
+			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<onup>9810</onup>
+			<visible>String.IsEqual(Window(home).Property(nickel_search_size),0)</visible>
+			<!-- Films (library) -->
+			<control type="group">
+				<height>398</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Films$INFO[Window(home).Property(nickel_search_n_films), / ]</label>
+				</control>
+				<control type="list" id="9820">
+					<top>44</top>
+					<width>1800</width>
+					<height>354</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9830</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9840</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9850</ondown>
+					<onup>9810</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="246" height="354">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>216</width>
+						<height>324</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="246" height="354">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>216</width>
+						<height>324</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9820)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+				</control>
+			</control>
+			<!-- Séries (library) -->
+			<control type="group">
+				<height>398</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Séries$INFO[Window(home).Property(nickel_search_n_series), / ]</label>
+				</control>
+				<control type="list" id="9830">
+					<top>44</top>
+					<width>1800</width>
+					<height>354</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9840</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9850</ondown>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9820</onup>
+					<onclick>ActivateWindow(Videos,$INFO[ListItem.FolderPath],return)</onclick>
+				<itemlayout width="246" height="354">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>216</width>
+						<height>324</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="246" height="354">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>216</width>
+						<height>324</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9830)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</content>
+				</control>
+			</control>
+			<!-- Documentaires (library) -->
+			<control type="group">
+				<height>398</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Documentaires$INFO[Window(home).Property(nickel_search_n_docus), / ]</label>
+				</control>
+				<control type="list" id="9840">
+					<top>44</top>
+					<width>1800</width>
+					<height>354</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9850</ondown>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9830</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9820</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="246" height="354">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>216</width>
+						<height>324</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="246" height="354">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>216</width>
+						<height>324</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9840)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+				</control>
+			</control>
+			<!-- Épisodes (library) -->
+			<control type="group">
+				<height>268</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Épisodes$INFO[Window(home).Property(nickel_search_n_episodes), / ]</label>
+				</control>
+				<control type="list" id="9850">
+					<top>44</top>
+					<width>1800</width>
+					<height>224</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9840</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9830</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9820</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="375" height="224">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>345</width>
+						<height>194</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Episode_Thumb]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="375" height="224">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>345</width>
+						<height>194</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Episode_Thumb]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9850)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://recentlyaddedepisodes/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22episodes%22%7D</content>
+				</control>
+			</control>
+			<!-- Films (streaming) -->
+			<control type="group">
+				<height>398</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_films),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Films$INFO[Window(home).Property(nickel_search_n_tmdb_films), / ]</label>
+				</control>
+				<control type="list" id="9860">
+					<top>44</top>
+					<width>1800</width>
+					<height>354</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_series),0)">9870</ondown>
+					<onup>9810</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="246" height="354">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>216</width>
+						<height>324</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="246" height="354">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>216</width>
+						<height>324</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9860)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" limit="40">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=movie&amp;query=$INFO[Skin.String(globalsearch)]</content>
+				</control>
+			</control>
+			<!-- Séries (streaming) -->
+			<control type="group">
+				<height>398</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_series),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Séries$INFO[Window(home).Property(nickel_search_n_tmdb_series), / ]</label>
+				</control>
+				<control type="list" id="9870">
+					<top>44</top>
+					<width>1800</width>
+					<height>354</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_films),0)">9860</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="246" height="354">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>216</width>
+						<height>324</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="246" height="354">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>216</width>
+						<height>324</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9870)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" limit="40">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=tv&amp;query=$INFO[Skin.String(globalsearch)]</content>
+				</control>
+			</control>
+		</control>
+		<control type="image">
+			<left>928</left>
+			<top>84</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>Container(9800).HasPrevious</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image">
+			<left>928</left>
+			<top>952</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>Container(9800).HasNext</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="grouplist" id="9801">
+			<left>76</left>
+			<top>130</top>
+			<width>1800</width>
+			<height>820</height>
+			<orientation>vertical</orientation>
+			<itemgap>10</itemgap>
+			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<onup>9810</onup>
+			<visible>String.IsEqual(Window(home).Property(nickel_search_size),1)</visible>
+			<!-- Films (library) -->
+			<control type="group">
+				<height>449</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Films$INFO[Window(home).Property(nickel_search_n_films), / ]</label>
+				</control>
+				<control type="list" id="9821">
+					<top>44</top>
+					<width>1800</width>
+					<height>405</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9831</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9841</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9851</ondown>
+					<onup>9810</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="280" height="405">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>250</width>
+						<height>375</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="280" height="405">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>250</width>
+						<height>375</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9821)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+				</control>
+			</control>
+			<!-- Séries (library) -->
+			<control type="group">
+				<height>449</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Séries$INFO[Window(home).Property(nickel_search_n_series), / ]</label>
+				</control>
+				<control type="list" id="9831">
+					<top>44</top>
+					<width>1800</width>
+					<height>405</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9841</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9851</ondown>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9821</onup>
+					<onclick>ActivateWindow(Videos,$INFO[ListItem.FolderPath],return)</onclick>
+				<itemlayout width="280" height="405">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>250</width>
+						<height>375</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="280" height="405">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>250</width>
+						<height>375</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9831)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</content>
+				</control>
+			</control>
+			<!-- Documentaires (library) -->
+			<control type="group">
+				<height>449</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Documentaires$INFO[Window(home).Property(nickel_search_n_docus), / ]</label>
+				</control>
+				<control type="list" id="9841">
+					<top>44</top>
+					<width>1800</width>
+					<height>405</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9851</ondown>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9831</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9821</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="280" height="405">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>250</width>
+						<height>375</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="280" height="405">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>250</width>
+						<height>375</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9841)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+				</control>
+			</control>
+			<!-- Épisodes (library) -->
+			<control type="group">
+				<height>299</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Épisodes$INFO[Window(home).Property(nickel_search_n_episodes), / ]</label>
+				</control>
+				<control type="list" id="9851">
+					<top>44</top>
+					<width>1800</width>
+					<height>255</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9841</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9831</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9821</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="430" height="255">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>225</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Episode_Thumb]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="430" height="255">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>225</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Episode_Thumb]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9851)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://recentlyaddedepisodes/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22episodes%22%7D</content>
+				</control>
+			</control>
+			<!-- Films (streaming) -->
+			<control type="group">
+				<height>449</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_films),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Films$INFO[Window(home).Property(nickel_search_n_tmdb_films), / ]</label>
+				</control>
+				<control type="list" id="9861">
+					<top>44</top>
+					<width>1800</width>
+					<height>405</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_series),0)">9871</ondown>
+					<onup>9810</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="280" height="405">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>250</width>
+						<height>375</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="280" height="405">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>250</width>
+						<height>375</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9861)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" limit="40">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=movie&amp;query=$INFO[Skin.String(globalsearch)]</content>
+				</control>
+			</control>
+			<!-- Séries (streaming) -->
+			<control type="group">
+				<height>449</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_series),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Séries$INFO[Window(home).Property(nickel_search_n_tmdb_series), / ]</label>
+				</control>
+				<control type="list" id="9871">
+					<top>44</top>
+					<width>1800</width>
+					<height>405</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_films),0)">9861</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="280" height="405">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>250</width>
+						<height>375</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="280" height="405">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>250</width>
+						<height>375</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9871)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" limit="40">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=tv&amp;query=$INFO[Skin.String(globalsearch)]</content>
+				</control>
+			</control>
+		</control>
+		<control type="image">
+			<left>928</left>
+			<top>84</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>Container(9801).HasPrevious</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image">
+			<left>928</left>
+			<top>952</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>Container(9801).HasNext</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="grouplist" id="9802">
+			<left>76</left>
+			<top>130</top>
+			<width>1800</width>
+			<height>820</height>
+			<orientation>vertical</orientation>
+			<itemgap>10</itemgap>
+			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<onup>9810</onup>
+			<visible>String.IsEqual(Window(home).Property(nickel_search_size),2)</visible>
+			<!-- Films (library) -->
+			<control type="group">
+				<height>509</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Films$INFO[Window(home).Property(nickel_search_n_films), / ]</label>
+				</control>
+				<control type="list" id="9822">
+					<top>44</top>
+					<width>1800</width>
+					<height>465</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9832</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9842</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9852</ondown>
+					<onup>9810</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="320" height="465">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>290</width>
+						<height>435</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="320" height="465">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>290</width>
+						<height>435</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9822)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+				</control>
+			</control>
+			<!-- Séries (library) -->
+			<control type="group">
+				<height>509</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Séries$INFO[Window(home).Property(nickel_search_n_series), / ]</label>
+				</control>
+				<control type="list" id="9832">
+					<top>44</top>
+					<width>1800</width>
+					<height>465</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9842</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9852</ondown>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9822</onup>
+					<onclick>ActivateWindow(Videos,$INFO[ListItem.FolderPath],return)</onclick>
+				<itemlayout width="320" height="465">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>290</width>
+						<height>435</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="320" height="465">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>290</width>
+						<height>435</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9832)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</content>
+				</control>
+			</control>
+			<!-- Documentaires (library) -->
+			<control type="group">
+				<height>509</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Documentaires$INFO[Window(home).Property(nickel_search_n_docus), / ]</label>
+				</control>
+				<control type="list" id="9842">
+					<top>44</top>
+					<width>1800</width>
+					<height>465</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9852</ondown>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9832</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9822</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="320" height="465">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>290</width>
+						<height>435</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="320" height="465">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>290</width>
+						<height>435</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9842)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+				</control>
+			</control>
+			<!-- Épisodes (library) -->
+			<control type="group">
+				<height>335</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Épisodes$INFO[Window(home).Property(nickel_search_n_episodes), / ]</label>
+				</control>
+				<control type="list" id="9852">
+					<top>44</top>
+					<width>1800</width>
+					<height>291</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9842</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9832</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9822</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="494" height="291">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>464</width>
+						<height>261</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Episode_Thumb]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="494" height="291">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>464</width>
+						<height>261</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Episode_Thumb]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9852)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://recentlyaddedepisodes/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22episodes%22%7D</content>
+				</control>
+			</control>
+			<!-- Films (streaming) -->
+			<control type="group">
+				<height>509</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_films),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Films$INFO[Window(home).Property(nickel_search_n_tmdb_films), / ]</label>
+				</control>
+				<control type="list" id="9862">
+					<top>44</top>
+					<width>1800</width>
+					<height>465</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_series),0)">9872</ondown>
+					<onup>9810</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="320" height="465">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>290</width>
+						<height>435</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="320" height="465">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>290</width>
+						<height>435</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9862)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" limit="40">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=movie&amp;query=$INFO[Skin.String(globalsearch)]</content>
+				</control>
+			</control>
+			<!-- Séries (streaming) -->
+			<control type="group">
+				<height>509</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_series),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Séries$INFO[Window(home).Property(nickel_search_n_tmdb_series), / ]</label>
+				</control>
+				<control type="list" id="9872">
+					<top>44</top>
+					<width>1800</width>
+					<height>465</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_films),0)">9862</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="320" height="465">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>290</width>
+						<height>435</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="320" height="465">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>290</width>
+						<height>435</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9872)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" limit="40">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=tv&amp;query=$INFO[Skin.String(globalsearch)]</content>
+				</control>
+			</control>
+		</control>
+		<control type="image">
+			<left>928</left>
+			<top>84</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>Container(9802).HasPrevious</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image">
+			<left>928</left>
+			<top>952</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>Container(9802).HasNext</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="grouplist" id="9803">
+			<left>76</left>
+			<top>130</top>
+			<width>1800</width>
+			<height>820</height>
+			<orientation>vertical</orientation>
+			<itemgap>10</itemgap>
+			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<onup>9810</onup>
+			<visible>String.IsEqual(Window(home).Property(nickel_search_size),3)</visible>
+			<!-- Films (library) -->
+			<control type="group">
+				<height>584</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Films$INFO[Window(home).Property(nickel_search_n_films), / ]</label>
+				</control>
+				<control type="list" id="9823">
+					<top>44</top>
+					<width>1800</width>
+					<height>540</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9833</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9843</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9853</ondown>
+					<onup>9810</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="370" height="540">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>340</width>
+						<height>510</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="370" height="540">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>340</width>
+						<height>510</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9823)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+				</control>
+			</control>
+			<!-- Séries (library) -->
+			<control type="group">
+				<height>584</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Séries$INFO[Window(home).Property(nickel_search_n_series), / ]</label>
+				</control>
+				<control type="list" id="9833">
+					<top>44</top>
+					<width>1800</width>
+					<height>540</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9843</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9853</ondown>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9823</onup>
+					<onclick>ActivateWindow(Videos,$INFO[ListItem.FolderPath],return)</onclick>
+				<itemlayout width="370" height="540">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>340</width>
+						<height>510</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="370" height="540">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>340</width>
+						<height>510</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9833)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</content>
+				</control>
+			</control>
+			<!-- Documentaires (library) -->
+			<control type="group">
+				<height>584</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Documentaires$INFO[Window(home).Property(nickel_search_n_docus), / ]</label>
+				</control>
+				<control type="list" id="9843">
+					<top>44</top>
+					<width>1800</width>
+					<height>540</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9853</ondown>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9833</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9823</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="370" height="540">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>340</width>
+						<height>510</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="370" height="540">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>340</width>
+						<height>510</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9843)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+				</control>
+			</control>
+			<!-- Épisodes (library) -->
+			<control type="group">
+				<height>380</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Épisodes$INFO[Window(home).Property(nickel_search_n_episodes), / ]</label>
+				</control>
+				<control type="list" id="9853">
+					<top>44</top>
+					<width>1800</width>
+					<height>336</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9843</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9833</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9823</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="574" height="336">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>544</width>
+						<height>306</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Episode_Thumb]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="574" height="336">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>544</width>
+						<height>306</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Episode_Thumb]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9853)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://recentlyaddedepisodes/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22episodes%22%7D</content>
+				</control>
+			</control>
+			<!-- Films (streaming) -->
+			<control type="group">
+				<height>584</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_films),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Films$INFO[Window(home).Property(nickel_search_n_tmdb_films), / ]</label>
+				</control>
+				<control type="list" id="9863">
+					<top>44</top>
+					<width>1800</width>
+					<height>540</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_series),0)">9873</ondown>
+					<onup>9810</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="370" height="540">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>340</width>
+						<height>510</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="370" height="540">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>340</width>
+						<height>510</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9863)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" limit="40">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=movie&amp;query=$INFO[Skin.String(globalsearch)]</content>
+				</control>
+			</control>
+			<!-- Séries (streaming) -->
+			<control type="group">
+				<height>584</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_series),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Séries$INFO[Window(home).Property(nickel_search_n_tmdb_series), / ]</label>
+				</control>
+				<control type="list" id="9873">
+					<top>44</top>
+					<width>1800</width>
+					<height>540</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_films),0)">9863</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="370" height="540">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>340</width>
+						<height>510</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="370" height="540">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>340</width>
+						<height>510</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9873)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" limit="40">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=tv&amp;query=$INFO[Skin.String(globalsearch)]</content>
+				</control>
+			</control>
+		</control>
+		<control type="image">
+			<left>928</left>
+			<top>84</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>Container(9803).HasPrevious</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image">
+			<left>928</left>
+			<top>952</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>Container(9803).HasNext</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="grouplist" id="9804">
+			<left>76</left>
+			<top>130</top>
+			<width>1800</width>
+			<height>820</height>
+			<orientation>vertical</orientation>
+			<itemgap>10</itemgap>
+			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<onup>9810</onup>
+			<visible>String.IsEqual(Window(home).Property(nickel_search_size),4)</visible>
+			<!-- Films (library) -->
+			<control type="group">
+				<height>674</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Films$INFO[Window(home).Property(nickel_search_n_films), / ]</label>
+				</control>
+				<control type="list" id="9824">
+					<top>44</top>
+					<width>1800</width>
+					<height>630</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9834</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9844</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9854</ondown>
+					<onup>9810</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="430" height="630">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>600</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="430" height="630">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>600</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9824)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+				</control>
+			</control>
+			<!-- Séries (library) -->
+			<control type="group">
+				<height>674</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Séries$INFO[Window(home).Property(nickel_search_n_series), / ]</label>
+				</control>
+				<control type="list" id="9834">
+					<top>44</top>
+					<width>1800</width>
+					<height>630</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9844</ondown>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9854</ondown>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9824</onup>
+					<onclick>ActivateWindow(Videos,$INFO[ListItem.FolderPath],return)</onclick>
+				<itemlayout width="430" height="630">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>600</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="430" height="630">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>600</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9834)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</content>
+				</control>
+			</control>
+			<!-- Documentaires (library) -->
+			<control type="group">
+				<height>674</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Documentaires$INFO[Window(home).Property(nickel_search_n_docus), / ]</label>
+				</control>
+				<control type="list" id="9844">
+					<top>44</top>
+					<width>1800</width>
+					<height>630</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)">9854</ondown>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9834</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9824</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="430" height="630">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>600</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="430" height="630">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>600</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9844)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</content>
+				</control>
+			</control>
+			<!-- Épisodes (library) -->
+			<control type="group">
+				<height>434</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_episodes),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Épisodes$INFO[Window(home).Property(nickel_search_n_episodes), / ]</label>
+				</control>
+				<control type="list" id="9854">
+					<top>44</top>
+					<width>1800</width>
+					<height>390</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_docus),0)">9844</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_series),0)">9834</onup>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_films),0)">9824</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="670" height="390">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>640</width>
+						<height>360</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Episode_Thumb]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="670" height="390">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>640</width>
+						<height>360</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$VAR[Nickel_Episode_Thumb]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9854)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" sortby="title" limit="40">videodb://recentlyaddedepisodes/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22episodes%22%7D</content>
+				</control>
+			</control>
+			<!-- Films (streaming) -->
+			<control type="group">
+				<height>674</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_films),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Films$INFO[Window(home).Property(nickel_search_n_tmdb_films), / ]</label>
+				</control>
+				<control type="list" id="9864">
+					<top>44</top>
+					<width>1800</width>
+					<height>630</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<ondown condition="Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_series),0)">9874</ondown>
+					<onup>9810</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="430" height="630">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>600</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="430" height="630">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>600</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9864)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" limit="40">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=movie&amp;query=$INFO[Skin.String(globalsearch)]</content>
+				</control>
+			</control>
+			<!-- Séries (streaming) -->
+			<control type="group">
+				<height>674</height>
+				<visible>Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_series),0)</visible>
+				<control type="label">
+					<left>4</left>
+					<width>1200</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>nickel_dim</textcolor>
+					<label>Séries$INFO[Window(home).Property(nickel_search_n_tmdb_series), / ]</label>
+				</control>
+				<control type="list" id="9874">
+					<top>44</top>
+					<width>1800</width>
+					<height>630</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">250</scrolltime>
+					<onup condition="Integer.IsGreater(Window(home).Property(nickel_search_n_tmdb_films),0)">9864</onup>
+					<onclick>Action(Info)</onclick>
+				<itemlayout width="430" height="630">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>600</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+				</itemlayout>
+				<focusedlayout width="430" height="630">
+					<control type="image">
+						<left>6</left>
+						<top>14</top>
+						<width>400</width>
+						<height>600</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+						<animation effect="zoom" start="100" end="106" center="auto" time="150" condition="Control.HasFocus(9874)">Conditional</animation>
+					</control>
+				</focusedlayout>
+					<content target="videos" limit="40">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=tv&amp;query=$INFO[Skin.String(globalsearch)]</content>
+				</control>
+			</control>
+		</control>
+		<control type="image">
+			<left>928</left>
+			<top>84</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>Container(9804).HasPrevious</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image">
+			<left>928</left>
+			<top>952</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>Container(9804).HasNext</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>968</top>
+			<width>1760</width>
+			<height>52</height>
+			<font>Nickel_Heading</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$VAR[Nickel_Search_Focus_Title]</label>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>1018</top>
+			<width>1760</width>
+			<height>40</height>
+			<font>Nickel_Meta</font>
+			<textcolor>nickel_text2</textcolor>
+			<label>[UPPERCASE]$VAR[Nickel_Search_Focus_Meta][/UPPERCASE]</label>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>180</top>
+			<width>1500</width>
+			<height>60</height>
+			<font>Nickel_List</font>
+			<textcolor>nickel_dim</textcolor>
+			<label>$INFO[Window(home).Property(nickel_search_empty)]</label>
+		</control>
+		<control type="button" id="9810">
+			<visible allowhiddenfocus="true">false</visible>
+			<onfocus>Dialog.Close(1180)</onfocus>
+			<onfocus>RunScript(script.nickel.helper,action=globalsearch_input)</onfocus>
+		</control>
+	</controls>
+</window>

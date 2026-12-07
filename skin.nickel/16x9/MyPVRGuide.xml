@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nickel : guide des programmes (grille 10, voir Nickel_Guide.xml). -->
+<window>
+	<!-- tvguide -->
+	<!-- en quittant le guide (sauf vers les chaînes ou le plein écran), le direct s'arrête comme pour les chaînes -->
+	<onunload condition="Pvr.IsPlayingTv + !Window.Next(fullscreenvideo) + !Window.Next(tvchannels) + !Window.Next(videoosd) + !Window.Next(pvrguideinfo)">PlayerControl(Stop)</onunload>
+	<onload>RunScript(script.nickel.helper,action=nickel_tv_logos)</onload>
+	<defaultcontrol always="true">10</defaultcontrol>
+	<backgroundcolor>nickel_bg</backgroundcolor>
+	<views>10</views>
+	<controls>
+		<include content="Nickel_Guide_View" />
+	</controls>
+</window>

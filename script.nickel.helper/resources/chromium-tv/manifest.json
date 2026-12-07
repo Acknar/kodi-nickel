@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Nickel TV",
+  "version": "1.6.1",
+  "description": "Chromium de la session TV (skin Nickel) : page de départ à la télécommande, Retour = page précédente, barre de recherche par Haut en haut de page.",
+  "permissions": [
+    "topSites",
+    "bookmarks",
+    "favicon",
+    "storage",
+    "tabs"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "kb.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "bg.js"
+  }
+}

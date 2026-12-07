@@ -1,0 +1,786 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Généré par tools/gen_home_rows.py : ne pas modifier à la main. -->
+<includes>
+	<expression name="Nickel_Home_Rows_Focus">[Control.HasFocus(4599) | Control.HasFocus(4600) | Control.HasFocus(4601) | Control.HasFocus(4602)]</expression>
+	<expression name="Nickel_Has_Rows">Integer.IsGreater(Container(4599).NumItems,0) | Integer.IsGreater(Container(4600).NumItems,0) | Integer.IsGreater(Container(4601).NumItems,0) | Integer.IsGreater(Container(4602).NumItems,0) | $EXP[Nickel_Browse_Has_Rows]</expression>
+	<expression name="Nickel_Down_Opens">![String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + !String.IsEmpty(Container(3000).ListItem.Property(action))</expression>
+	<expression name="Nickel_First_Setup">[String.IsEqual(Container(3000).ListItem.Property(name),films) + String.IsEmpty(Skin.String(Nickel_Lib_films)) + !Library.HasContent(Movies)] | [String.IsEqual(Container(3000).ListItem.Property(name),series) + String.IsEmpty(Skin.String(Nickel_Lib_series)) + !Library.HasContent(TVShows)] | [String.IsEqual(Container(3000).ListItem.Property(name),streaming) + String.IsEmpty(Skin.String(Nickel_App_streaming))] | [String.IsEqual(Container(3000).ListItem.Property(name),youtube) + String.IsEmpty(Skin.String(Nickel_App_youtube))] | [String.IsEqual(Container(3000).ListItem.Property(name),web) + String.IsEmpty(Skin.String(Nickel_App_web))] | [String.IsEqual(Container(3000).ListItem.Property(name),tv) + String.IsEmpty(Skin.String(Nickel_TV_Provider)) + !PVR.HasTVChannels]</expression>
+	<expression name="Nickel_Direct_Entry">$EXP[Nickel_First_Setup] | [String.IsEqual(Container(3000).ListItem.Property(name),films) + !String.IsEmpty(Skin.String(Nickel_Lib_films)) + !String.IsEqual(Skin.String(Nickel_Lib_films),library)] | [String.IsEqual(Container(3000).ListItem.Property(name),series) + !String.IsEmpty(Skin.String(Nickel_Lib_series)) + !String.IsEqual(Skin.String(Nickel_Lib_series),library)] | [String.IsEqual(Container(3000).ListItem.Property(name),streaming) + !String.IsEqual(Skin.String(Nickel_App_streaming),nickel)]</expression>
+	<variable name="Nickel_Quick_Title_4599">
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),youtube)">Raccourcis</value>
+		<value>Récent</value>
+	</variable>
+	<variable name="Nickel_Home_Background">
+		<value condition="[Control.HasFocus(4600) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4600).ListItem.Art(fanart))">$INFO[Container(4600).ListItem.Art(fanart)]</value>
+		<value condition="[Control.HasFocus(4600) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4600).ListItem.Art(tvshow.fanart))">$INFO[Container(4600).ListItem.Art(tvshow.fanart)]</value>
+		<value condition="[Control.HasFocus(4600) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4600).ListItem.Art(thumb))">$INFO[Container(4600).ListItem.Art(thumb)]</value>
+		<value condition="[Control.HasFocus(4600) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4600).ListItem.Art(poster))">$INFO[Container(4600).ListItem.Art(poster)]</value>
+		<value condition="[Control.HasFocus(4601) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4601).ListItem.Art(fanart))">$INFO[Container(4601).ListItem.Art(fanart)]</value>
+		<value condition="[Control.HasFocus(4601) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4601).ListItem.Art(tvshow.fanart))">$INFO[Container(4601).ListItem.Art(tvshow.fanart)]</value>
+		<value condition="[Control.HasFocus(4601) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4601).ListItem.Art(thumb))">$INFO[Container(4601).ListItem.Art(thumb)]</value>
+		<value condition="[Control.HasFocus(4601) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4601).ListItem.Art(poster))">$INFO[Container(4601).ListItem.Art(poster)]</value>
+		<value condition="[Control.HasFocus(4602) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4602).ListItem.Art(fanart))">$INFO[Container(4602).ListItem.Art(fanart)]</value>
+		<value condition="[Control.HasFocus(4602) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4602).ListItem.Art(tvshow.fanart))">$INFO[Container(4602).ListItem.Art(tvshow.fanart)]</value>
+		<value condition="[Control.HasFocus(4602) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4602).ListItem.Art(thumb))">$INFO[Container(4602).ListItem.Art(thumb)]</value>
+		<value condition="[Control.HasFocus(4602) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4602).NumItems,0)]] + !String.IsEmpty(Container(4602).ListItem.Art(poster))">$INFO[Container(4602).ListItem.Art(poster)]</value>
+		<value condition="!String.IsEmpty(Container(4600).ListItemAbsolute(0).Art(fanart))">$INFO[Container(4600).ListItemAbsolute(0).Art(fanart)]</value>
+		<value condition="!String.IsEmpty(Container(4600).ListItemAbsolute(0).Art(tvshow.fanart))">$INFO[Container(4600).ListItemAbsolute(0).Art(tvshow.fanart)]</value>
+		<value condition="!String.IsEmpty(Container(4600).ListItemAbsolute(0).Art(thumb))">$INFO[Container(4600).ListItemAbsolute(0).Art(thumb)]</value>
+		<value condition="!String.IsEmpty(Container(4600).ListItemAbsolute(0).Art(poster))">$INFO[Container(4600).ListItemAbsolute(0).Art(poster)]</value>
+		<value condition="!String.IsEmpty(Container(4601).ListItemAbsolute(0).Art(fanart))">$INFO[Container(4601).ListItemAbsolute(0).Art(fanart)]</value>
+		<value condition="!String.IsEmpty(Container(4601).ListItemAbsolute(0).Art(tvshow.fanart))">$INFO[Container(4601).ListItemAbsolute(0).Art(tvshow.fanart)]</value>
+		<value condition="!String.IsEmpty(Container(4601).ListItemAbsolute(0).Art(thumb))">$INFO[Container(4601).ListItemAbsolute(0).Art(thumb)]</value>
+		<value condition="!String.IsEmpty(Container(4601).ListItemAbsolute(0).Art(poster))">$INFO[Container(4601).ListItemAbsolute(0).Art(poster)]</value>
+		<value condition="!String.IsEmpty(Container(4602).ListItemAbsolute(0).Art(fanart))">$INFO[Container(4602).ListItemAbsolute(0).Art(fanart)]</value>
+		<value condition="!String.IsEmpty(Container(4602).ListItemAbsolute(0).Art(tvshow.fanart))">$INFO[Container(4602).ListItemAbsolute(0).Art(tvshow.fanart)]</value>
+		<value condition="!String.IsEmpty(Container(4602).ListItemAbsolute(0).Art(thumb))">$INFO[Container(4602).ListItemAbsolute(0).Art(thumb)]</value>
+		<value condition="!String.IsEmpty(Container(4602).ListItemAbsolute(0).Art(poster))">$INFO[Container(4602).ListItemAbsolute(0).Art(poster)]</value>
+	</variable>
+	<variable name="Nickel_Resume_Logo">
+		<value condition="Control.HasFocus(4599) + !String.IsEmpty(Container(4599).ListItem.Art(clearlogo))">$INFO[Container(4599).ListItem.Art(clearlogo)]</value>
+		<value condition="Control.HasFocus(4599)">$INFO[Container(4599).ListItem.Art(tvshow.clearlogo)]</value>
+		<value condition="Control.HasFocus(4600) + !String.IsEmpty(Container(4600).ListItem.Art(clearlogo))">$INFO[Container(4600).ListItem.Art(clearlogo)]</value>
+		<value condition="Control.HasFocus(4600)">$INFO[Container(4600).ListItem.Art(tvshow.clearlogo)]</value>
+		<value condition="Control.HasFocus(4601) + !String.IsEmpty(Container(4601).ListItem.Art(clearlogo))">$INFO[Container(4601).ListItem.Art(clearlogo)]</value>
+		<value condition="Control.HasFocus(4601)">$INFO[Container(4601).ListItem.Art(tvshow.clearlogo)]</value>
+		<value condition="Control.HasFocus(4602) + !String.IsEmpty(Container(4602).ListItem.Art(clearlogo))">$INFO[Container(4602).ListItem.Art(clearlogo)]</value>
+		<value condition="Control.HasFocus(4602)">$INFO[Container(4602).ListItem.Art(tvshow.clearlogo)]</value>
+	</variable>
+	<variable name="Nickel_Resume_Title">
+		<value condition="Control.HasFocus(4599) + String.IsEqual(Container(4599).ListItem.DBType,episode)">$INFO[Container(4599).ListItem.TVShowTitle]</value>
+		<value condition="Control.HasFocus(4599) + !String.IsEmpty(Container(4599).ListItem.Title)">$INFO[Container(4599).ListItem.Title]</value>
+		<value condition="Control.HasFocus(4599)">$INFO[Container(4599).ListItem.Label]</value>
+		<value condition="Control.HasFocus(4600) + String.IsEqual(Container(4600).ListItem.DBType,episode)">$INFO[Container(4600).ListItem.TVShowTitle]</value>
+		<value condition="Control.HasFocus(4600) + !String.IsEmpty(Container(4600).ListItem.Title)">$INFO[Container(4600).ListItem.Title]</value>
+		<value condition="Control.HasFocus(4600)">$INFO[Container(4600).ListItem.Label]</value>
+		<value condition="Control.HasFocus(4601) + String.IsEqual(Container(4601).ListItem.DBType,episode)">$INFO[Container(4601).ListItem.TVShowTitle]</value>
+		<value condition="Control.HasFocus(4601) + !String.IsEmpty(Container(4601).ListItem.Title)">$INFO[Container(4601).ListItem.Title]</value>
+		<value condition="Control.HasFocus(4601)">$INFO[Container(4601).ListItem.Label]</value>
+		<value condition="Control.HasFocus(4602) + String.IsEqual(Container(4602).ListItem.DBType,episode)">$INFO[Container(4602).ListItem.TVShowTitle]</value>
+		<value condition="Control.HasFocus(4602) + !String.IsEmpty(Container(4602).ListItem.Title)">$INFO[Container(4602).ListItem.Title]</value>
+		<value condition="Control.HasFocus(4602)">$INFO[Container(4602).ListItem.Label]</value>
+	</variable>
+	<variable name="Nickel_Resume_Meta">
+		<value condition="Control.HasFocus(4599) + String.IsEqual(Container(4599).ListItem.DBType,episode)">$INFO[Container(4599).ListItem.Season,S, / ]$INFO[Container(4599).ListItem.Episode,É, / ]$INFO[Container(4599).ListItem.Title,, / ]$INFO[Container(4599).ListItem.Duration(mins),, MIN]</value>
+		<value condition="Control.HasFocus(4599) + !String.IsEmpty(Container(4599).ListItem.Year)">$INFO[Container(4599).ListItem.Year]$INFO[Container(4599).ListItem.Duration(mins), / , MIN]$INFO[Container(4599).ListItem.Genre, / ]</value>
+		<value condition="Control.HasFocus(4599) + !String.IsEmpty(Container(4599).ListItem.Duration)">$INFO[Container(4599).ListItem.Duration(mins),, MIN]$INFO[Container(4599).ListItem.Genre, / ]</value>
+		<value condition="Control.HasFocus(4599)">$INFO[Container(4599).ListItem.Genre]</value>
+		<value condition="Control.HasFocus(4600) + String.IsEqual(Container(4600).ListItem.DBType,episode)">$INFO[Container(4600).ListItem.Season,S, / ]$INFO[Container(4600).ListItem.Episode,É, / ]$INFO[Container(4600).ListItem.Title,, / ]$INFO[Container(4600).ListItem.Duration(mins),, MIN]</value>
+		<value condition="Control.HasFocus(4600) + !String.IsEmpty(Container(4600).ListItem.Year)">$INFO[Container(4600).ListItem.Year]$INFO[Container(4600).ListItem.Duration(mins), / , MIN]$INFO[Container(4600).ListItem.Genre, / ]</value>
+		<value condition="Control.HasFocus(4600) + !String.IsEmpty(Container(4600).ListItem.Duration)">$INFO[Container(4600).ListItem.Duration(mins),, MIN]$INFO[Container(4600).ListItem.Genre, / ]</value>
+		<value condition="Control.HasFocus(4600)">$INFO[Container(4600).ListItem.Genre]</value>
+		<value condition="Control.HasFocus(4601) + String.IsEqual(Container(4601).ListItem.DBType,episode)">$INFO[Container(4601).ListItem.Season,S, / ]$INFO[Container(4601).ListItem.Episode,É, / ]$INFO[Container(4601).ListItem.Title,, / ]$INFO[Container(4601).ListItem.Duration(mins),, MIN]</value>
+		<value condition="Control.HasFocus(4601) + !String.IsEmpty(Container(4601).ListItem.Year)">$INFO[Container(4601).ListItem.Year]$INFO[Container(4601).ListItem.Duration(mins), / , MIN]$INFO[Container(4601).ListItem.Genre, / ]</value>
+		<value condition="Control.HasFocus(4601) + !String.IsEmpty(Container(4601).ListItem.Duration)">$INFO[Container(4601).ListItem.Duration(mins),, MIN]$INFO[Container(4601).ListItem.Genre, / ]</value>
+		<value condition="Control.HasFocus(4601)">$INFO[Container(4601).ListItem.Genre]</value>
+		<value condition="Control.HasFocus(4602) + String.IsEqual(Container(4602).ListItem.DBType,episode)">$INFO[Container(4602).ListItem.Season,S, / ]$INFO[Container(4602).ListItem.Episode,É, / ]$INFO[Container(4602).ListItem.Title,, / ]$INFO[Container(4602).ListItem.Duration(mins),, MIN]</value>
+		<value condition="Control.HasFocus(4602) + !String.IsEmpty(Container(4602).ListItem.Year)">$INFO[Container(4602).ListItem.Year]$INFO[Container(4602).ListItem.Duration(mins), / , MIN]$INFO[Container(4602).ListItem.Genre, / ]</value>
+		<value condition="Control.HasFocus(4602) + !String.IsEmpty(Container(4602).ListItem.Duration)">$INFO[Container(4602).ListItem.Duration(mins),, MIN]$INFO[Container(4602).ListItem.Genre, / ]</value>
+		<value condition="Control.HasFocus(4602)">$INFO[Container(4602).ListItem.Genre]</value>
+	</variable>
+	<variable name="Nickel_Resume_Plot">
+		<value condition="Control.HasFocus(4599)">$INFO[Container(4599).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(4600)">$INFO[Container(4600).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(4601)">$INFO[Container(4601).ListItem.Plot]</value>
+		<value condition="Control.HasFocus(4602)">$INFO[Container(4602).ListItem.Plot]</value>
+	</variable>
+	<expression name="Nickel_Resume_No_Logo">[!Control.HasFocus(4599) | [String.IsEmpty(Container(4599).ListItem.Art(clearlogo)) + String.IsEmpty(Container(4599).ListItem.Art(tvshow.clearlogo))]] + [!Control.HasFocus(4600) | [String.IsEmpty(Container(4600).ListItem.Art(clearlogo)) + String.IsEmpty(Container(4600).ListItem.Art(tvshow.clearlogo))]] + [!Control.HasFocus(4601) | [String.IsEmpty(Container(4601).ListItem.Art(clearlogo)) + String.IsEmpty(Container(4601).ListItem.Art(tvshow.clearlogo))]] + [!Control.HasFocus(4602) | [String.IsEmpty(Container(4602).ListItem.Art(clearlogo)) + String.IsEmpty(Container(4602).ListItem.Art(tvshow.clearlogo))]]</expression>
+	<variable name="Nickel_Quick_Content_4599">
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),tv)">plugin://script.nickel.helper/?info=nickel_recent&amp;section=tv&amp;widget=tv</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),web)">plugin://script.nickel.helper/?info=nickel_recent&amp;section=web&amp;widget=web</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),youtube)">plugin://script.nickel.helper/?info=nickel_recent&amp;section=youtube&amp;widget=youtube</value>
+		<value>plugin://script.nickel.helper/?info=nickel_empty</value>
+	</variable>
+	<variable name="Nickel_Quick_Content_4600">
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),films)">plugin://script.nickel.helper/?info=nickel_resume&amp;section=films&amp;r=$INFO[Window(home).Property(nickel_rows_rev)]&amp;widget=films</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),series)">plugin://script.nickel.helper/?info=nickel_resume&amp;section=series&amp;r=$INFO[Window(home).Property(nickel_rows_rev)]&amp;widget=series</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),tv)">plugin://script.nickel.helper/?info=nickel_resume&amp;section=tv&amp;r=$INFO[Window(home).Property(nickel_rows_rev)]&amp;widget=tv</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),youtube)">plugin://script.nickel.helper/?info=nickel_resume&amp;section=youtube&amp;r=$INFO[Window(home).Property(nickel_rows_rev)]&amp;widget=youtube</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),streaming)">plugin://script.nickel.helper/?info=nickel_resume&amp;section=streaming&amp;r=$INFO[Window(home).Property(nickel_rows_rev)]&amp;widget=streaming</value>
+		<value>plugin://script.nickel.helper/?info=nickel_empty</value>
+	</variable>
+	<variable name="Nickel_Quick_Content_4601">
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),films)">plugin://script.nickel.helper/?nickel=list&amp;kind=later&amp;section=films&amp;widget=films</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),series)">plugin://script.nickel.helper/?nickel=list&amp;kind=later&amp;section=series&amp;widget=series</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),tv)">plugin://script.nickel.helper/?nickel=list&amp;kind=later&amp;section=tv&amp;widget=tv</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),streaming)">plugin://script.nickel.helper/?nickel=list&amp;kind=later&amp;section=streaming&amp;widget=streaming</value>
+		<value>plugin://script.nickel.helper/?info=nickel_empty</value>
+	</variable>
+	<variable name="Nickel_Quick_Content_4602">
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),films)">plugin://script.nickel.helper/?nickel=list&amp;kind=fav&amp;section=films&amp;widget=films</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),series)">plugin://script.nickel.helper/?nickel=list&amp;kind=fav&amp;section=series&amp;widget=series</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),tv)">plugin://script.nickel.helper/?nickel=list&amp;kind=fav&amp;section=tv&amp;widget=tv</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),streaming)">plugin://script.nickel.helper/?nickel=list&amp;kind=fav&amp;section=streaming&amp;widget=streaming</value>
+		<value condition="String.IsEqual(Container(3000).ListItem.Property(name),web)">plugin://script.nickel.helper/?nickel=list&amp;kind=fav&amp;section=web&amp;widget=web</value>
+		<value>plugin://script.nickel.helper/?info=nickel_empty</value>
+	</variable>
+
+	<!-- sélection rapide (tools/gen_home_rows.py) : menu en haut à gauche, infos du titre, rangées Reprendre / Plus tard / Favoris -->
+	<include name="Nickel_Home_Resume">
+		<control type="group">
+			<visible>$EXP[Nickel_Home_Rows_Focus] + !$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible]</visible>
+			<animation effect="fade" start="0" end="100" time="350" delay="100">Visible</animation>
+			<animation effect="slide" start="0,240" end="0,0" time="450" tween="cubic" easing="out" condition="!String.IsEqual(Window(home).Property(nickel_from_lib),1)">Visible</animation>
+			<animation effect="slide" start="0,-170" end="0,0" time="450" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(nickel_from_lib),1)">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+			<animation effect="slide" end="0,-170" time="450" tween="cubic" easing="out" condition="$EXP[Nickel_Browse_Lib]">Hidden</animation>
+			<control type="image">
+				<left>80</left>
+				<top>170</top>
+				<width>620</width>
+				<height>230</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<fadetime>0</fadetime>
+				<texture>$VAR[Nickel_Resume_Logo]</texture>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>250</top>
+				<width>1100</width>
+				<height>140</height>
+				<aligny>bottom</aligny>
+				<font>Nickel_Title</font>
+				<textcolor>$VAR[Light_Color]</textcolor>
+				<label>$VAR[Nickel_Resume_Title]</label>
+				<visible>$EXP[Nickel_Resume_No_Logo]</visible>
+			</control>
+			<control type="label">
+				<left>80</left>
+				<top>430</top>
+				<width>1100</width>
+				<height>40</height>
+				<font>Nickel_Meta</font>
+				<textcolor>DDDAD4C6</textcolor>
+				<label>[UPPERCASE]$VAR[Nickel_Resume_Meta][/UPPERCASE]</label>
+			</control>
+			<control type="textbox">
+				<left>80</left>
+				<top>478</top>
+				<width>1100</width>
+				<height>104</height>
+				<aligny>top</aligny>
+				<font>Nickel_Body</font>
+				<textcolor>nickel_text2</textcolor>
+				<label>$VAR[Nickel_Resume_Plot]</label>
+				<autoscroll delay="13200" time="4400" repeat="10000">true</autoscroll>
+			</control>
+		</control>
+		<control type="group">
+			<left>80</left>
+			<top>684</top>
+			<!-- pas de <visible> ici : Kodi ne charge pas le contenu d'une liste dans un groupe caché -->
+			<animation effect="slide" end="0,-400" time="0" condition="[Control.HasFocus(4600) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]]">Conditional</animation>
+			<animation effect="slide" end="0,400" time="0" condition="[Control.HasFocus(4600) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]] + !Integer.IsGreater(Container(4599).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,-800" time="0" condition="[Control.HasFocus(4601) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]]">Conditional</animation>
+			<animation effect="slide" end="0,400" time="0" condition="[Control.HasFocus(4601) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]] + !Integer.IsGreater(Container(4599).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,400" time="0" condition="[Control.HasFocus(4601) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]] + !Integer.IsGreater(Container(4600).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,-1200" time="0" condition="[Control.HasFocus(4602) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4602).NumItems,0)]]">Conditional</animation>
+			<animation effect="slide" end="0,400" time="0" condition="[Control.HasFocus(4602) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4602).NumItems,0)]] + !Integer.IsGreater(Container(4599).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,400" time="0" condition="[Control.HasFocus(4602) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4602).NumItems,0)]] + !Integer.IsGreater(Container(4600).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,400" time="0" condition="[Control.HasFocus(4602) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4602).NumItems,0)]] + !Integer.IsGreater(Container(4601).NumItems,0)">Conditional</animation>
+			<control type="group">
+				<top>0</top>
+				<animation effect="fade" start="100" end="0" time="0" condition="![Control.HasFocus(4599) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4599).NumItems,0) + !Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]]">Conditional</animation>
+				<control type="label">
+					<top>-54</top>
+					<width>600</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>$VAR[Nickel_Quick_Title_4599]</label>
+					<visible>Integer.IsGreater(Container(4599).NumItems,0) + [Control.HasFocus(4599) | Control.HasFocus(4600) | Control.HasFocus(4601) | Control.HasFocus(4602)] + !$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible]</visible>
+					<animation effect="fade" start="0" end="100" time="350" delay="150">Visible</animation>
+					<!-- un seul fondu « Hidden » : deux fondus à conditions opposées laissaient l'accès rapide invisible -->
+					<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+					<animation effect="slide" end="0,-520" time="450" tween="cubic" easing="out" condition="$EXP[Nickel_Browse_Lib]">Hidden</animation>
+				</control>
+				<control type="list" id="4599">
+					<width>1840</width>
+					<height>340</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<visible allowhiddenfocus="true">[Control.HasFocus(4599) | Control.HasFocus(4600) | Control.HasFocus(4601) | Control.HasFocus(4602)] + !$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible]</visible>
+					<animation effect="fade" start="0" end="100" time="350" delay="150">Visible</animation>
+					<animation effect="slide" start="0,240" end="0,0" time="450" tween="cubic" easing="out" condition="!String.IsEqual(Window(home).Property(nickel_from_lib),1)">Visible</animation>
+					<animation effect="slide" start="0,-520" end="0,0" time="450" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(nickel_from_lib),1)">Visible</animation>
+					<!-- un seul fondu « Hidden » : deux fondus à conditions opposées laissaient l'accès rapide invisible -->
+					<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+					<animation effect="slide" end="0,-520" time="450" tween="cubic" easing="out" condition="$EXP[Nickel_Browse_Lib]">Hidden</animation>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock))">ClearProperty(nickel_b_last,home)</onup>
+					<onup condition="String.IsEmpty(Window(home).Property(nickel_rowlock))">3000</onup>
+					<ondown condition="Integer.IsGreater(Container(4600).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4600</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + Integer.IsGreater(Container(4601).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4601</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4602</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]">ClearProperty(nickel_b_lastlib,home)</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[!String.IsEmpty(Window(home).Property(nickel_b_search)) | [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))] + Integer.IsGreater(Container(4701).NumItems,12)]] | [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + $EXP[Nickel_B_One_Row] + Integer.IsGreater(Container(4701).NumItems,12)]]">4790</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + [!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))] + !Integer.IsGreater(Container(4701).NumItems,12)] | [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + $EXP[Nickel_B_One_Row] + !Integer.IsGreater(Container(4701).NumItems,12)]]">4791</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + [Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]">4701</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + Integer.IsGreater(Container(4702).NumItems,0)">4702</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + Integer.IsGreater(Container(4711).NumItems,0)">4711</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + Integer.IsGreater(Container(4712).NumItems,0)">4712</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + Integer.IsGreater(Container(4713).NumItems,0)">4713</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + Integer.IsGreater(Container(4714).NumItems,0)">4714</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + Integer.IsGreater(Container(4715).NumItems,0)">4715</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + Integer.IsGreater(Container(4716).NumItems,0)">4716</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + ![Integer.IsGreater(Container(4716).NumItems,0)] + Integer.IsGreater(Container(4717).NumItems,0)">4717</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + ![Integer.IsGreater(Container(4716).NumItems,0)] + ![Integer.IsGreater(Container(4717).NumItems,0)] + Integer.IsGreater(Container(4718).NumItems,0)">4718</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + $EXP[Nickel_B_Empty_Rows]">4499</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]">$INFO[Container(3000).ListItem.Property(action)]</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+					<!-- Retour : le menu principal (l'en-tête de l'accès rapide est celui du menu) ; filtres, tri et recherche de
+					     la catégorie effacés (une autre catégorie peut être choisie) -->
+					<onback>RunScript(script.nickel.helper,action=nickel_browse_reset)</onback>
+					<onback>ClearProperty(nickel_b_last,home)</onback>
+					<onback>SetFocus(3000)</onback>
+					<onfocus>SetProperty(nickel_b_last,4599,home)</onfocus>
+<onclick condition="[String.StartsWith(Container(4599).ListItem.FileNameAndPath,plugin://script.nickel.helper/?nickel=stream_play) + String.IsEqual(Container(4599).ListItem.DBType,movie)] | [String.IsEqual(Container(4599).ListItem.DBType,tvshow) + [String.StartsWith(Container(4599).ListItem.FolderPath,plugin://script.nickel.helper/?nickel=stream) | String.StartsWith(Container(4599).ListItem.FolderPath,plugin://plugin.video.themoviedb.helper/)]] | [Integer.IsGreater(Container(4599).ListItem.DBID,0) + [String.IsEqual(Container(4599).ListItem.DBType,movie) | String.IsEqual(Container(4599).ListItem.DBType,tvshow) | String.IsEqual(Container(4599).ListItem.DBType,episode)]]">Action(Info)</onclick>
+					<itemlayout width="430" height="340">
+						<include content="Nickel_Thumb_Art">
+							<param name="texture" value="$VAR[Nickel_Row_Thumb]" />
+							<param name="top" value="31" />
+							<param name="width" value="400" />
+							<param name="height" value="225" />
+							<param name="corner" value="52" />
+							<param name="corner_left" value="348" />
+						</include>
+						<control type="progress">
+							<left>12</left>
+							<top>234</top>
+							<width>376</width>
+							<height>10</height>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+							<texturebg border="5" colordiffuse="A0000000">nickel/flat_bar.png</texturebg>
+							<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+						</control>
+						<control type="label">
+							<top>268</top>
+							<width>400</width>
+							<height>36</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_text3</textcolor>
+							<scroll>false</scroll>
+							<label>$VAR[Nickel_Row_Label]</label>
+						</control>
+						<control type="label">
+							<top>300</top>
+							<width>400</width>
+							<height>30</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_faint</textcolor>
+							<label>[UPPERCASE]$VAR[Nickel_Row_Label2][/UPPERCASE]</label>
+						</control>
+						<include content="Nickel_Poster_Markers">
+							<param name="top" value="31" />
+							<param name="width" value="400" />
+							<param name="height" value="225" />
+							<param name="badge_bottom" value="26" />
+						</include>
+					</itemlayout>
+					<focusedlayout width="486" height="340">
+						<include content="Nickel_Thumb_Art">
+							<param name="texture" value="$VAR[Nickel_Row_Thumb]" />
+							<param name="top" value="0" />
+							<param name="width" value="456" />
+							<param name="height" value="256" />
+							<param name="corner" value="59" />
+							<param name="corner_left" value="397" />
+						</include>
+						<control type="progress">
+							<left>12</left>
+							<top>234</top>
+							<width>432</width>
+							<height>10</height>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+							<texturebg border="5" colordiffuse="A0000000">nickel/flat_bar.png</texturebg>
+							<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+						</control>
+						<control type="label">
+							<top>268</top>
+							<width>456</width>
+							<height>40</height>
+							<font>Nickel_Row_Focused</font>
+							<textcolor>$VAR[Light_Color]</textcolor>
+							<scroll>false</scroll>
+							<label>$VAR[Nickel_Row_Label]</label>
+						</control>
+						<control type="label">
+							<top>306</top>
+							<width>456</width>
+							<height>30</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_text3</textcolor>
+							<label>[UPPERCASE]$VAR[Nickel_Row_Label2][/UPPERCASE]</label>
+						</control>
+						<include content="Nickel_Poster_Markers">
+							<param name="top" value="0" />
+							<param name="width" value="456" />
+							<param name="height" value="256" />
+							<param name="badge_bottom" value="26" />
+						</include>
+					</focusedlayout>
+					<content target="videos">$VAR[Nickel_Quick_Content_4599]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>400</top>
+				<animation effect="slide" end="0,-400" time="0" condition="!Integer.IsGreater(Container(4599).NumItems,0)">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="0" condition="![Control.HasFocus(4600) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]]">Conditional</animation>
+				<control type="label">
+					<top>-54</top>
+					<width>600</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>Reprendre</label>
+					<visible>Integer.IsGreater(Container(4600).NumItems,0) + [Control.HasFocus(4599) | Control.HasFocus(4600) | Control.HasFocus(4601) | Control.HasFocus(4602)] + !$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible]</visible>
+					<animation effect="fade" start="0" end="100" time="350" delay="150">Visible</animation>
+					<!-- un seul fondu « Hidden » : deux fondus à conditions opposées laissaient l'accès rapide invisible -->
+					<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+					<animation effect="slide" end="0,-520" time="450" tween="cubic" easing="out" condition="$EXP[Nickel_Browse_Lib]">Hidden</animation>
+				</control>
+				<control type="list" id="4600">
+					<width>1840</width>
+					<height>340</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<include condition="!Skin.String(Nickel_Mouse_Mode,move)">Nickel_Mouse_4600</include>
+					<visible allowhiddenfocus="true">[Control.HasFocus(4599) | Control.HasFocus(4600) | Control.HasFocus(4601) | Control.HasFocus(4602)] + !$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible]</visible>
+					<animation effect="fade" start="0" end="100" time="350" delay="150">Visible</animation>
+					<animation effect="slide" start="0,240" end="0,0" time="450" tween="cubic" easing="out" condition="!String.IsEqual(Window(home).Property(nickel_from_lib),1)">Visible</animation>
+					<animation effect="slide" start="0,-520" end="0,0" time="450" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(nickel_from_lib),1)">Visible</animation>
+					<!-- un seul fondu « Hidden » : deux fondus à conditions opposées laissaient l'accès rapide invisible -->
+					<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+					<animation effect="slide" end="0,-520" time="450" tween="cubic" easing="out" condition="$EXP[Nickel_Browse_Lib]">Hidden</animation>
+					<onup condition="Integer.IsGreater(Container(4599).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4599</onup>
+					<onup condition="!Integer.IsGreater(Container(4599).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">ClearProperty(nickel_b_last,home)</onup>
+					<onup condition="!Integer.IsGreater(Container(4599).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">3000</onup>
+					<ondown condition="Integer.IsGreater(Container(4601).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4601</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4602</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]">ClearProperty(nickel_b_lastlib,home)</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[!String.IsEmpty(Window(home).Property(nickel_b_search)) | [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))] + Integer.IsGreater(Container(4701).NumItems,12)]] | [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + $EXP[Nickel_B_One_Row] + Integer.IsGreater(Container(4701).NumItems,12)]]">4790</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + [!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))] + !Integer.IsGreater(Container(4701).NumItems,12)] | [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + $EXP[Nickel_B_One_Row] + !Integer.IsGreater(Container(4701).NumItems,12)]]">4791</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + [Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]">4701</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + Integer.IsGreater(Container(4702).NumItems,0)">4702</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + Integer.IsGreater(Container(4711).NumItems,0)">4711</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + Integer.IsGreater(Container(4712).NumItems,0)">4712</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + Integer.IsGreater(Container(4713).NumItems,0)">4713</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + Integer.IsGreater(Container(4714).NumItems,0)">4714</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + Integer.IsGreater(Container(4715).NumItems,0)">4715</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + Integer.IsGreater(Container(4716).NumItems,0)">4716</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + ![Integer.IsGreater(Container(4716).NumItems,0)] + Integer.IsGreater(Container(4717).NumItems,0)">4717</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + ![Integer.IsGreater(Container(4716).NumItems,0)] + ![Integer.IsGreater(Container(4717).NumItems,0)] + Integer.IsGreater(Container(4718).NumItems,0)">4718</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + $EXP[Nickel_B_Empty_Rows]">4499</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]">$INFO[Container(3000).ListItem.Property(action)]</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+					<!-- Retour : le menu principal (l'en-tête de l'accès rapide est celui du menu) ; filtres, tri et recherche de
+					     la catégorie effacés (une autre catégorie peut être choisie) -->
+					<onback>RunScript(script.nickel.helper,action=nickel_browse_reset)</onback>
+					<onback>ClearProperty(nickel_b_last,home)</onback>
+					<onback>SetFocus(3000)</onback>
+					<onfocus>SetProperty(nickel_b_last,4600,home)</onfocus>
+<onclick condition="[String.StartsWith(Container(4600).ListItem.FileNameAndPath,plugin://script.nickel.helper/?nickel=stream_play) + String.IsEqual(Container(4600).ListItem.DBType,movie)] | [String.IsEqual(Container(4600).ListItem.DBType,tvshow) + [String.StartsWith(Container(4600).ListItem.FolderPath,plugin://script.nickel.helper/?nickel=stream) | String.StartsWith(Container(4600).ListItem.FolderPath,plugin://plugin.video.themoviedb.helper/)]] | [Integer.IsGreater(Container(4600).ListItem.DBID,0) + [String.IsEqual(Container(4600).ListItem.DBType,movie) | String.IsEqual(Container(4600).ListItem.DBType,tvshow) | String.IsEqual(Container(4600).ListItem.DBType,episode)]]">Action(Info)</onclick>
+					<itemlayout width="430" height="340">
+						<include content="Nickel_Thumb_Art">
+							<param name="texture" value="$VAR[Nickel_Row_Thumb]" />
+							<param name="top" value="31" />
+							<param name="width" value="400" />
+							<param name="height" value="225" />
+							<param name="corner" value="52" />
+							<param name="corner_left" value="348" />
+						</include>
+						<control type="progress">
+							<left>12</left>
+							<top>234</top>
+							<width>376</width>
+							<height>10</height>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+							<texturebg border="5" colordiffuse="A0000000">nickel/flat_bar.png</texturebg>
+							<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+						</control>
+						<control type="label">
+							<top>268</top>
+							<width>400</width>
+							<height>36</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_text3</textcolor>
+							<scroll>false</scroll>
+							<label>$VAR[Nickel_Row_Label]</label>
+						</control>
+						<control type="label">
+							<top>300</top>
+							<width>400</width>
+							<height>30</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_faint</textcolor>
+							<label>[UPPERCASE]$VAR[Nickel_Row_Label2][/UPPERCASE]</label>
+						</control>
+						<include content="Nickel_Poster_Markers">
+							<param name="top" value="31" />
+							<param name="width" value="400" />
+							<param name="height" value="225" />
+							<param name="badge_bottom" value="26" />
+						</include>
+					</itemlayout>
+					<focusedlayout width="486" height="340">
+						<include content="Nickel_Thumb_Art">
+							<param name="texture" value="$VAR[Nickel_Row_Thumb]" />
+							<param name="top" value="0" />
+							<param name="width" value="456" />
+							<param name="height" value="256" />
+							<param name="corner" value="59" />
+							<param name="corner_left" value="397" />
+						</include>
+						<control type="progress">
+							<left>12</left>
+							<top>234</top>
+							<width>432</width>
+							<height>10</height>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+							<texturebg border="5" colordiffuse="A0000000">nickel/flat_bar.png</texturebg>
+							<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+						</control>
+						<control type="label">
+							<top>268</top>
+							<width>456</width>
+							<height>40</height>
+							<font>Nickel_Row_Focused</font>
+							<textcolor>$VAR[Light_Color]</textcolor>
+							<scroll>false</scroll>
+							<label>$VAR[Nickel_Row_Label]</label>
+						</control>
+						<control type="label">
+							<top>306</top>
+							<width>456</width>
+							<height>30</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_text3</textcolor>
+							<label>[UPPERCASE]$VAR[Nickel_Row_Label2][/UPPERCASE]</label>
+						</control>
+						<include content="Nickel_Poster_Markers">
+							<param name="top" value="0" />
+							<param name="width" value="456" />
+							<param name="height" value="256" />
+							<param name="badge_bottom" value="26" />
+						</include>
+					</focusedlayout>
+					<content target="videos">$VAR[Nickel_Quick_Content_4600]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>800</top>
+				<animation effect="slide" end="0,-400" time="0" condition="!Integer.IsGreater(Container(4599).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-400" time="0" condition="!Integer.IsGreater(Container(4600).NumItems,0)">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="0" condition="![Control.HasFocus(4601) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4602).NumItems,0)]]">Conditional</animation>
+				<control type="label">
+					<top>-54</top>
+					<width>600</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>Plus tard</label>
+					<visible>Integer.IsGreater(Container(4601).NumItems,0) + [Control.HasFocus(4599) | Control.HasFocus(4600) | Control.HasFocus(4601) | Control.HasFocus(4602)] + !$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible]</visible>
+					<animation effect="fade" start="0" end="100" time="350" delay="150">Visible</animation>
+					<!-- un seul fondu « Hidden » : deux fondus à conditions opposées laissaient l'accès rapide invisible -->
+					<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+					<animation effect="slide" end="0,-520" time="450" tween="cubic" easing="out" condition="$EXP[Nickel_Browse_Lib]">Hidden</animation>
+				</control>
+				<control type="list" id="4601">
+					<width>1840</width>
+					<height>340</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<visible allowhiddenfocus="true">[Control.HasFocus(4599) | Control.HasFocus(4600) | Control.HasFocus(4601) | Control.HasFocus(4602)] + !$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible]</visible>
+					<animation effect="fade" start="0" end="100" time="350" delay="150">Visible</animation>
+					<animation effect="slide" start="0,240" end="0,0" time="450" tween="cubic" easing="out" condition="!String.IsEqual(Window(home).Property(nickel_from_lib),1)">Visible</animation>
+					<animation effect="slide" start="0,-520" end="0,0" time="450" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(nickel_from_lib),1)">Visible</animation>
+					<!-- un seul fondu « Hidden » : deux fondus à conditions opposées laissaient l'accès rapide invisible -->
+					<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+					<animation effect="slide" end="0,-520" time="450" tween="cubic" easing="out" condition="$EXP[Nickel_Browse_Lib]">Hidden</animation>
+					<onup condition="Integer.IsGreater(Container(4600).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4600</onup>
+					<onup condition="!Integer.IsGreater(Container(4600).NumItems,0) + Integer.IsGreater(Container(4599).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4599</onup>
+					<onup condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4599).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">ClearProperty(nickel_b_last,home)</onup>
+					<onup condition="!Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4599).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">3000</onup>
+					<ondown condition="Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4602</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]">ClearProperty(nickel_b_lastlib,home)</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[!String.IsEmpty(Window(home).Property(nickel_b_search)) | [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))] + Integer.IsGreater(Container(4701).NumItems,12)]] | [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + $EXP[Nickel_B_One_Row] + Integer.IsGreater(Container(4701).NumItems,12)]]">4790</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + [!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))] + !Integer.IsGreater(Container(4701).NumItems,12)] | [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + $EXP[Nickel_B_One_Row] + !Integer.IsGreater(Container(4701).NumItems,12)]]">4791</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + [Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]">4701</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + Integer.IsGreater(Container(4702).NumItems,0)">4702</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + Integer.IsGreater(Container(4711).NumItems,0)">4711</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + Integer.IsGreater(Container(4712).NumItems,0)">4712</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + Integer.IsGreater(Container(4713).NumItems,0)">4713</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + Integer.IsGreater(Container(4714).NumItems,0)">4714</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + Integer.IsGreater(Container(4715).NumItems,0)">4715</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + Integer.IsGreater(Container(4716).NumItems,0)">4716</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + ![Integer.IsGreater(Container(4716).NumItems,0)] + Integer.IsGreater(Container(4717).NumItems,0)">4717</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + ![Integer.IsGreater(Container(4716).NumItems,0)] + ![Integer.IsGreater(Container(4717).NumItems,0)] + Integer.IsGreater(Container(4718).NumItems,0)">4718</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + $EXP[Nickel_B_Empty_Rows]">4499</ondown>
+					<ondown condition="!Integer.IsGreater(Container(4602).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]">$INFO[Container(3000).ListItem.Property(action)]</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+					<!-- Retour : le menu principal (l'en-tête de l'accès rapide est celui du menu) ; filtres, tri et recherche de
+					     la catégorie effacés (une autre catégorie peut être choisie) -->
+					<onback>RunScript(script.nickel.helper,action=nickel_browse_reset)</onback>
+					<onback>ClearProperty(nickel_b_last,home)</onback>
+					<onback>SetFocus(3000)</onback>
+					<onfocus>SetProperty(nickel_b_last,4601,home)</onfocus>
+<onclick condition="[String.StartsWith(Container(4601).ListItem.FileNameAndPath,plugin://script.nickel.helper/?nickel=stream_play) + String.IsEqual(Container(4601).ListItem.DBType,movie)] | [String.IsEqual(Container(4601).ListItem.DBType,tvshow) + [String.StartsWith(Container(4601).ListItem.FolderPath,plugin://script.nickel.helper/?nickel=stream) | String.StartsWith(Container(4601).ListItem.FolderPath,plugin://plugin.video.themoviedb.helper/)]] | [Integer.IsGreater(Container(4601).ListItem.DBID,0) + [String.IsEqual(Container(4601).ListItem.DBType,movie) | String.IsEqual(Container(4601).ListItem.DBType,tvshow) | String.IsEqual(Container(4601).ListItem.DBType,episode)]]">Action(Info)</onclick>
+					<itemlayout width="430" height="340">
+						<include content="Nickel_Thumb_Art">
+							<param name="texture" value="$VAR[Nickel_Row_Thumb]" />
+							<param name="top" value="31" />
+							<param name="width" value="400" />
+							<param name="height" value="225" />
+							<param name="corner" value="52" />
+							<param name="corner_left" value="348" />
+						</include>
+						<control type="progress">
+							<left>12</left>
+							<top>234</top>
+							<width>376</width>
+							<height>10</height>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+							<texturebg border="5" colordiffuse="A0000000">nickel/flat_bar.png</texturebg>
+							<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+						</control>
+						<control type="label">
+							<top>268</top>
+							<width>400</width>
+							<height>36</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_text3</textcolor>
+							<scroll>false</scroll>
+							<label>$VAR[Nickel_Row_Label]</label>
+						</control>
+						<control type="label">
+							<top>300</top>
+							<width>400</width>
+							<height>30</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_faint</textcolor>
+							<label>[UPPERCASE]$VAR[Nickel_Row_Label2][/UPPERCASE]</label>
+						</control>
+						<include content="Nickel_Poster_Markers">
+							<param name="top" value="31" />
+							<param name="width" value="400" />
+							<param name="height" value="225" />
+							<param name="badge_bottom" value="26" />
+						</include>
+					</itemlayout>
+					<focusedlayout width="486" height="340">
+						<include content="Nickel_Thumb_Art">
+							<param name="texture" value="$VAR[Nickel_Row_Thumb]" />
+							<param name="top" value="0" />
+							<param name="width" value="456" />
+							<param name="height" value="256" />
+							<param name="corner" value="59" />
+							<param name="corner_left" value="397" />
+						</include>
+						<control type="progress">
+							<left>12</left>
+							<top>234</top>
+							<width>432</width>
+							<height>10</height>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+							<texturebg border="5" colordiffuse="A0000000">nickel/flat_bar.png</texturebg>
+							<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+						</control>
+						<control type="label">
+							<top>268</top>
+							<width>456</width>
+							<height>40</height>
+							<font>Nickel_Row_Focused</font>
+							<textcolor>$VAR[Light_Color]</textcolor>
+							<scroll>false</scroll>
+							<label>$VAR[Nickel_Row_Label]</label>
+						</control>
+						<control type="label">
+							<top>306</top>
+							<width>456</width>
+							<height>30</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_text3</textcolor>
+							<label>[UPPERCASE]$VAR[Nickel_Row_Label2][/UPPERCASE]</label>
+						</control>
+						<include content="Nickel_Poster_Markers">
+							<param name="top" value="0" />
+							<param name="width" value="456" />
+							<param name="height" value="256" />
+							<param name="badge_bottom" value="26" />
+						</include>
+					</focusedlayout>
+					<content target="videos">$VAR[Nickel_Quick_Content_4601]</content>
+				</control>
+			</control>
+			<control type="group">
+				<top>1200</top>
+				<animation effect="slide" end="0,-400" time="0" condition="!Integer.IsGreater(Container(4599).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-400" time="0" condition="!Integer.IsGreater(Container(4600).NumItems,0)">Conditional</animation>
+				<animation effect="slide" end="0,-400" time="0" condition="!Integer.IsGreater(Container(4601).NumItems,0)">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="0" condition="![Control.HasFocus(4602) | [$EXP[Nickel_Browse_Lib] + Integer.IsGreater(Container(4602).NumItems,0)]]">Conditional</animation>
+				<control type="label">
+					<top>-54</top>
+					<width>600</width>
+					<height>44</height>
+					<font>Nickel_Heading</font>
+					<textcolor>$VAR[Light_Color]</textcolor>
+					<label>Favoris</label>
+					<visible>Integer.IsGreater(Container(4602).NumItems,0) + [Control.HasFocus(4599) | Control.HasFocus(4600) | Control.HasFocus(4601) | Control.HasFocus(4602)] + !$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible]</visible>
+					<animation effect="fade" start="0" end="100" time="350" delay="150">Visible</animation>
+					<!-- un seul fondu « Hidden » : deux fondus à conditions opposées laissaient l'accès rapide invisible -->
+					<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+					<animation effect="slide" end="0,-520" time="450" tween="cubic" easing="out" condition="$EXP[Nickel_Browse_Lib]">Hidden</animation>
+				</control>
+				<control type="list" id="4602">
+					<width>1840</width>
+					<height>340</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<visible allowhiddenfocus="true">[Control.HasFocus(4599) | Control.HasFocus(4600) | Control.HasFocus(4601) | Control.HasFocus(4602)] + !$EXP[Infoscreen_IsVisible] + !$EXP[globalsearch_IsVisible]</visible>
+					<animation effect="fade" start="0" end="100" time="350" delay="150">Visible</animation>
+					<animation effect="slide" start="0,240" end="0,0" time="450" tween="cubic" easing="out" condition="!String.IsEqual(Window(home).Property(nickel_from_lib),1)">Visible</animation>
+					<animation effect="slide" start="0,-520" end="0,0" time="450" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(nickel_from_lib),1)">Visible</animation>
+					<!-- un seul fondu « Hidden » : deux fondus à conditions opposées laissaient l'accès rapide invisible -->
+					<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+					<animation effect="slide" end="0,-520" time="450" tween="cubic" easing="out" condition="$EXP[Nickel_Browse_Lib]">Hidden</animation>
+					<onup condition="Integer.IsGreater(Container(4601).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4601</onup>
+					<onup condition="!Integer.IsGreater(Container(4601).NumItems,0) + Integer.IsGreater(Container(4600).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4600</onup>
+					<onup condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4600).NumItems,0) + Integer.IsGreater(Container(4599).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">4599</onup>
+					<onup condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4599).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">ClearProperty(nickel_b_last,home)</onup>
+					<onup condition="!Integer.IsGreater(Container(4601).NumItems,0) + !Integer.IsGreater(Container(4600).NumItems,0) + !Integer.IsGreater(Container(4599).NumItems,0) + String.IsEmpty(Window(home).Property(nickel_rowlock))">3000</onup>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]">ClearProperty(nickel_b_lastlib,home)</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[!String.IsEmpty(Window(home).Property(nickel_b_search)) | [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))] + Integer.IsGreater(Container(4701).NumItems,12)]] | [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + $EXP[Nickel_B_One_Row] + Integer.IsGreater(Container(4701).NumItems,12)]]">4790</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + [!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))] + !Integer.IsGreater(Container(4701).NumItems,12)] | [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + $EXP[Nickel_B_One_Row] + !Integer.IsGreater(Container(4701).NumItems,12)]]">4791</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + [Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]">4701</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + Integer.IsGreater(Container(4702).NumItems,0)">4702</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + Integer.IsGreater(Container(4711).NumItems,0)">4711</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + Integer.IsGreater(Container(4712).NumItems,0)">4712</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + Integer.IsGreater(Container(4713).NumItems,0)">4713</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + Integer.IsGreater(Container(4714).NumItems,0)">4714</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + Integer.IsGreater(Container(4715).NumItems,0)">4715</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + Integer.IsGreater(Container(4716).NumItems,0)">4716</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + ![Integer.IsGreater(Container(4716).NumItems,0)] + Integer.IsGreater(Container(4717).NumItems,0)">4717</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + [[String.IsEmpty(Window(home).Property(nickel_b_search)) + ![!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre))]] + !$EXP[Nickel_B_One_Row]] + ![[Integer.IsGreater(Container(4701).NumItems,0) + [[!String.IsEmpty(Window(home).Property(nickel_b_seen)) | !String.IsEmpty(Window(home).Property(nickel_b_genre)) | !String.IsEmpty(Window(home).Property(nickel_b_sort))] | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]]] + ![Integer.IsGreater(Container(4702).NumItems,0)] + ![Integer.IsGreater(Container(4711).NumItems,0)] + ![Integer.IsGreater(Container(4712).NumItems,0)] + ![Integer.IsGreater(Container(4713).NumItems,0)] + ![Integer.IsGreater(Container(4714).NumItems,0)] + ![Integer.IsGreater(Container(4715).NumItems,0)] + ![Integer.IsGreater(Container(4716).NumItems,0)] + ![Integer.IsGreater(Container(4717).NumItems,0)] + Integer.IsGreater(Container(4718).NumItems,0)">4718</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + [String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)] + $EXP[Nickel_B_Empty_Rows]">4499</ondown>
+					<ondown condition="String.IsEmpty(Window(home).Property(nickel_rowlock)) + ![String.IsEqual(Container(3000).ListItem.Property(name),films) | String.IsEqual(Container(3000).ListItem.Property(name),series) | String.IsEqual(Container(3000).ListItem.Property(name),streaming)]">$INFO[Container(3000).ListItem.Property(action)]</ondown>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,up,home)</onup>
+					<onup condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</onup>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,down,home)</ondown>
+					<ondown condition="!String.IsEmpty(Window(home).Property(nickel_rowlock)) + !String.IsEmpty(Window(home).Property(nickel_rowhold))">SetProperty(nickel_rowhold,hold,home)</ondown>
+					<onfocus>SetProperty(nickel_rowlock,1,home)</onfocus>
+					<!-- Retour : le menu principal (l'en-tête de l'accès rapide est celui du menu) ; filtres, tri et recherche de
+					     la catégorie effacés (une autre catégorie peut être choisie) -->
+					<onback>RunScript(script.nickel.helper,action=nickel_browse_reset)</onback>
+					<onback>ClearProperty(nickel_b_last,home)</onback>
+					<onback>SetFocus(3000)</onback>
+					<onfocus>SetProperty(nickel_b_last,4602,home)</onfocus>
+<onclick condition="[String.StartsWith(Container(4602).ListItem.FileNameAndPath,plugin://script.nickel.helper/?nickel=stream_play) + String.IsEqual(Container(4602).ListItem.DBType,movie)] | [String.IsEqual(Container(4602).ListItem.DBType,tvshow) + [String.StartsWith(Container(4602).ListItem.FolderPath,plugin://script.nickel.helper/?nickel=stream) | String.StartsWith(Container(4602).ListItem.FolderPath,plugin://plugin.video.themoviedb.helper/)]] | [Integer.IsGreater(Container(4602).ListItem.DBID,0) + [String.IsEqual(Container(4602).ListItem.DBType,movie) | String.IsEqual(Container(4602).ListItem.DBType,tvshow) | String.IsEqual(Container(4602).ListItem.DBType,episode)]]">Action(Info)</onclick>
+					<itemlayout width="430" height="340">
+						<include content="Nickel_Thumb_Art">
+							<param name="texture" value="$VAR[Nickel_Row_Thumb]" />
+							<param name="top" value="31" />
+							<param name="width" value="400" />
+							<param name="height" value="225" />
+							<param name="corner" value="52" />
+							<param name="corner_left" value="348" />
+						</include>
+						<control type="progress">
+							<left>12</left>
+							<top>234</top>
+							<width>376</width>
+							<height>10</height>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+							<texturebg border="5" colordiffuse="A0000000">nickel/flat_bar.png</texturebg>
+							<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+						</control>
+						<control type="label">
+							<top>268</top>
+							<width>400</width>
+							<height>36</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_text3</textcolor>
+							<scroll>false</scroll>
+							<label>$VAR[Nickel_Row_Label]</label>
+						</control>
+						<control type="label">
+							<top>300</top>
+							<width>400</width>
+							<height>30</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_faint</textcolor>
+							<label>[UPPERCASE]$VAR[Nickel_Row_Label2][/UPPERCASE]</label>
+						</control>
+						<include content="Nickel_Poster_Markers">
+							<param name="top" value="31" />
+							<param name="width" value="400" />
+							<param name="height" value="225" />
+							<param name="badge_bottom" value="26" />
+						</include>
+					</itemlayout>
+					<focusedlayout width="486" height="340">
+						<include content="Nickel_Thumb_Art">
+							<param name="texture" value="$VAR[Nickel_Row_Thumb]" />
+							<param name="top" value="0" />
+							<param name="width" value="456" />
+							<param name="height" value="256" />
+							<param name="corner" value="59" />
+							<param name="corner_left" value="397" />
+						</include>
+						<control type="progress">
+							<left>12</left>
+							<top>234</top>
+							<width>432</width>
+							<height>10</height>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+							<texturebg border="5" colordiffuse="A0000000">nickel/flat_bar.png</texturebg>
+							<midtexture border="5" colordiffuse="$VAR[Accent_Color]">nickel/flat_bar.png</midtexture>
+						</control>
+						<control type="label">
+							<top>268</top>
+							<width>456</width>
+							<height>40</height>
+							<font>Nickel_Row_Focused</font>
+							<textcolor>$VAR[Light_Color]</textcolor>
+							<scroll>false</scroll>
+							<label>$VAR[Nickel_Row_Label]</label>
+						</control>
+						<control type="label">
+							<top>306</top>
+							<width>456</width>
+							<height>30</height>
+							<font>Nickel_Row</font>
+							<textcolor>nickel_text3</textcolor>
+							<label>[UPPERCASE]$VAR[Nickel_Row_Label2][/UPPERCASE]</label>
+						</control>
+						<include content="Nickel_Poster_Markers">
+							<param name="top" value="0" />
+							<param name="width" value="456" />
+							<param name="height" value="256" />
+							<param name="badge_bottom" value="26" />
+						</include>
+					</focusedlayout>
+					<content target="videos">$VAR[Nickel_Quick_Content_4602]</content>
+				</control>
+			</control>
+		</control>
+	</include>
+</includes>

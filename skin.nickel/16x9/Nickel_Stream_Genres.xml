@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Genres visibles dans les carrousels de Streaming.
+	Fichier généré par tools/gen_settings_dialogs.py : modifier le générateur, pas ce fichier.
+-->
+<window type="dialog">
+	<defaultcontrol always="true">9500</defaultcontrol>
+	<zorder>1</zorder>
+	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="nickel_bg">nickel/white.png</texture>
+		</control>
+		<!-- fond tournant des films (image tirée par le service du helper, comme sur l'accueil), voilé pour la lecture -->
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>800</fadetime>
+			<texture background="true">$INFO[Window(home).Property(background_global_fanart)]</texture>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="D20C0C0B">nickel/white.png</texture>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>48</top>
+			<width>1300</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>Nickel_Bar_Title</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>Genres de Streaming</label>
+		</control>
+		<control type="label">
+			<right>80</right>
+			<top>48</top>
+			<width>240</width>
+			<height>64</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>Nickel_Clock</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$INFO[System.Time]</label>
+			<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+		</control>
+		<control type="list" id="9500">
+			<left>80</left>
+			<top>164</top>
+			<width>1760</width>
+			<height>672</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="1760" height="96">
+					<control type="label">
+						<width>380</width>
+						<height>96</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<!-- interrupteur : piste couleur d'accent et bouton à droite si l'entrée est affichée -->
+					<control type="image">
+						<left>400</left>
+						<top>30</top>
+						<width>72</width>
+						<height>36</height>
+						<texture colordiffuse="$VAR[Accent_Color]">nickel/toggle_track.png</texture>
+						<visible>!String.IsEqual(ListItem.Label2,Masqué)</visible>
+					</control>
+					<control type="image">
+						<left>400</left>
+						<top>30</top>
+						<width>72</width>
+						<height>36</height>
+						<texture colordiffuse="nickel_track">nickel/toggle_track.png</texture>
+						<visible>String.IsEqual(ListItem.Label2,Masqué)</visible>
+					</control>
+					<control type="image">
+						<left>440</left>
+						<top>34</top>
+						<width>28</width>
+						<height>28</height>
+						<texture colordiffuse="nickel_bg">nickel/toggle_knob.png</texture>
+						<visible>!String.IsEqual(ListItem.Label2,Masqué)</visible>
+					</control>
+					<control type="image">
+						<left>404</left>
+						<top>34</top>
+						<width>28</width>
+						<height>28</height>
+						<texture colordiffuse="nickel_text2">nickel/toggle_knob.png</texture>
+						<visible>String.IsEqual(ListItem.Label2,Masqué)</visible>
+					</control>
+					<control type="label">
+						<left>496</left>
+						<width>170</width>
+						<height>96</height>
+						<aligny>center</aligny>
+						<font>Nickel_Meta</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+					<control type="label">
+						<left>680</left>
+						<width>1080</width>
+						<height>96</height>
+						<aligny>center</aligny>
+						<font>Nickel_Filter</font>
+						<textcolor>nickel_text2</textcolor>
+						<label>$INFO[ListItem.Property(detail)]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="1760" height="96">
+					<control type="label">
+						<width>380</width>
+						<height>96</height>
+						<aligny>center</aligny>
+						<font>Nickel_List_Focused</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<!-- interrupteur : piste couleur d'accent et bouton à droite si l'entrée est affichée -->
+					<control type="image">
+						<left>400</left>
+						<top>30</top>
+						<width>72</width>
+						<height>36</height>
+						<texture colordiffuse="$VAR[Accent_Color]">nickel/toggle_track.png</texture>
+						<visible>!String.IsEqual(ListItem.Label2,Masqué)</visible>
+					</control>
+					<control type="image">
+						<left>400</left>
+						<top>30</top>
+						<width>72</width>
+						<height>36</height>
+						<texture colordiffuse="nickel_track">nickel/toggle_track.png</texture>
+						<visible>String.IsEqual(ListItem.Label2,Masqué)</visible>
+					</control>
+					<control type="image">
+						<left>440</left>
+						<top>34</top>
+						<width>28</width>
+						<height>28</height>
+						<texture colordiffuse="nickel_bg">nickel/toggle_knob.png</texture>
+						<visible>!String.IsEqual(ListItem.Label2,Masqué)</visible>
+					</control>
+					<control type="image">
+						<left>404</left>
+						<top>34</top>
+						<width>28</width>
+						<height>28</height>
+						<texture colordiffuse="nickel_text2">nickel/toggle_knob.png</texture>
+						<visible>String.IsEqual(ListItem.Label2,Masqué)</visible>
+					</control>
+					<control type="label">
+						<left>496</left>
+						<width>170</width>
+						<height>96</height>
+						<aligny>center</aligny>
+						<font>Nickel_Meta</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+					<control type="label">
+						<left>680</left>
+						<width>1080</width>
+						<height>96</height>
+						<aligny>center</aligny>
+						<font>Nickel_Filter</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Property(detail)]</label>
+					</control>
+				</focusedlayout>
+			
+		</control>
+		<control type="image">
+			<left>936</left>
+			<top>112</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>Container(9500).HasPrevious</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image">
+			<left>936</left>
+			<top>840</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>Container(9500).HasNext</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+	</controls>
+</window>

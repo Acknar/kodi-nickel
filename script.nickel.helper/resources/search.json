@@ -1,0 +1,95 @@
+{
+ "sizes": [
+  216,
+  250,
+  290,
+  340,
+  400
+ ],
+ "episode_ratio": 0.9,
+ "area": [
+  130,
+  820
+ ],
+ "query": "$INFO[Skin.String(globalsearch)]",
+ "rows": [
+  {
+   "key": "films",
+   "mode": "library",
+   "path": "videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22isnot%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D",
+   "episodes": false,
+   "ids": [
+    9820,
+    9821,
+    9822,
+    9823,
+    9824
+   ]
+  },
+  {
+   "key": "series",
+   "mode": "library",
+   "path": "videodb://tvshows/titles/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D",
+   "episodes": false,
+   "ids": [
+    9830,
+    9831,
+    9832,
+    9833,
+    9834
+   ]
+  },
+  {
+   "key": "docus",
+   "mode": "library",
+   "path": "videodb://movies/titles/?xsp=%7B%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22Documentaires%22%5D%7D%2C%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22originaltitle%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22set%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D",
+   "episodes": false,
+   "ids": [
+    9840,
+    9841,
+    9842,
+    9843,
+    9844
+   ]
+  },
+  {
+   "key": "episodes",
+   "mode": "library",
+   "path": "videodb://recentlyaddedepisodes/?xsp=%7B%22rules%22%3A%7B%22or%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%2C%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22$INFO[Skin.String(globalsearch)]%22%5D%7D%5D%7D%2C%22type%22%3A%22episodes%22%7D",
+   "episodes": true,
+   "ids": [
+    9850,
+    9851,
+    9852,
+    9853,
+    9854
+   ]
+  },
+  {
+   "key": "tmdb_films",
+   "mode": "streaming",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=search&tmdb_type=movie&query=$INFO[Skin.String(globalsearch)]",
+   "episodes": false,
+   "ids": [
+    9860,
+    9861,
+    9862,
+    9863,
+    9864
+   ]
+  },
+  {
+   "key": "tmdb_series",
+   "mode": "streaming",
+   "path": "plugin://plugin.video.themoviedb.helper/?info=search&tmdb_type=tv&query=$INFO[Skin.String(globalsearch)]",
+   "episodes": false,
+   "ids": [
+    9870,
+    9871,
+    9872,
+    9873,
+    9874
+   ]
+  }
+ ]
+}

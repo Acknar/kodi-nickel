@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : menus de l'en-tête déroulés sur place (maquette v3 19) : le choix courant reste à la place de l'entrée, Bas fait remonter la liste, OK valide, Retour annule.
+	Fichier généré par tools/gen_dialogs.py : modifier le générateur, pas ce fichier.
+-->
+<window type="dialog">
+	<zorder>2</zorder>
+	<!-- invisible les 0,2 premières secondes : le fond est capturé pendant ce temps (helper) -->
+	<animation effect="fade" start="0" end="100" delay="200" time="160">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+	<controls>
+		<!-- tout l'écran, en-tête compris : assombri tout de suite, puis flouté dès que la capture est prête (helper) -->
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="A80C0C0B">nickel/white.png</texture>
+		</control>
+		<control type="image" id="106">
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio>stretch</aspectratio>
+			<fadetime>160</fadetime>
+			<texture background="true">$INFO[Window(home).Property(nickel_blur)]</texture>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="8C0C0C0B">nickel/white.png</texture>
+			<visible>!String.IsEmpty(Window(home).Property(nickel_blur))</visible>
+		</control>
+		<control type="fixedlist" id="100">
+			<left>0</left>
+			<top>38</top>
+			<width>1400</width>
+			<height>336</height>
+			<orientation>vertical</orientation>
+			<focusposition>0</focusposition>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<!-- Kodi fait boucler une liste dont Haut / Bas n'ont pas de cible ou visent la liste elle-même (Haut sur le
+			     premier choix -> dernier). Cible : un bouton invisible qui rend le focus à la liste, sélection intacte. -->
+			<onup>102</onup>
+			<ondown>102</ondown>
+				<itemlayout height="84" width="1400">
+						<control type="image">
+							<top>19</top>
+							<width>112</width>
+							<height>46</height>
+							<aspectratio>keep</aspectratio>
+							<texture colordiffuse="$VAR[Accent_Color]">$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="label">
+							<left>112</left>
+							<width>1200</width>
+							<height>84</height>
+							<aligny>center</aligny>
+							<font>Nickel_Bar_Item</font>
+							<textcolor>nickel_dim</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+				</itemlayout>
+				<focusedlayout height="84" width="1400">
+						<control type="image">
+							<top>19</top>
+							<width>112</width>
+							<height>46</height>
+							<aspectratio>keep</aspectratio>
+							<texture colordiffuse="$VAR[Accent_Color]">$INFO[ListItem.Icon]</texture>
+						</control>
+						<control type="label">
+							<left>112</left>
+							<width>1200</width>
+							<height>84</height>
+							<aligny>center</aligny>
+							<font>Nickel_Bar_Item_Focus</font>
+							<textcolor>$VAR[Light_Color]</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+				</focusedlayout>
+		</control>
+		<control type="fixedlist" id="101">
+			<left>0</left>
+			<top>38</top>
+			<width>1400</width>
+			<height>336</height>
+			<orientation>vertical</orientation>
+			<focusposition>0</focusposition>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<!-- Kodi fait boucler une liste dont Haut / Bas n'ont pas de cible ou visent la liste elle-même (Haut sur le
+			     premier choix -> dernier). Cible : un bouton invisible qui rend le focus à la liste, sélection intacte. -->
+			<onup>102</onup>
+			<ondown>102</ondown>
+				<itemlayout height="84" width="1400">
+						<control type="label">
+							<left>0</left>
+							<width>1200</width>
+							<height>84</height>
+							<aligny>center</aligny>
+							<font>Nickel_Bar_Title</font>
+							<textcolor>nickel_dim</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+				</itemlayout>
+				<focusedlayout height="84" width="1400">
+						<control type="label">
+							<left>0</left>
+							<width>1200</width>
+							<height>84</height>
+							<aligny>center</aligny>
+							<font>Nickel_Bar_Title_Focus</font>
+							<textcolor>$VAR[Light_Color]</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+				</focusedlayout>
+		</control>
+		<control type="button" id="102">
+			<visible allowhiddenfocus="true">false</visible>
+			<onfocus condition="Control.IsVisible(100)">SetFocus(100)</onfocus>
+			<onfocus condition="!Control.IsVisible(100)">SetFocus(101)</onfocus>
+		</control>
+		<!-- chevrons (placés par le helper au-dessus du choix courant et sous la liste) : choix cachés -->
+		<control type="image" id="104">
+			<left>0</left>
+			<top>0</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>[Control.IsVisible(100) + !String.IsEmpty(Container(100).ListItemNoWrap(-1).Label)] | [Control.IsVisible(101) + !String.IsEmpty(Container(101).ListItemNoWrap(-1).Label)]</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image" id="105">
+			<left>0</left>
+			<top>0</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>[Control.IsVisible(100) + !String.IsEmpty(Container(100).ListItemNoWrap(9).Label)] | [Control.IsVisible(101) + !String.IsEmpty(Container(101).ListItemNoWrap(9).Label)]</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+	</controls>
+</window>

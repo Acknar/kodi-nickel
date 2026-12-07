@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+	<include name="Settings_Grouplist_Template">
+		<param name="pagecontrol" default="60" />
+		<param name="left" default="90" />
+		<param name="width" default="480" />
+		<param name="height" default="630" />
+		<param name="onleft" />
+		<param name="onleft_condition" default="true" />
+		<param name="onleft2" />
+		<param name="onleft2_condition" default="false" />
+		<param name="onright" />
+		<param name="onright_condition" default="true" />
+		<param name="onright2" />
+		<param name="onright2_condition" default="false" />
+		<param name="align" default="top" />
+		<param name="include_permanent_underline" default="false" />
+		<param name="permanent_underline_visible" default="true" />
+		<param name="permanent_underline_width" default="420" />
+		<param name="include_scrollbar" default="true" />
+		<param name="divider_visible" default="true" />
+		<param name="scrollbar_visible" default="false" />
+		<param name="scrollbar_height" default="630" />
+		<param name="scrollbar_mirror" default="false" />
+		<definition>
+			<control type="grouplist" id="$PARAM[id]">
+				<visible allowhiddenfocus="true">true</visible>
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<centertop>50%</centertop>
+				<itemgap>0</itemgap>
+				<onleft condition="$PARAM[onleft_condition]">$PARAM[onleft]</onleft>
+				<onleft condition="$PARAM[onleft2_condition]">$PARAM[onleft2]</onleft>
+				<onright condition="$PARAM[onright_condition]">$PARAM[onright]</onright>
+				<onright condition="$PARAM[onright2_condition]">$PARAM[onright2]</onright>
+				<orientation>vertical</orientation>
+				<align>$PARAM[align]</align>
+				<usecontrolcoords>true</usecontrolcoords>
+				<scrolltime tween="sine" easing="inout">360</scrolltime>
+				<pagecontrol>$PARAM[pagecontrol]</pagecontrol>
+				<nested />
+			</control>
+			<include content="Settings_Grouplist_Underline" condition="$PARAM[include_permanent_underline]">
+				<param name="id" value="$PARAM[id]" />
+				<param name="visible" value="$PARAM[permanent_underline_visible]" />
+				<param name="width" value="$PARAM[permanent_underline_width]" />
+			</include>
+			<include content="Dialog_Divider_With_Scrollbar" condition="$PARAM[include_scrollbar]">
+				<param name="dividervisible" value="$PARAM[divider_visible]" />
+				<param name="scrollbarvisible" value="$PARAM[scrollbar_visible]" />
+				<param name="id" value="$PARAM[pagecontrol]" />
+				<param name="left" value="$PARAM[left]" />
+				<param name="height" value="$PARAM[scrollbar_height]" />
+				<param name="scrollbaralignleft" value="!$PARAM[scrollbar_mirror]" />
+				<animation effect="slide" end="$PARAM[width]" time="0" reversible="false" condition="$PARAM[scrollbar_mirror]">Conditional</animation>
+			</include>
+		</definition>
+	</include>
+
+	<include name="Settings_Grouplist_Underline">
+		<param name="left" default="150" />
+		<param name="width" default="420" />
+		<param name="top" default="314" />
+		<definition>
+			<control type="image">
+				<animation effect="slide" end="0,90" time="0" reversible="false" condition="Container($PARAM[id]).Position(1)">Conditional</animation>
+				<animation effect="slide" end="0,180" time="0" reversible="false" condition="Container($PARAM[id]).Position(2)">Conditional</animation>
+				<animation effect="slide" end="0,270" time="0" reversible="false" condition="Container($PARAM[id]).Position(3)">Conditional</animation>
+				<animation effect="slide" end="0,360" time="0" reversible="false" condition="Container($PARAM[id]).Position(4)">Conditional</animation>
+				<animation effect="slide" end="0,450" time="0" reversible="false" condition="Container($PARAM[id]).Position(5)">Conditional</animation>
+				<animation effect="slide" end="0,540" time="0" reversible="false" condition="Container($PARAM[id]).Position(6)">Conditional</animation>
+				<visible>$PARAM[visible]</visible>
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<height>1</height>
+				<top>$PARAM[top]</top>
+				<texture colordiffuse="$VAR[Unfocused_Color]">views/white_100.png</texture>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Settings_List_Underline">
+		<control type="image">
+			<visible>$PARAM[focus_border_visible]</visible>
+			<left>$PARAM[focus_border_margin_left]</left>
+			<right>$PARAM[focus_border_margin_right]</right>
+			<height>1</height>
+			<bottom>0</bottom>
+			<texture colordiffuse="$VAR[Unfocused_Color]">views/white_100.png</texture>
+		</control>
+	</include>
+
+	<include name="Settings_List_Label">
+		<param name="label_width" default="100%" />
+		<param name="label_shift" default="false" />
+		<param name="label" default="$INFO[ListItem.Label]" />
+		<param name="label_scroll" default="false" />
+		<param name="label2_visible" default="true" />
+		<param name="label2" default="$INFO[ListItem.Label2]" />
+		<param name="label2_scroll" default="false" />
+		<param name="icon_right" default="30" />
+		<param name="focus_border_enabled" default="false" />
+		<param name="color" default="$VAR[Unfocused_Color]" />
+		<definition>
+			<control type="group">
+				<animation effect="slide" end="-30,0" time="0" condition="$PARAM[label_shift]">Conditional</animation>
+				<control type="label">
+					<height>100%</height>
+					<width>$PARAM[label_width]</width>
+					<textoffsetx>60</textoffsetx>
+					<label>$PARAM[label]</label>
+					<textcolor>$PARAM[color]</textcolor>
+					<selectedcolor>$PARAM[color]</selectedcolor>
+					<scroll>$PARAM[label_scroll]</scroll>
+				</control>
+				<control type="label">
+					<height>100%</height>
+					<width>$PARAM[label_width]</width>
+					<visible>$PARAM[label2_visible]</visible>
+					<textoffsetx>60</textoffsetx>
+					<align>right</align>
+					<label>$PARAM[label2]</label>
+					<textcolor>$PARAM[color]</textcolor>
+					<selectedcolor>$PARAM[color]</selectedcolor>
+					<scroll>$PARAM[label2_scroll]</scroll>
+				</control>
+			</control>
+			<include content="PVR_logo" condition="Window.Is(pvrchannelmanager) | Window.Is(pvrgroupmanager)">
+				<param name="texture" value="$INFO[ListItem.Art(thumb)]" />
+				<param name="right" value="$PARAM[icon_right]" />
+				<param name="top" value="15" />
+				<param name="width" value="90" />
+				<param name="align" value="center" />
+				<param name="aligny" value="center" />
+			</include>
+			<include content="Settings_List_Underline" condition="$PARAM[focus_border_enabled]">
+				<param name="focus_border_visible" value="$PARAM[focus_border_visible]" />
+				<param name="focus_border_margin_left" value="$PARAM[focus_border_margin_left]" />
+				<param name="focus_border_margin_right" value="$PARAM[focus_border_margin_right]" />
+			</include>
+		</definition>
+	</include>
+
+	<include name="Settings_List_Template">
+		<param name="visible" default="true" />
+		<param name="window_name" default="home" />
+		<param name="embedded_buttons" default="false" />
+		<param name="pagecontrol" default="60" />
+		<param name="left" default="0" />
+		<param name="width" default="100%" />
+		<param name="top" default="0" />
+		<param name="height" default="100%" />
+		<param name="item_height" default="90" />
+		<param name="focus_border_visible" default="true" />
+		<param name="focus_border_margin_left" default="0" />
+		<param name="focus_border_margin_right" default="0" />
+		<param name="focus_color" default="$VAR[Settings_Left_List_Focus_Color]" />
+		<param name="label" default="$INFO[ListItem.Label]" />
+		<param name="label2_visible" default="true" />
+		<param name="label2" default="$INFO[ListItem.Label2]" />
+		<definition>
+			<control type="list" id="$PARAM[id]">
+				<visible allowhiddenfocus="true">$PARAM[visible]</visible>
+				<include content="Visible_Fade_Delayed_Animation" condition="!Window.Is(profiles)" />
+				<animation effect="slide" end="570,0" time="0" condition="Window.Is(profiles)">Conditional</animation>
+				<animation effect="slide" end="960,180" time="0" condition="Window.Is(smartplaylisteditor)">Conditional</animation>
+				<animation effect="slide" start="0,0" end="-330,0" time="0" condition="Window.Is(pictureinfo) + !$EXP[ListView_IsVisible]">Conditional</animation>
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<top>$PARAM[top]</top>
+				<onfocus condition="Window.Is(filemanager) | Window.Is(musicplaylisteditor)">SetProperty(ActiveList,$PARAM[side],$PARAM[window_name])</onfocus>
+				<onup>$PARAM[onup]</onup>
+				<ondown>$PARAM[ondown]</ondown>
+				<orientation>vertical</orientation>
+				<align>top</align>
+				<pagecontrol>$PARAM[pagecontrol]</pagecontrol>
+				<scrolltime tween="sine" easing="inout">360</scrolltime>
+				<nested />
+				<itemlayout height="$PARAM[item_height]" width="$PARAM[width]">
+					<include content="Settings_List_Label">
+						<param name="label_width" value="$PARAM[label_width]" />
+						<param name="label_shift" value="$PARAM[label_shift]" />
+						<param name="label" value="$PARAM[label]" />
+						<param name="label2_visible" value="$PARAM[label2_visible]" />
+						<param name="label2" value="$PARAM[label2]" />
+						<param name="icon_right" value="$PARAM[icon_right]" />
+					</include>
+				</itemlayout>
+				<focusedlayout height="$PARAM[item_height]" width="$PARAM[width]">
+					<include content="Settings_List_Label">
+						<param name="label_width" value="$PARAM[label_width]" />
+						<param name="label_shift" value="$PARAM[label_shift]" />
+						<param name="label" value="$PARAM[label]" />
+						<param name="label_scroll" value="$PARAM[label_scroll]" />
+						<param name="label2_visible" value="$PARAM[label2_visible]" />
+						<param name="label2" value="$PARAM[label2]" />
+						<param name="label2_scroll" value="$PARAM[label2_scroll]" />
+						<param name="icon_right" value="$PARAM[icon_right]" />
+						<param name="color" value="$PARAM[focus_color]" />
+						<param name="focus_border_enabled" value="true" />
+						<param name="focus_border_visible" value="$PARAM[focus_border_visible]" />
+						<param name="focus_border_margin_left" value="$PARAM[focus_border_margin_left]" />
+						<param name="focus_border_margin_right" value="$PARAM[focus_border_margin_right]" />
+					</include>
+					<include content="Button_Template" condition="$PARAM[embedded_buttons]">
+						<param name="target_id" value="11" />
+						<param name="visible" value="Window.Is(mediasource) + [Control.HasFocus(10) | Control.HasFocus(11) | Control.HasFocus(13) | Control.HasFocus(14)]" />
+						<param name="right" value="180" />
+						<param name="width" value="90" />
+						<param name="texture" value="Browse" />
+						<animation effect="slide" end="90,0" time="0" condition="!Control.IsEnabled(13)">Conditional</animation>
+						<animation effect="slide" end="90,0" time="0" condition="!Control.IsEnabled(14)">Conditional</animation>
+					</include>
+					<include content="Button_Template" condition="$PARAM[embedded_buttons]">
+						<param name="target_id" value="13" />
+						<param name="visible" value="Window.Is(mediasource) + [Control.HasFocus(10) | Control.HasFocus(11) | Control.HasFocus(13) | Control.HasFocus(14)]" />
+						<param name="right" value="90" />
+						<param name="width" value="90" />
+						<param name="texture" value="Plus" />
+						<animation effect="slide" end="90,0" time="0" condition="!Control.IsEnabled(14)">Conditional</animation>
+					</include>
+					<include content="Button_Template" condition="$PARAM[embedded_buttons]">
+						<param name="target_id" value="14" />
+						<param name="visible" value="Window.Is(mediasource) + [Control.HasFocus(10) | Control.HasFocus(11) | Control.HasFocus(13) | Control.HasFocus(14)]" />
+						<param name="right" value="0" />
+						<param name="width" value="90" />
+						<param name="texture" value="Cross" />
+					</include>
+					<include content="Button_Template" condition="$PARAM[embedded_buttons]">
+						<param name="visible" value="Window.Is(smartplaylisteditor) + [Control.HasFocus(10) | Control.HasFocus(14)] + !String.IsEqual(Container(10).ListItem.Label,$LOCALIZE[21423])" />
+						<param name="target_id" value="14" />
+						<param name="right" value="45" />
+						<param name="width" value="90" />
+						<param name="texture" value="Cross" />
+					</include>
+					<include content="pvrgroupmanager_List_Content" condition="$PARAM[embedded_buttons] + Window.Is(pvrgroupmanager)" />
+					<include content="skinshortcuts_Left_List_Content" condition="$PARAM[embedded_buttons] + String.Contains(Window.Property(xmlfile),script-skinshortcuts.xml)" />
+				</focusedlayout>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Settings_Left_List_Template">
+		<param name="visible" default="true" />
+		<param name="width" default="900" />
+		<param name="height" default="100%" />
+		<param name="onright_condition" default="true" />
+		<param name="onright2_condition" default="false" />
+		<param name="scrollbar_height" default="100%" />
+		<param name="focus_border_visible" default="true" />
+		<param name="focus_border_margin_left" default="60" />
+		<param name="focus_color" default="$VAR[Settings_Left_List_Focus_Color]" />
+		<param name="label" default="$INFO[ListItem.Label]" />
+		<param name="label2_visible" default="true" />
+		<param name="label2" default="$INFO[ListItem.Label2]" />
+		<param name="divider_visible" default="true" />
+		<param name="divider_left" default="720" />
+		<param name="scrollbar_visible_extras" default="false" />
+		<definition>
+			<control type="group">
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<centertop>50%</centertop>
+				<nested />
+				<include content="Settings_List_Template">
+					<param name="visible" value="$PARAM[visible]" />
+					<param name="id" value="$PARAM[id]" />
+					<param name="embedded_buttons" value="$PARAM[embedded_buttons]" />
+					<param name="pagecontrol" value="$PARAM[pagecontrol]" />
+					<param name="window_name" value="$PARAM[window_name]" />
+					<param name="side" value="left" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="height" value="$PARAM[height]" />
+					<param name="onup" value="$PARAM[id]" />
+					<param name="ondown" value="$PARAM[id]" />
+					<param name="onleft" value="$PARAM[onleft]" />
+					<param name="focus_border_visible" value="$PARAM[focus_border_visible]" />
+					<param name="focus_border_margin_left" value="$PARAM[focus_border_margin_left]" />
+					<param name="focus_border_margin_right" value="0" />
+					<param name="focus_color" value="$PARAM[focus_color]" />
+					<param name="label_width" value="$PARAM[label_width]" />
+					<param name="label_shift" value="$PARAM[label_shift]" />
+					<param name="label" value="$PARAM[label]" />
+					<param name="label_scroll" value="$PARAM[label_scroll]" />
+					<param name="label2" value="$PARAM[label2]" />
+					<param name="label2_visible" value="$PARAM[label2_visible]" />
+					<param name="icon_right" value="$PARAM[icon_right]" />
+					<onleft>$PARAM[onleft]</onleft>
+					<onright condition="$PARAM[onright_condition]">$PARAM[onright]</onright>
+					<onright condition="$PARAM[onright2_condition]">$PARAM[onright2]</onright>
+				</include>
+				<include content="Dialog_Divider_With_Scrollbar">
+					<param name="scrollbarvisible" value="[Control.HasFocus($PARAM[id]) | Control.HasFocus($PARAM[pagecontrol]) | $PARAM[scrollbar_visible_extras]] + !Window.IsVisible(contextmenu)" />
+					<param name="dividervisible" value="$PARAM[divider_visible]" />
+					<param name="id" value="$PARAM[pagecontrol]" />
+					<param name="height" value="$PARAM[scrollbar_height]" />
+					<param name="left" value="$PARAM[width]" />
+					<param name="onleft" value="$PARAM[id]" />
+					<param name="onright" value="$PARAM[onright]" />
+				</include>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Settings_Right_List_Template">
+		<param name="visible" default="true" />
+		<param name="width" default="900" />
+		<param name="height" default="100%" />
+		<param name="top" default="0" />
+		<param name="scrollbar_height" default="100%" />
+		<param name="focus_border_visible" default="true" />
+		<param name="focus_border_margin_right" default="60" />
+		<param name="focus_color" default="$VAR[Settings_Right_List_Focus_Color]" />
+		<param name="label" default="$INFO[ListItem.Label]" />
+		<param name="label2" default="$INFO[ListItem.Label2]" />
+		<param name="label2_visible" default="true" />
+		<param name="divider_visible" default="false" />
+		<param name="divider_left" default="0" />
+		<definition>
+			<control type="group">
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<centertop>50%</centertop>
+				<nested />
+				<include content="Settings_List_Template">
+					<param name="visible" value="$PARAM[visible]" />
+					<param name="id" value="$PARAM[id]" />
+					<param name="pagecontrol" value="$PARAM[pagecontrol]" />
+					<param name="window_name" value="$PARAM[window_name]" />
+					<param name="side" value="right" />
+					<param name="width" value="$PARAM[width]" />
+					<param name="height" value="$PARAM[height]" />
+					<param name="top" value="$PARAM[top]" />
+					<param name="onup" value="$PARAM[id]" />
+					<param name="ondown" value="$PARAM[id]" />
+					<param name="focus_border_visible" value="$PARAM[focus_border_visible]" />
+					<param name="focus_border_margin_left" value="0" />
+					<param name="focus_border_margin_right" value="$PARAM[focus_border_margin_right]" />
+					<param name="focus_color" value="$PARAM[focus_color]" />
+					<param name="textoffset" value="$PARAM[textoffset]" />
+					<param name="label_width" value="$PARAM[label_width]" />
+					<param name="label_shift" value="$PARAM[label_shift]" />
+					<param name="label" value="$PARAM[label]" />
+					<param name="label_scroll" value="$PARAM[label_scroll]" />
+					<param name="label2" value="$PARAM[label2]" />
+					<param name="label2_visible" value="$PARAM[label2_visible]" />
+					<param name="icon_right" value="$PARAM[icon_right]" />
+					<onleft condition="$PARAM[onleft_condition]">$PARAM[onleft]</onleft>
+					<onleft condition="$PARAM[onleft2_condition]">$PARAM[onleft2]</onleft>
+					<onright>$PARAM[onright]</onright>
+				</include>
+				<include content="Dialog_Divider_With_Scrollbar">
+					<param name="scrollbarvisible" value="[Control.HasFocus($PARAM[id]) | Control.HasFocus($PARAM[pagecontrol])] + !Window.IsVisible(contextmenu)" />
+					<param name="dividervisible" value="$PARAM[divider_visible]" />
+					<param name="id" value="$PARAM[pagecontrol]" />
+					<param name="height" value="$PARAM[scrollbar_height]" />
+					<param name="left" value="0" />
+					<param name="scrollbaralignleft" value="true" />
+					<param name="onleft" value="$PARAM[onleft]" />
+					<param name="onright" value="$PARAM[id]" />
+				</include>
+			</control>
+		</definition>
+	</include>
+
+	<include name="SettingsCategory_Layout">
+		<param name="alt_right_id" default="20" />
+		<param name="alt_right_condition" default="false" />
+		<param name="iconborder" default="false" />
+		<definition>
+			<include content="Breadcrumb_Label">
+				<param name="visible" value="!Window.IsVisible(textviewer)" />
+			</include>
+			<!-- Arrows when focused -->
+			<control type="group">
+				<animation effect="zoom" center="auto" start="112" end="100" time="Default_Transition_0.5x" tween="back" easing="in" condition="ControlGroup(3000).HasFocus">Conditional</animation>
+				<visible>false</visible>
+				<left>30</left>
+				<width>60</width>
+				<top>30</top>
+				<height>120</height>
+				<control type="image">
+					<top>0</top>
+					<width>30</width>
+					<height>30</height>
+					<texture colordiffuse="$VAR[Light_Color]">settings/category_switcher.png</texture>
+				</control>
+				<control type="image">
+					<animation effect="rotate" center="auto" end="180" time="0" condition="true" reversible="false">Conditional</animation>
+					<bottom>0</bottom>
+					<width>30</width>
+					<height>30</height>
+					<texture colordiffuse="$VAR[Light_Color]">settings/category_switcher.png</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+			</control>
+			<!-- Icon (Nickel : masquée) -->
+			<control type="image">
+				<visible>false</visible>
+				<top>60</top>
+				<left>15</left>
+				<width>60</width>
+				<height>60</height>
+				<texture colordiffuse="$VAR[Light_Color]">$VAR[SettingsCategory_Icon_Texture]</texture>
+			</control>
+			<!-- Hidden list -->
+			<control type="grouplist" id="3000">
+				<visible allowhiddenfocus="true">false</visible>
+				<top>60</top>
+				<left>15</left>
+				<width>60</width>
+				<height>60</height>
+				<orientation>vertical</orientation>
+				<onleft condition="!$PARAM[alt_right_condition]">$PARAM[right_list_id]</onleft>
+				<onleft condition="$PARAM[alt_right_condition]">$PARAM[alt_right_id]</onleft>
+				<onright>$PARAM[left_list_id]</onright>
+				<align>center</align>
+				<itemgap>0</itemgap>
+				<scrolltime>0</scrolltime>
+				<control type="button" id="3001">
+					<animation effect="slide" start="0" end="0" time="Default_Transition_0.5x">Hidden</animation>
+					<onfocus condition="!Window.Is(skinsettings)">ReplaceWindowAndFocus(skinsettings,3001)</onfocus>
+				</control>
+				<control type="button" id="3002">
+					<animation effect="slide" start="0" end="0" time="Default_Transition_0.5x">Hidden</animation>
+					<onfocus condition="!Window.Is(interfacesettings)">ReplaceWindowAndFocus(interfacesettings,3002)</onfocus>
+				</control>
+				<control type="button" id="3003">
+					<animation effect="slide" start="0" end="0" time="Default_Transition_0.5x">Hidden</animation>
+					<onfocus condition="!Window.Is(mediasettings)">ReplaceWindowAndFocus(mediasettings,3003)</onfocus>
+				</control>
+				<control type="button" id="3004">
+					<animation effect="slide" start="0" end="0" time="Default_Transition_0.5x">Hidden</animation>
+					<onfocus condition="!Window.Is(playersettings)">ReplaceWindowAndFocus(playersettings,3004)</onfocus>
+				</control>
+				<control type="button" id="3005">
+					<animation effect="slide" start="0" end="0" time="Default_Transition_0.5x">Hidden</animation>
+					<onfocus condition="!Window.Is(systemsettings)">ReplaceWindowAndFocus(systemsettings,3005)</onfocus>
+				</control>
+				<control type="button" id="3006">
+					<animation effect="slide" start="0" end="0" time="Default_Transition_0.5x">Hidden</animation>
+					<onfocus condition="!Window.Is(servicesettings)">ReplaceWindowAndFocus(servicesettings,3006)</onfocus>
+				</control>
+				<control type="button" id="3007">
+					<animation effect="slide" start="0" end="0" time="Default_Transition_0.5x">Hidden</animation>
+					<onfocus condition="!Window.Is(gamesettings)">ReplaceWindowAndFocus(gamesettings,3007)</onfocus>
+				</control>
+				<control type="button" id="3008">
+					<animation effect="slide" start="0" end="0" time="Default_Transition_0.5x">Hidden</animation>
+					<onfocus condition="!Window.Is(pvrsettings)">ReplaceWindowAndFocus(pvrsettings,3008)</onfocus>
+				</control>
+				<control type="button" id="3009">
+					<animation effect="slide" start="0" end="0" time="Default_Transition_0.5x">Hidden</animation>
+					<onfocus condition="!Window.Is(profiles)">ReplaceWindowAndFocus(profiles,3009)</onfocus>
+				</control>
+				<control type="button" id="3010">
+					<animation effect="slide" start="0" end="0" time="Default_Transition_0.5x">Hidden</animation>
+					<onfocus condition="!Window.Is(systeminfo)">ReplaceWindowAndFocus(systeminfo,3010)</onfocus>
+				</control>
+				<control type="button" id="3011">
+					<animation effect="slide" start="0" end="0" time="Default_Transition_0.5x">Hidden</animation>
+					<onfocus condition="!Window.Is(filemanager)">ReplaceWindowAndFocus(filemanager,3011)</onfocus>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- SkinSettings -->
+
+</includes>

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Nickel : listes de choix de Kodi (Trier, vitesse, choix du helper…), au style de la liste des genres.
+	Fichier généré par tools/gen_dialogs.py : modifier le générateur, pas ce fichier.
+-->
+<window>
+	<onload condition="String.IsEqual(Window(home).Property(SelectDialog),Active)">SetProperty(SelectDialog,Active2,home)</onload>
+	<onload condition="String.IsEmpty(Window(home).Property(SelectDialog))">SetProperty(SelectDialog,Active,home)</onload>
+	<onunload condition="String.IsEqual(Window(home).Property(SelectDialog),Active)">ClearProperty(SelectDialog,home)</onunload>
+	<onunload condition="String.IsEqual(Window(home).Property(SelectDialog),Active2)">SetProperty(SelectDialog,Active,home)</onunload>
+	<onunload>ClearProperty(nickel_blur,home)</onunload>
+	<zorder>2</zorder>
+	<defaultcontrol always="true">3</defaultcontrol>
+	<animation effect="fade" start="0" end="100" time="180">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="E60C0C0B">nickel/white.png</texture>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>300</fadetime>
+			<texture background="true">$INFO[Window(home).Property(nickel_blur)]</texture>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="A80C0C0B">nickel/white.png</texture>
+		</control>
+		<control type="label" id="1">
+			<left>80</left>
+			<top>48</top>
+			<width>1500</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>Nickel_Bar_Title</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+		</control>
+		<control type="label">
+			<right>80</right>
+			<top>48</top>
+			<width>240</width>
+			<height>64</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>Nickel_Clock</font>
+			<textcolor>$VAR[Light_Color]</textcolor>
+			<label>$INFO[System.Time]</label>
+			<visible>!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel) + !Window.IsVisible(notification) + !Window.IsVisible(extendedprogressdialog)</visible>
+		</control>
+		<control type="label" id="2">
+			<visible>false</visible>
+		</control>
+		<control type="list" id="3">
+			<left>80</left>
+			<top>164</top>
+			<width>1500</width>
+			<height>738</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<onright>9001</onright>
+			<ondown>9001</ondown>
+				<itemlayout width="1500" height="82">
+					<control type="image">
+						<left>0</left>
+						<top>17</top>
+						<width>48</width>
+						<height>48</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="nickel_dim">$VAR[Nickel_Select_Icon]</texture>
+						<visible>$EXP[Nickel_Select_Has_Icon]</visible>
+					</control>
+					<control type="label">
+						<left>68</left>
+						<width>1300</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>$EXP[Nickel_Select_Has_Icon]</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<width>1300</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!$EXP[Nickel_Select_Has_Icon]</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="1500" height="82">
+					<control type="image">
+						<left>0</left>
+						<top>17</top>
+						<width>48</width>
+						<height>48</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="$VAR[Light_Color]">$VAR[Nickel_Select_Icon]</texture>
+						<visible>$EXP[Nickel_Select_Has_Icon]</visible>
+					</control>
+					<control type="label">
+						<left>68</left>
+						<width>1300</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List_Focused</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>$EXP[Nickel_Select_Has_Icon] + Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>68</left>
+						<width>1300</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>$EXP[Nickel_Select_Has_Icon] + !Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<width>1300</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List_Focused</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!$EXP[Nickel_Select_Has_Icon] + Control.HasFocus(3)</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<width>1300</width>
+						<height>82</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!$EXP[Nickel_Select_Has_Icon] + !Control.HasFocus(3)</visible>
+					</control>
+				</focusedlayout>
+		</control>
+		<control type="image">
+			<left>806</left>
+			<top>112</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>Control.IsVisible(3) + Container(3).HasPrevious</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image">
+			<left>806</left>
+			<top>906</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>Control.IsVisible(3) + Container(3).HasNext</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="list" id="6">
+			<left>80</left>
+			<top>164</top>
+			<width>1500</width>
+			<height>832</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<onright>9001</onright>
+			<ondown>9001</ondown>
+				<itemlayout width="1500" height="104">
+					<control type="image">
+						<left>0</left>
+						<top>8</top>
+						<width>48</width>
+						<height>48</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="nickel_dim">$VAR[Nickel_Select_Icon]</texture>
+						<visible>$EXP[Nickel_Select_Has_Icon]</visible>
+					</control>
+					<control type="label">
+						<left>68</left>
+						<width>1300</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>$EXP[Nickel_Select_Has_Icon]</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<width>1300</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!$EXP[Nickel_Select_Has_Icon]</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>60</top>
+						<width>1300</width>
+						<height>36</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_faint</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="1500" height="104">
+					<control type="image">
+						<left>0</left>
+						<top>8</top>
+						<width>48</width>
+						<height>48</height>
+						<aspectratio>keep</aspectratio>
+						<texture colordiffuse="$VAR[Light_Color]">$VAR[Nickel_Select_Icon]</texture>
+						<visible>$EXP[Nickel_Select_Has_Icon]</visible>
+					</control>
+					<control type="label">
+						<left>68</left>
+						<width>1300</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>Nickel_List_Focused</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>$EXP[Nickel_Select_Has_Icon] + Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>68</left>
+						<width>1300</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>$EXP[Nickel_Select_Has_Icon] + !Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<width>1300</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>Nickel_List_Focused</font>
+						<textcolor>$VAR[Light_Color]</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!$EXP[Nickel_Select_Has_Icon] + Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<width>1300</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>Nickel_List</font>
+						<textcolor>nickel_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!$EXP[Nickel_Select_Has_Icon] + !Control.HasFocus(6)</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>60</top>
+						<width>1300</width>
+						<height>36</height>
+						<font>Nickel_Row</font>
+						<textcolor>nickel_faint</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</focusedlayout>
+		</control>
+		<control type="image">
+			<left>806</left>
+			<top>112</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_up_bold.png</texture>
+			<visible>Control.IsVisible(6) + Container(6).HasPrevious</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="image">
+			<left>806</left>
+			<top>1000</top>
+			<width>48</width>
+			<height>48</height>
+			<texture colordiffuse="nickel_dim">nickel/icons/osd_chevron_down_bold.png</texture>
+			<visible>Control.IsVisible(6) + Container(6).HasNext</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+		</control>
+		<control type="grouplist" id="9001">
+			<left>80</left>
+			<top>960</top>
+			<width>1760</width>
+			<height>70</height>
+			<orientation>horizontal</orientation>
+			<itemgap>0</itemgap>
+			<usecontrolcoords>true</usecontrolcoords>
+			<onup condition="Control.IsVisible(3)">3</onup>
+			<onup condition="Control.IsVisible(6)">6</onup>
+			<control type="button" id="5">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<disabledcolor>nickel_track</disabledcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+			</control>
+			<control type="image" id="9091">
+				<width>110</width>
+				<height>44</height>
+				<top>13</top>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$VAR[Accent_Color]">$VAR[Nickel_Slash_Texture]</texture>
+				<visible>Control.IsVisible(5) + Control.IsVisible(8)</visible>
+			</control>
+			<control type="button" id="8">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<disabledcolor>nickel_track</disabledcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+			</control>
+			<control type="image" id="9092">
+				<width>110</width>
+				<height>44</height>
+				<top>13</top>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="$VAR[Accent_Color]">$VAR[Nickel_Slash_Texture]</texture>
+				<visible>[Control.IsVisible(5) | Control.IsVisible(8)]</visible>
+			</control>
+			<control type="button" id="7">
+				<width>auto</width>
+				<height>70</height>
+				<font>Nickel_Heading</font>
+				<label>$LOCALIZE[222]</label>
+				<textcolor>nickel_dim</textcolor>
+				<focusedcolor>$VAR[Light_Color]</focusedcolor>
+				<disabledcolor>nickel_track</disabledcolor>
+				<texturefocus />
+				<texturenofocus />
+				<textoffsetx>0</textoffsetx>
+				<aligny>center</aligny>
+				<animation effect="zoom" start="100" end="122" center="auto" time="150">Focus</animation>
+				<animation effect="zoom" start="122" end="100" center="auto" time="150">Unfocus</animation>
+			</control>
+		</control>
+	</controls>
+</window>
